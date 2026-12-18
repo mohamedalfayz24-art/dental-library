@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أدمن مكتبة الأسنان</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#eef4fb; color:#123; margin:0; padding:16px; }
+  .card { max-width:640px; margin:0 auto 16px; background:#fff; border:1px solid #d7e6f5; border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(20,80,160,.08); }
+  h1 { font-size:22px; margin:0 0 4px; color:#0b5cad; }
+  h2 { font-size:17px; margin:0 0 12px; color:#0b5cad; }
+  p.sub { margin:0 0 16px; color:#567; font-size:14px; }
+  label { display:block; font-size:14px; margin:12px 0 4px; font-weight:600; }
+  input, select { width:100%; padding:11px; border:1px solid #c4d9ee; border-radius:10px; font-size:16px; background:#fbfdff; }
+  button { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:#0b5cad; color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.55; }
+  button.ghost { background:#e8f1fa; color:#0b5cad; }
+  .msg { margin-top:12px; font-size:14px; min-height:20px; }
+  .msg.err { color:#b3261e; } .msg.ok { color:#137333; }
+  .item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #e6eff8; }
+  .item .info { flex:1; min-width:0; }
+  .item .t { font-weight:700; font-size:15px; overflow-wrap:anywhere; }
+  .item .m { font-size:13px; color:#567; }
+  .item button { width:auto; margin:0; padding:8px 14px; background:#fdecea; color:#b3261e; font-size:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div class="card" id="loginCard">
+  <h1>🦷 أدمن مكتبة الأسنان</h1>
+  <p class="sub">ادخل كلمة سر الأدمن عشان تضيف وتمسح المحتوى.</p>
+  <label for="pw">كلمة السر</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <button id="loginBtn">دخول</button>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="card">
+    <h2>➕ إضافة ملف / صورة / فيديو</h2>
+    <label for="title">العنوان</label>
+    <input id="title" type="text" placeholder="مثال: محاضرة المورفولوجي 1">
+    <label for="subject">المادة</label>
+    <input id="subject" type="text" placeholder="مثال: Morphology">
+    <label for="type">النوع</label>
+    <select id="type">
+      <option>محاضرة</option><option>امتحان</option><option>ملخص</option><option>مرجع</option>
+    </select>
+    <label for="file">الملف (لحدي 20MB، أي صيغة)</label>
+    <input id="file" type="file">
+    <button id="uploadBtn">رفع وإضافة للموقع</button>
+    <label for="url">أو رابط خارجي (لملفات أكبر من 20MB)</label>
+    <input id="url" type="url" placeholder="https://...">
+    <button id="urlBtn" class="ghost">إضافة بالرابط</button>
+    <div class="msg" id="addMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>📚 المحتوى الحالي</h2>
+    <div id="list">جاري التحميل…</div>
+    <button id="logoutBtn" class="ghost">تسجيل خروج</button>
+  </div>
+</div>
+
+<script>
+const API = "https://dental-library-bot.njzcbcnyf9.workers.dev";
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem("dl_admin_token") || "";
+
+function msg(id, text, ok) {
+  const el = $(id); el.textContent = text; el.className = "msg " + (ok ? "ok" : "err");
+}
+async function api(path, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({}, opts.headers, { "Authorization": "Bearer " + token });
+  const r = await fetch(API + path, opts);
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { logout(); throw new Error("انتهت الجلسة، سجّل دخول تاني"); }
+  if (!r.ok) throw new Error(data.error || "حصل خطأ، حاول تاني");
+  return data;
+}
+function showPanel() {
+  $("loginCard").classList.add("hidden");
+  $("panel").classList.remove("hidden");
+  loadItems();
+}
+function logout() {
+  token = ""; sessionStorage.removeItem("dl_admin_token");
+  $("panel").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+}
+$("loginBtn").onclick = async () => {
+  $("loginBtn").disabled = true;
+  try {
+    const r = await fetch(API + "/admin/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: $("pw").value }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || "كلمة السر غلط");
+    token = data.token;
+    sessionStorage.setItem("dl_admin_token", token);
+    $("pw").value = "";
+    showPanel();
+  } catch (e) { msg("loginMsg", e.message); }
+  $("loginBtn").disabled = false;
+};
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("loginBtn").click(); });
+
+function fields() {
+  return { title: $("title").value.trim(), subject: $("subject").value.trim(), type: $("type").value };
+}
+$("uploadBtn").onclick = async () => {
+  const f = fields(); const file = $("file").files[0];
+  if (!f.title || !f.subject) return msg("addMsg", "اكتب العنوان والمادة أولاً");
+  if (!file) return msg("addMsg", "اختر ملف أولاً");
+  if (file.size > 20 * 1024 * 1024) return msg("addMsg", "الملف أكبر من 20MB، استخدم رابط خارجي");
+  const form = new FormData();
+  form.append("title", f.title); form.append("subject", f.subject);
+  form.append("type", f.type); form.append("file", file);
+  $("uploadBtn").disabled = true; msg("addMsg", "جاري الرفع…", true);
+  try {
+    await api("/admin/upload", { method: "POST", body: form });
+    msg("addMsg", "اتضاف للموقع ✅", true);
+    $("title").value = ""; $("file").value = "";
+    loadItems();
+  } catch (e) { msg("addMsg", e.message); }
+  $("uploadBtn").disabled = false;
+};
+$("urlBtn").onclick = async () => {
+  const f = fields(); const url = $("url").value.trim();
+  if (!f.title || !f.subject || !url) return msg("addMsg", "اكتب العنوان والمادة والرابط");
+  $("urlBtn").disabled = true;
+  try {
+    await api("/admin/add-url", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign(f, { url })),
+    });
+    msg("addMsg", "اتضاف للموقع ✅", true);
+    $("title").value = ""; $("url").value = "";
+    loadItems();
+  } catch (e) { msg("addMsg", e.message); }
+  $("urlBtn").disabled = false;
+};
+async function loadItems() {
+  try {
+    const data = await api("/admin/items");
+    const list = $("list"); list.innerHTML = "";
+    if (!data.items.length) { list.textContent = "المكتبة فاضية لسه."; return; }
+    data.items.forEach((it) => {
+      const row = document.createElement("div"); row.className = "item";
+      const info = document.createElement("div"); info.className = "info";
+      const t = document.createElement("div"); t.className = "t"; t.textContent = it.title;
+      const m = document.createElement("div"); m.className = "m";
+      m.textContent = it.subject + " — " + it.type;
+      info.append(t, m);
+      const del = document.createElement("button"); del.textContent = "مسح";
+      del.onclick = async () => {
+        if (!confirm("تمسح «" + it.title + "» من الموقع؟")) return;
+        del.disabled = true;
+        try {
+          await api("/admin/delete", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: it.id }),
+          });
+          loadItems();
+        } catch (e) { alert(e.message); del.disabled = false; }
+      };
+      row.append(info, del); list.append(row);
+    });
+  } catch (e) { $("list").textContent = e.message; }
+}
+$("logoutBtn").onclick = logout;
+if (token) showPanel();
+</script>
+</body>
+</html>
