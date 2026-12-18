@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drmohamed-dental-library.njzcbcnyf9.workers.dev/sitemap.xml

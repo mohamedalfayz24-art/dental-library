@@ -1,0 +1,20 @@
+{
+  "name": "Dental Library | مكتبة الأسنان",
+  "short_name": "مكتبة الأسنان",
+  "description": "مراجع ومحاضرات وامتحانات وملخصات طب الأسنان، ونموذج فك ثلاثي الأبعاد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf7f3",
+  "theme_color": "#097a6e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
