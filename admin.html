@@ -4,75 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>أدمن مكتبة الأسنان</title>
+<title>Admin | Dental Library</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#eef4fb; color:#123; margin:0; padding:16px; }
-  .card { max-width:640px; margin:0 auto 16px; background:#fff; border:1px solid #d7e6f5; border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(20,80,160,.08); }
-  h1 { font-size:22px; margin:0 0 4px; color:#0b5cad; }
-  h2 { font-size:17px; margin:0 0 12px; color:#0b5cad; }
-  p.sub { margin:0 0 16px; color:#567; font-size:14px; }
-  label { display:block; font-size:14px; margin:12px 0 4px; font-weight:600; }
-  input, select { width:100%; padding:11px; border:1px solid #c4d9ee; border-radius:10px; font-size:16px; background:#fbfdff; }
-  button { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:#0b5cad; color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#f2f5f4; color:#14303a; margin:0; font-size:14px; }
+  header { background:linear-gradient(160deg,#06333d,#0a4550); color:#fff; padding:18px 16px 44px; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 14px; }
+  .brand { display:flex; align-items:center; gap:8px; font-size:13px; color:#cfe8e2; }
+  .badge { border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:2px 10px; font-size:12px; color:#fff; }
+  h1 { font-size:24px; margin:12px 0 4px; font-weight:800; }
+  h1 .mint { color:#7fe3cf; }
+  header p { margin:0; color:#cfe8e2; font-size:13px; }
+  main { margin-top:-30px; padding-bottom:28px; }
+  .card { background:#fff; border:1px solid #e2eae8; border-radius:18px; padding:18px; margin-bottom:14px; box-shadow:0 6px 20px rgba(6,51,61,.07); }
+  h2 { font-size:18px; margin:0 0 4px; color:#14303a; }
+  h2::after { content:""; display:block; width:42px; height:3px; border-radius:2px; background:#0e7a6d; margin-top:6px; }
+  p.sub { margin:8px 0 4px; color:#5b737c; font-size:13px; line-height:1.6; }
+  label { display:block; font-size:13px; margin:12px 0 4px; font-weight:700; color:#14303a; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid #d8e2df; border-radius:12px; font-size:15px; background:#fff; color:#14303a; font-family:inherit; }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid #7fe3cf; border-color:#0e7a6d; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .row{grid-template-columns:1fr;} }
+  button { margin-top:14px; padding:11px 22px; border:0; border-radius:12px; background:#0e7a6d; color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
   button:disabled { opacity:.55; }
-  button.ghost { background:#e8f1fa; color:#0b5cad; }
-  .msg { margin-top:12px; font-size:14px; min-height:20px; }
-  .msg.err { color:#b3261e; } .msg.ok { color:#137333; }
-  .item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #e6eff8; }
+  button.ghost { background:#e7f0ee; color:#0e7a6d; }
+  .msg { margin-top:10px; font-size:13px; min-height:18px; }
+  .msg.err { color:#b3261e; } .msg.ok { color:#0e7a6d; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .stat { background:#eef4f2; border:1px solid #dfe9e6; border-radius:14px; padding:14px 6px; text-align:center; }
+  .stat .n { font-size:24px; font-weight:800; color:#0e7a6d; }
+  .stat .l { font-size:12px; color:#5b737c; margin-top:2px; }
+  .item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #edf2f1; }
   .item .info { flex:1; min-width:0; }
-  .item .t { font-weight:700; font-size:15px; overflow-wrap:anywhere; }
-  .item .m { font-size:13px; color:#567; }
-  .item button { width:auto; margin:0; padding:8px 14px; background:#fdecea; color:#b3261e; font-size:14px; }
+  .item .t { font-weight:700; font-size:14px; overflow-wrap:anywhere; }
+  .item .m { font-size:12px; color:#5b737c; }
+  .item button { margin:0; padding:7px 14px; background:#fdecea; color:#b3261e; font-size:13px; }
   .hidden { display:none; }
+  footer { text-align:center; color:#7b929b; font-size:12px; padding:6px 14px 24px; }
 </style>
 </head>
 <body>
 
+<header>
+  <div class="wrap">
+    <div class="brand"><span>🦷 Dental Library</span><span class="badge">Admin</span></div>
+    <h1>Admin <span class="mint">Dashboard</span></h1>
+    <p>إدارة محتوى مكتبة الأسنان — محاضرات، امتحانات، ملخصات ومراجع.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
 <div class="card" id="loginCard">
-  <h1>🦷 أدمن مكتبة الأسنان</h1>
-  <p class="sub">ادخل كلمة سر الأدمن عشان تضيف وتمسح المحتوى.</p>
-  <label for="pw">كلمة السر</label>
-  <input id="pw" type="password" autocomplete="current-password">
-  <button id="loginBtn">دخول</button>
+  <h2>Administrator sign in</h2>
+  <p class="sub">ادخل اسم المستخدم وكلمة السر العملتهم في Cloudflare.</p>
+  <label for="username">Username</label>
+  <input id="username" type="text" autocomplete="username" dir="ltr">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" dir="ltr">
+  <button id="loginBtn">Sign in</button>
   <div class="msg" id="loginMsg"></div>
 </div>
 
 <div id="panel" class="hidden">
+
   <div class="card">
-    <h2>➕ إضافة ملف / صورة / فيديو</h2>
-    <label for="title">العنوان</label>
-    <input id="title" type="text" placeholder="مثال: محاضرة المورفولوجي 1">
-    <label for="subject">المادة</label>
-    <input id="subject" type="text" placeholder="مثال: Morphology">
-    <label for="type">النوع</label>
-    <select id="type">
-      <option>محاضرة</option><option>امتحان</option><option>ملخص</option><option>مرجع</option>
-    </select>
-    <label for="file">الملف (لحدي 20MB، أي صيغة)</label>
-    <input id="file" type="file">
-    <button id="uploadBtn">رفع وإضافة للموقع</button>
-    <label for="url">أو رابط خارجي (لملفات أكبر من 20MB)</label>
-    <input id="url" type="url" placeholder="https://...">
-    <button id="urlBtn" class="ghost">إضافة بالرابط</button>
-    <div class="msg" id="addMsg"></div>
+    <h2>Dashboard Statistics</h2>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statTotal">–</div><div class="l">Total Visits</div></div>
+      <div class="stat"><div class="n" id="statToday">–</div><div class="l">Visits Today</div></div>
+      <div class="stat"><div class="n" id="statItems">–</div><div class="l">Total Items</div></div>
+    </div>
+    <button id="refreshStats" class="ghost">Refresh Statistics</button>
+    <div class="msg" id="statsMsg"></div>
   </div>
 
   <div class="card">
-    <h2>📚 المحتوى الحالي</h2>
-    <div id="list">جاري التحميل…</div>
-    <button id="logoutBtn" class="ghost">تسجيل خروج</button>
+    <h2>Add a lecture</h2>
+    <label>Lecture title</label>
+    <input class="f-title" type="text" placeholder="e.g. Inferior Alveolar Nerve Block">
+    <div class="row">
+      <div><label>Subject</label><input class="f-subject" type="text" list="subjects" placeholder="e.g. Oral Surgery"></div>
+      <div><label>Semester</label><select class="f-semester"></select></div>
+    </div>
+    <label>Lecture file (PDF or PPTX, up to 20MB)</label>
+    <input class="f-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx">
+    <label>Short description (optional)</label>
+    <textarea class="f-desc" placeholder="وصف قصير للمحاضرة…"></textarea>
+    <button class="uploadBtn" data-type="محاضرة">Upload lecture</button>
+    <label>أو رابط خارجي (لملفات أكبر من 20MB)</label>
+    <input class="f-url" type="url" placeholder="https://..." dir="ltr">
+    <button class="urlBtn ghost" data-type="محاضرة">Add lecture by link</button>
+    <div class="msg"></div>
   </div>
+
+  <div class="card">
+    <h2>Add Past Paper</h2>
+    <label>Exam title</label>
+    <input class="f-title" type="text" placeholder="e.g. Oral Surgery Final 2025">
+    <div class="row">
+      <div><label>Subject</label><input class="f-subject" type="text" list="subjects" placeholder="e.g. Oral Surgery"></div>
+      <div><label>Semester</label><select class="f-semester"></select></div>
+    </div>
+    <label>Exam file (PDF or PPTX, up to 20MB)</label>
+    <input class="f-file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,image/*">
+    <label>Short description (optional)</label>
+    <textarea class="f-desc" placeholder="وصف قصير للامتحان…"></textarea>
+    <button class="uploadBtn" data-type="امتحان">Upload past paper</button>
+    <label>أو رابط خارجي (لملفات أكبر من 20MB)</label>
+    <input class="f-url" type="url" placeholder="https://..." dir="ltr">
+    <button class="urlBtn ghost" data-type="امتحان">Add past paper by link</button>
+    <div class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Add summary / reference / media</h2>
+    <label>Title</label>
+    <input class="f-title" type="text" placeholder="العنوان">
+    <div class="row">
+      <div><label>Subject</label><input class="f-subject" type="text" list="subjects" placeholder="e.g. Morphology"></div>
+      <div><label>Semester</label><select class="f-semester"></select></div>
+    </div>
+    <label>Type</label>
+    <select class="f-type"><option>ملخص</option><option>مرجع</option><option>محاضرة</option><option>امتحان</option></select>
+    <label>File / image / video (any format, up to 20MB)</label>
+    <input class="f-file" type="file">
+    <label>Short description (optional)</label>
+    <textarea class="f-desc" placeholder="وصف قصير…"></textarea>
+    <button class="uploadBtn">Upload</button>
+    <label>أو رابط خارجي (لملفات أكبر من 20MB)</label>
+    <input class="f-url" type="url" placeholder="https://..." dir="ltr">
+    <button class="urlBtn ghost">Add by link</button>
+    <div class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>المحتوى الحالي</h2>
+    <div id="list">جاري التحميل…</div>
+    <button id="logoutBtn" class="ghost">Sign out</button>
+  </div>
+
 </div>
+</main>
+<footer>Dental Library • Admin only</footer>
+<datalist id="subjects"></datalist>
 
 <script>
 const API = "https://dental-library-bot.njzcbcnyf9.workers.dev";
 const $ = (id) => document.getElementById(id);
 let token = sessionStorage.getItem("dl_admin_token") || "";
 
-function msg(id, text, ok) {
-  const el = $(id); el.textContent = text; el.className = "msg " + (ok ? "ok" : "err");
+document.querySelectorAll(".f-semester").forEach((sel) => {
+  sel.innerHTML = '<option value="">—</option>' +
+    Array.from({length:10}, (_,i)=>'<option value="'+(i+1)+'">Semester '+(i+1)+'</option>').join("");
+});
+const COMMON_SUBJECTS = ["Morphology","Anatomy","Histology","Physiology","Biochemistry","Pathology","Pharmacology","Microbiology","Operative Dentistry","Endodontics","Periodontics","Prosthodontics","Orthodontics","Oral Surgery","Oral Medicine","Oral Pathology","Pedodontics","Dental Materials","Radiology","Community Dentistry"];
+function setSubjects(extra) {
+  const all = [...new Set([...(extra||[]), ...COMMON_SUBJECTS])];
+  $("subjects").innerHTML = all.map(s=>'<option value="'+s.replace(/"/g,"&quot;")+'">').join("");
 }
+setSubjects();
+
+function setMsg(el, text, ok) { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); }
 async function api(path, opts) {
   opts = opts || {};
   opts.headers = Object.assign({}, opts.headers, { "Authorization": "Bearer " + token });
@@ -85,7 +179,7 @@ async function api(path, opts) {
 function showPanel() {
   $("loginCard").classList.add("hidden");
   $("panel").classList.remove("hidden");
-  loadItems();
+  loadItems(); loadStats();
 }
 function logout() {
   token = ""; sessionStorage.removeItem("dl_admin_token");
@@ -97,57 +191,91 @@ $("loginBtn").onclick = async () => {
   try {
     const r = await fetch(API + "/admin/login", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: $("pw").value }),
+      body: JSON.stringify({ username: $("username").value.trim(), password: $("pw").value }),
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || "كلمة السر غلط");
+    if (!r.ok) throw new Error(data.error || "اسم المستخدم أو كلمة السر غلط");
     token = data.token;
     sessionStorage.setItem("dl_admin_token", token);
     $("pw").value = "";
     showPanel();
-  } catch (e) { msg("loginMsg", e.message); }
+  } catch (e) { setMsg($("loginMsg"), e.message); }
   $("loginBtn").disabled = false;
 };
-$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("loginBtn").click(); });
+[$("username"), $("pw")].forEach(el =>
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter") $("loginBtn").click(); }));
 
-function fields() {
-  return { title: $("title").value.trim(), subject: $("subject").value.trim(), type: $("type").value };
+async function loadStats() {
+  try {
+    const s = await api("/admin/stats");
+    $("statTotal").textContent = s.total_views;
+    $("statToday").textContent = s.today_views;
+    $("statItems").textContent = s.items;
+    setMsg($("statsMsg"), "Statistics updated successfully.", true);
+  } catch (e) { setMsg($("statsMsg"), e.message); }
 }
-$("uploadBtn").onclick = async () => {
-  const f = fields(); const file = $("file").files[0];
-  if (!f.title || !f.subject) return msg("addMsg", "اكتب العنوان والمادة أولاً");
-  if (!file) return msg("addMsg", "اختر ملف أولاً");
-  if (file.size > 20 * 1024 * 1024) return msg("addMsg", "الملف أكبر من 20MB، استخدم رابط خارجي");
-  const form = new FormData();
-  form.append("title", f.title); form.append("subject", f.subject);
-  form.append("type", f.type); form.append("file", file);
-  $("uploadBtn").disabled = true; msg("addMsg", "جاري الرفع…", true);
-  try {
-    await api("/admin/upload", { method: "POST", body: form });
-    msg("addMsg", "اتضاف للموقع ✅", true);
-    $("title").value = ""; $("file").value = "";
-    loadItems();
-  } catch (e) { msg("addMsg", e.message); }
-  $("uploadBtn").disabled = false;
-};
-$("urlBtn").onclick = async () => {
-  const f = fields(); const url = $("url").value.trim();
-  if (!f.title || !f.subject || !url) return msg("addMsg", "اكتب العنوان والمادة والرابط");
-  $("urlBtn").disabled = true;
-  try {
-    await api("/admin/add-url", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.assign(f, { url })),
-    });
-    msg("addMsg", "اتضاف للموقع ✅", true);
-    $("title").value = ""; $("url").value = "";
-    loadItems();
-  } catch (e) { msg("addMsg", e.message); }
-  $("urlBtn").disabled = false;
-};
+$("refreshStats").onclick = loadStats;
+
+function cardFields(btn) {
+  const card = btn.closest(".card");
+  return {
+    card,
+    msg: card.querySelector(".msg"),
+    title: card.querySelector(".f-title").value.trim(),
+    subject: card.querySelector(".f-subject").value.trim(),
+    semester: card.querySelector(".f-semester").value,
+    description: card.querySelector(".f-desc").value.trim(),
+    type: btn.dataset.type || card.querySelector(".f-type").value,
+    file: card.querySelector(".f-file").files[0],
+    url: card.querySelector(".f-url").value.trim(),
+  };
+}
+document.querySelectorAll(".uploadBtn").forEach((btn) => {
+  btn.onclick = async () => {
+    const f = cardFields(btn);
+    if (!f.title || !f.subject) return setMsg(f.msg, "اكتب العنوان والمادة أولاً");
+    if (!f.file) return setMsg(f.msg, "اختر ملف أولاً");
+    if (f.file.size > 20 * 1024 * 1024) return setMsg(f.msg, "الملف أكبر من 20MB، استخدم رابط خارجي");
+    const form = new FormData();
+    form.append("title", f.title); form.append("subject", f.subject);
+    form.append("type", f.type); form.append("semester", f.semester);
+    form.append("description", f.description); form.append("file", f.file);
+    btn.disabled = true; setMsg(f.msg, "جاري الرفع…", true);
+    try {
+      await api("/admin/upload", { method: "POST", body: form });
+      setMsg(f.msg, "اتضاف للموقع ✅", true);
+      f.card.querySelector(".f-title").value = "";
+      f.card.querySelector(".f-file").value = "";
+      f.card.querySelector(".f-desc").value = "";
+      loadItems(); loadStats();
+    } catch (e) { setMsg(f.msg, e.message); }
+    btn.disabled = false;
+  };
+});
+document.querySelectorAll(".urlBtn").forEach((btn) => {
+  btn.onclick = async () => {
+    const f = cardFields(btn);
+    if (!f.title || !f.subject || !f.url) return setMsg(f.msg, "اكتب العنوان والمادة والرابط");
+    btn.disabled = true;
+    try {
+      await api("/admin/add-url", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title:f.title, subject:f.subject, type:f.type,
+          semester:f.semester, description:f.description, url:f.url }),
+      });
+      setMsg(f.msg, "اتضاف للموقع ✅", true);
+      f.card.querySelector(".f-title").value = "";
+      f.card.querySelector(".f-url").value = "";
+      f.card.querySelector(".f-desc").value = "";
+      loadItems(); loadStats();
+    } catch (e) { setMsg(f.msg, e.message); }
+    btn.disabled = false;
+  };
+});
 async function loadItems() {
   try {
     const data = await api("/admin/items");
+    setSubjects(data.items.map(it => it.subject));
     const list = $("list"); list.innerHTML = "";
     if (!data.items.length) { list.textContent = "المكتبة فاضية لسه."; return; }
     data.items.forEach((it) => {
@@ -155,7 +283,7 @@ async function loadItems() {
       const info = document.createElement("div"); info.className = "info";
       const t = document.createElement("div"); t.className = "t"; t.textContent = it.title;
       const m = document.createElement("div"); m.className = "m";
-      m.textContent = it.subject + " — " + it.type;
+      m.textContent = it.subject + " — " + it.type + (it.semester ? " — Semester " + it.semester : "");
       info.append(t, m);
       const del = document.createElement("button"); del.textContent = "مسح";
       del.onclick = async () => {
@@ -166,7 +294,7 @@ async function loadItems() {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id: it.id }),
           });
-          loadItems();
+          loadItems(); loadStats();
         } catch (e) { alert(e.message); del.disabled = false; }
       };
       row.append(info, del); list.append(row);
