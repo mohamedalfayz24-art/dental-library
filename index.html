@@ -430,6 +430,175 @@
   }
   @media (prefers-reduced-motion: reduce){.more-toggle svg{transition:none}}
 
+  /* ===== professional polish: design tokens, motion, micro-interactions =====
+     Principles: one easing family, transform/opacity only (light on phones),
+     every animation has a reduced-motion off switch, content untouched. */
+  :root{
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+    --dur-fast:.16s; --dur:.32s; --dur-slow:.55s;
+    --shadow-sm:0 2px 10px rgba(11,80,160,.07);
+    --shadow-md:0 10px 28px rgba(11,80,160,.10);
+    --shadow-lg:0 20px 44px rgba(11,80,160,.16);
+    --ring:0 0 0 4px rgba(56,182,255,.28);
+  }
+  html{scrollbar-color:#a9cdec transparent}
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    -webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+  ::selection{background:rgba(56,182,255,.32);color:var(--teal-deep)}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+  :focus-visible{outline:3px solid rgba(56,182,255,.75);outline-offset:2px;border-radius:8px}
+  ::-webkit-scrollbar{width:10px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#b7d6f2;border-radius:99px;border:2px solid #eef6ff}
+  ::-webkit-scrollbar-thumb:hover{background:#8fc0ec}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* sticky nav: gains depth once the page scrolls + reading progress line */
+  .topnav{transition:box-shadow var(--dur) var(--ease-soft)}
+  .topnav.scrolled{box-shadow:0 10px 30px rgba(11,80,160,.14)}
+  .scroll-progress{position:absolute;inset-inline-start:0;bottom:-1px;height:3px;width:100%;
+    background:linear-gradient(90deg,#0b6fd6,#38b6ff);transform:scaleX(0);
+    transform-origin:right center;pointer-events:none}
+  [dir="rtl"] .scroll-progress{transform-origin:right center}
+
+  /* press + hover micro-interactions (Transitions.dev spirit) */
+  .btn,.chip,.navlinks a,.secondary-links a,.more-toggle,.top-options a,
+  .subject,.fdi button,.jaw-picker button,.kids-picker button,.tool,
+  .age-nav button,.fold-toggle{
+    transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-soft),
+      border-color var(--dur-fast) var(--ease-soft),color var(--dur-fast) var(--ease-soft),
+      box-shadow var(--dur) var(--ease-soft)}
+  .btn:active,.chip:active,.navlinks a:active,.secondary-links a:active,
+  .more-toggle:active,.subject:active,.fdi button:active,.jaw-picker button:active,
+  .kids-picker button:active,.tool:active,.age-nav button:active{transform:scale(.965)}
+  @media(hover:hover) and (pointer:fine){
+    .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,111,214,.34)}
+    .btn.ghost:hover{background:var(--surface2);transform:translateY(-2px)}
+    .navlinks a:hover,.secondary-links a:hover{border-color:var(--mint);transform:translateY(-1px);
+      box-shadow:var(--shadow-sm)}
+    .chip:hover{border-color:var(--mint);transform:translateY(-1px)}
+    .chip[aria-pressed="true"]:hover{box-shadow:0 8px 20px rgba(11,111,214,.30)}
+    .subject:hover{border-color:var(--mint);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+    .fdi button:hover,.jaw-picker button:hover,.kids-picker button:hover{border-color:var(--mint)}
+    .tool:hover{border-color:var(--mint);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+    .fold-toggle:hover{box-shadow:var(--shadow-md)}
+  }
+  .chip[aria-pressed="true"]{box-shadow:0 6px 16px rgba(11,111,214,.26)}
+  .searchbox input{transition:border-color var(--dur-fast) var(--ease-soft),box-shadow var(--dur) var(--ease-soft)}
+  .searchbox input:focus{box-shadow:var(--ring)}
+  .searchbox input::placeholder{color:#7d9bb8}
+
+  /* cards & tiles: layered shadow, cursor spotlight (React Bits spirit), gentle tilt via JS vars */
+  .card,.quick-tile,.social-card,.stat,.controls-card,.explorer,.age-control{
+    box-shadow:var(--shadow-sm),var(--shadow-md)}
+  .quick-tile,.social-card{transition:transform var(--dur) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-soft),box-shadow var(--dur) var(--ease-soft)}
+  .card{transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft)}
+  @media(hover:hover) and (pointer:fine){
+    .card:hover,.quick-tile:hover,.social-card:hover{transform:translateY(-4px);
+      border-color:#9cc8f2;box-shadow:var(--shadow-lg)}
+    .quick-tile,.card,.social-card{
+      background-image:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),
+        rgba(56,182,255,.15),rgba(56,182,255,0) 65%)}
+    .secondary-grid .quick-tile{background-image:
+      radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),
+        rgba(56,182,255,.16),rgba(56,182,255,0) 65%),
+      linear-gradient(180deg,var(--surface),var(--surface2))}
+  }
+  .quick-tile:active,.social-card:active{transform:scale(.985)}
+  .quick-tile .en{transition:color var(--dur-fast) var(--ease-soft)}
+  .stat{transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-soft)}
+  @media(hover:hover) and (pointer:fine){.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}}
+
+  /* hero: soft depth, slow living image (transform only) */
+  .hero-img{box-shadow:var(--shadow-lg);position:relative}
+  .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(200deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,
+      rgba(10,61,117,.10))}
+  .hero-img img{animation:heroDrift 16s var(--ease-soft) infinite alternate;will-change:transform}
+  @keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.5%)}}
+  .brand .tooth{transition:transform var(--dur) var(--ease-out)}
+  @media(hover:hover) and (pointer:fine){.brand:hover .tooth{transform:rotate(-7deg) scale(1.08)}}
+
+  /* reveal on scroll (GSAP-style stagger, vanilla + IntersectionObserver).
+     Hidden state exists only when JS adds .anim, so no-JS keeps everything visible. */
+  .anim .reveal{opacity:0;transform:translateY(16px);
+    transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
+    transition-delay:var(--rd,0s)}
+  .anim .reveal.in{opacity:1;transform:none}
+
+  /* folded section opening: content settles in with a short stagger */
+  .fold-body.just-opened>*{animation:foldIn .45s var(--ease-out) both}
+  .fold-body.just-opened>*:nth-child(2){animation-delay:.05s}
+  .fold-body.just-opened>*:nth-child(3){animation-delay:.10s}
+  .fold-body.just-opened>*:nth-child(4){animation-delay:.15s}
+  .fold-body.just-opened>*:nth-child(n+5){animation-delay:.20s}
+  @keyframes foldIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .fold-chev{transition:transform var(--dur) var(--ease-out),background-color var(--dur-fast) var(--ease-soft)}
+  .secondary-panel:not([hidden]){animation:panelIn .3s var(--ease-out) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .secondary-links a{animation:panelIn .35s var(--ease-out) both}
+  .secondary-links a:nth-child(2){animation-delay:.04s}
+  .secondary-links a:nth-child(3){animation-delay:.08s}
+  .secondary-links a:nth-child(4){animation-delay:.12s}
+  .secondary-links a:nth-child(5){animation-delay:.16s}
+  .secondary-links a:nth-child(6){animation-delay:.20s}
+
+  /* dynamic result cards settle in when filters/search re-render them */
+  .anim .card-in{animation:foldIn .4s var(--ease-out) both;animation-delay:var(--rd,0s)}
+
+  /* details, tables, misc refinement */
+  details.spec-card{transition:border-color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-fast) var(--ease-soft)}
+  details.spec-card[open]{border-color:#9cc8f2;background:#f2f9ff}
+  details.spec-card summary::marker{color:var(--teal)}
+  details.spec-card[open] p{animation:foldIn .3s var(--ease-out) both}
+  tbody tr{transition:background-color var(--dur-fast) var(--ease-soft)}
+  @media(hover:hover){tbody tr:hover{background:rgba(227,240,255,.55)}}
+  .stage,.viewer-stage,.bite-stage{box-shadow:inset 0 0 0 1px rgba(156,200,242,.35),var(--shadow-md)}
+  footer{margin-top:56px}
+  .handle{transition:border-color var(--dur-fast) var(--ease-soft),transform var(--dur-fast) var(--ease-out)}
+  @media(hover:hover) and (pointer:fine){.handle:hover{border-color:var(--mint);transform:translateY(-1px)}}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-img img{animation:none}
+    .anim .reveal{opacity:1;transform:none;transition:none}
+    .fold-body.just-opened>*,.secondary-panel:not([hidden]),.secondary-links a,
+    .anim .card-in,details.spec-card[open] p{animation:none}
+    .btn,.chip,.navlinks a,.secondary-links a,.more-toggle,.subject,.card,
+    .quick-tile,.social-card,.stat,.tool,.fold-toggle,.fold-chev,.brand .tooth{transition:none}
+    .btn:active,.chip:active,.quick-tile:active,.social-card:active{transform:none}
+  }
+  @media print{
+    .topnav,.scroll-progress{display:none!important}
+    .anim .reveal{opacity:1!important;transform:none!important}
+    body{background:#fff}
+  }
+
+  /* ===== language toggle: عربي / English ===== */
+  .lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:999px;
+    background:var(--surface2);border:1px solid var(--line);margin-inline-start:auto;flex:0 0 auto}
+  .lang-toggle button{min-height:40px;padding:6px 16px;border-radius:999px;border:none;
+    background:transparent;color:var(--teal-deep);font-weight:800;font-size:.92rem;
+    transition:background-color var(--dur-fast) var(--ease-soft),color var(--dur-fast) var(--ease-soft),
+      box-shadow var(--dur) var(--ease-soft),transform var(--dur-fast) var(--ease-out)}
+  .lang-toggle button:active{transform:scale(.96)}
+  .lang-toggle button[aria-pressed="true"]{background:linear-gradient(135deg,#0b6fd6,#38b6ff);
+    color:#fff;box-shadow:0 6px 16px rgba(11,111,214,.28)}
+  @media(max-width:640px){.lang-toggle button{min-height:38px;padding:5px 13px;font-size:.88rem}}
+  html[lang="en"] .fold-hint::after{content:"Tap to open"}
+  html[lang="en"] .fold-toggle[aria-expanded="true"] .fold-hint::after{content:"Open — tap to close"}
+  [dir="ltr"] .scroll-progress{transform-origin:left center}
+  [dir="ltr"] .subject,[dir="ltr"] .quick-tile,[dir="ltr"] .fold-toggle{text-align:left}
+  [dir="ltr"] th,[dir="ltr"] td{text-align:left}
+  [dir="ltr"] .item h3{text-align:left}
+  [dir="ltr"] .brand .en,[dir="ltr"] .hero h1 .accent{unicode-bidi:normal}
+  /* English mode: the name already reads Dental Library, hide its twin */
+  html[lang="en"] .brand .en,html[lang="en"] .hero h1 .accent{display:none}
+  @media (prefers-reduced-motion: reduce){.lang-toggle button{transition:none}}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -447,6 +616,10 @@
     <div class="brand">
       <svg class="tooth" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0b6fd6" d="M32 6c-4 0-6-2-11-2C12 4 6 11 6 20c0 7 3 10 4 17 1 6 2 21 8 21 5 0 4-13 7-18 1-2 3-3 7-3s6 1 7 3c3 5 2 18 7 18 6 0 7-15 8-21 1-7 4-10 4-17 0-9-6-16-15-16-5 0-7 2-11 2z"/></svg>
       مكتبة الأسنان <span class="en" style="color:var(--teal);font-size:.82rem">Dental Library</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="لغة الصفحة · Page language">
+      <button type="button" id="langAr" aria-pressed="true">عربي</button>
+      <button type="button" id="langEn" aria-pressed="false">English</button>
     </div>
     <span class="menu-label">القائمة الرئيسية</span>
     <div class="navlinks menu-main">
@@ -5156,6 +5329,665 @@ var INSTRUMENTS=[
   }else{
     ensureViewer();
     if(currentInst)selectInstrument(currentInst.id,false);
+  }
+})();
+</script>
+<script>
+/* ===== motion layer: reveal-on-scroll, nav depth + progress, fold settle,
+   cursor spotlight. Vanilla and light: transform/opacity only, passive
+   listeners, everything disabled under prefers-reduced-motion. ===== */
+(function(){
+  "use strict";
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(!reduce) document.documentElement.classList.add("anim");
+
+  /* --- nav shadow + reading progress --- */
+  var nav=document.querySelector(".topnav");
+  var bar=null;
+  if(nav&&!reduce){
+    bar=document.createElement("div");
+    bar.className="scroll-progress";
+    bar.setAttribute("aria-hidden","true");
+    nav.appendChild(bar);
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return;
+    ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var y=window.scrollY||0;
+      if(nav) nav.classList.toggle("scrolled",y>8);
+      if(bar){
+        var max=document.documentElement.scrollHeight-window.innerHeight;
+        bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";
+      }
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll,{passive:true});
+  onScroll();
+
+  if(reduce) return;
+
+  /* --- reveal on scroll with per-group stagger --- */
+  var groups=[
+    ".hero h1",".hero .lead",".hero-cta",".hero-img",
+    ".hero-stats .stat",".menu-group-head",".quick-tile",
+    "section.fold .fold-toggle","#tooth3d > h2","#tooth3d > .sub",
+    "footer .social-card","footer .admin-line"
+  ];
+  var seen=[];
+  groups.forEach(function(sel){
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el,i){
+      if(seen.indexOf(el)>=0) return;
+      seen.push(el);
+      el.classList.add("reveal");
+      /* stagger inside each group, capped so nothing feels slow */
+      el.style.setProperty("--rd",(Math.min(i,7)*0.06)+"s");
+    });
+  });
+  if("IntersectionObserver" in window){
+    function revealIn(el){
+      el.classList.add("in");
+      /* once settled, drop the stagger delay so hover/press stay instant */
+      setTimeout(function(){
+        el.classList.remove("reveal","in");
+        el.style.removeProperty("--rd");
+      },1100);
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          revealIn(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:0.08,rootMargin:"0px 0px -4% 0px"});
+    seen.forEach(function(el){ io.observe(el); });
+    /* safety: never leave anything on screen hidden */
+    setTimeout(function(){
+      seen.forEach(function(el){
+        if(el.classList.contains("reveal")&&
+           el.getBoundingClientRect().top<window.innerHeight) revealIn(el);
+      });
+    },4000);
+  }else{
+    seen.forEach(function(el){ el.classList.remove("reveal"); });
+  }
+
+  /* --- folded section content settles in when opened --- */
+  document.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest(".fold-toggle"):null;
+    if(!t) return;
+    var sec=t.closest("section.fold");
+    if(!sec) return;
+    requestAnimationFrame(function(){
+      if(t.getAttribute("aria-expanded")!=="true") return;
+      var body=sec.querySelector(":scope > .fold-body");
+      if(!body) return;
+      body.classList.remove("just-opened");
+      void body.offsetWidth; /* restart the animation */
+      body.classList.add("just-opened");
+      setTimeout(function(){ body.classList.remove("just-opened"); },900);
+    });
+  });
+
+  /* --- dynamically rendered result cards settle in (search / filters) --- */
+  if("MutationObserver" in window){
+    ["results","summaryResults"].forEach(function(id){
+      var host=document.getElementById(id);
+      if(!host) return;
+      var mo=new MutationObserver(function(muts){
+        var n=0;
+        muts.forEach(function(m){
+          [].slice.call(m.addedNodes).forEach(function(node){
+            if(node.nodeType!==1) return;
+            var cards=node.classList&&node.classList.contains("card")?[node]:
+              [].slice.call(node.querySelectorAll?node.querySelectorAll(".card"):[]);
+            cards.forEach(function(c){
+              if(c.classList.contains("card-in")) return;
+              c.style.setProperty("--rd",(Math.min(n,7)*0.045)+"s");
+              n++;
+              c.classList.add("card-in");
+            });
+          });
+        });
+      });
+      mo.observe(host,{childList:true,subtree:true});
+    });
+  }
+
+  /* --- cursor spotlight on tiles/cards (desktop pointers only) --- */
+  if(fine){
+    var spotSel=".quick-tile,.card,.social-card";
+    document.addEventListener("pointermove",function(e){
+      var el=e.target.closest?e.target.closest(spotSel):null;
+      if(!el) return;
+      var r=el.getBoundingClientRect();
+      el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+      el.style.setProperty("--my",(e.clientY-r.top)+"px");
+    },{passive:true});
+  }
+})();
+</script>
+<script>
+/* ===== language toggle: عربي / English =====
+   Switches the site interface (menus, headings, buttons, section text)
+   between Arabic (RTL) and English (LTR). Original Arabic text nodes are
+   remembered and restored exactly; content added later (search results,
+   tooth cards) is translated as it appears while English is on. */
+(function(){
+  "use strict";
+  var DICT={
+"القائمة الرئيسية — الأساسيات":"Main menu — the essentials",
+"مكتبة الأسنان":"Dental Library",
+"القائمة الرئيسية":"Main menu",
+"المكتبة":"Library",
+"Clinical حالات العيادة":"Clinical cases",
+"Instruments الأدوات":"Instruments",
+"الملخصات":"Summaries",
+"القائمة الثانوية":"More sections",
+"القائمة الثانوية · باقي الأقسام":"More sections · the rest",
+"· الأورثو":"· Ortho",
+"الأطفال":"Kids",
+"ثبّت الموقع":"Install",
+"أشهر مراجع طب الأسنان المعروفة مجمعة ليك حسب المادة، ومعاها محاضرات وامتحانات وملخصات ونموذج فك كامل ثلاثي الأبعاد بلثة حمراء واقعية وأسنان واقعية: اضغط أي سن وحتظهر ليك كل مواصفاتو في المواد — لثة وجراحة وبنج وأعصاب وجذور وغيرها — وكل جزء من السن مؤشر باسمو بالإنجليزية. والأورثو والعضات قسم براهو، وقسم أطفال من عمر يوم واحد لحدي ١٤ سنة مع أنواع التروما، وقسم":"The best-known dental references, gathered for you by subject, plus lectures, exams, summaries and a full 3D jaw model with realistic red gums and teeth: tap any tooth and all its specs across subjects appear — gums, surgery, anesthesia, nerves, roots and more — with every part labelled in English. Orthodontics and bites have their own section, kids dentistry runs from day one to age 14 with trauma types, and there is a",
+"لحالات العيادة لطلاب رابع وخامس وقسم":"section for 4th- and 5th-year students, and an",
+"للأدوات بشكل 3D. نموذج الفك":"section with the instruments in 3D. The",
+"مفتوح قدامك طوالي ما مطوي، وباقي الأقسام مطوية عشان الصفحة ما تطول. والترتيب بقى واضح من أول الموقع:":"jaw model is always open in front of you, while the other sections stay folded so the page stays short. And the order is clear from the top of the site:",
+"القائمة الرئيسية فيها الأساسيات، والقائمة الثانوية فيها باقي الأقسام":"the main menu holds the essentials, and the secondary menu holds the rest",
+"— اضغط اسم أي قسم وحيفتح وينزّلك ليهو.":"— tap any section name and it opens and scrolls you to it.",
+"تصفح المكتبة":"Browse the library",
+"جرّب نموذج":"Try the",
+"مادة في المكتبة":"items in the library",
+"مادة وتخصصاً":"subjects & specialties",
+"سمسترات منظمة":"organized semesters",
+"الأساسيات":"The essentials",
+"المحاضرات والامتحانات والملخصات والفك 3D وحالات العيادة والأدوات":"Lectures, exams, summaries, the 3D jaw, clinical cases and instruments",
+"المحاضرات":"Lectures",
+"مرتبة بالسمستر من ١ لي ١٠، مع زر تنزيل":"Organized by semester, 1 to 10, with a download button",
+"الامتحانات":"Exams",
+"امتحانات كل سمستر براهو، مع زر تنزيل":"Each semester's exams on their own, with a download button",
+"محلها براها هنا، جاهزة للمراجعة والتنزيل":"In their own place here, ready for revision and download",
+"الفك ثلاثي الأبعاد":"The 3D jaw",
+"لثة حمراء واقعية — اضغط أي سن لمواصفاتو في كل المواد":"Realistic red gums — tap any tooth for its specs in every subject",
+"حالات العيادة — رابع وخامس":"Clinical cases — 4th & 5th year",
+"حشوات وقلع وجذور وتنظيف وتركيبات وطوارئ: خطوات عملية وأدوات وأخطاء شائعة وفيديو لكل حالة":"Fillings, extractions, root canals, cleaning, prosthetics and emergencies: practical steps, instruments, common mistakes and a video for every case",
+"الأدوات بشكل 3D":"Instruments in 3D",
+"كل أداة بمجسّمها جوّه الموقع: لفّها بإصبعك واعرف شكلها واستعمالها بدون ما تطلع":"Every instrument as a 3D model inside the site: spin it with your finger and learn its shape and use without leaving",
+"القائمة الثانوية — باقي الأقسام":"Secondary menu — the rest of the sections",
+"باقي الأقسام":"The rest of the sections",
+"الأورثو والأطفال والمورفولوجي والأناتومي والهيستولوجي وتثبيت الموقع":"Orthodontics, kids, morphology, anatomy, histology and installing the site",
+"الأورثو والعضة":"Orthodontics & the bite",
+"المعكوسة والمفتوحة والمقفولة وكل العضات، قسم براهو":"Crossbite, open bite, deep bite and every bite type, in its own section",
+"أسنان الأطفال":"Kids' teeth",
+"من يوم واحد لحدي ١٤ سنة + التروما بأنواعها":"From day one to 14 years + every trauma type",
+"المورفولوجي":"Morphology",
+"شكل كل سن ووظيفتو وأسطحو وترقيم FDI":"Every tooth's shape, function and surfaces, and FDI numbering",
+"الأناتومي":"Anatomy",
+"أهم تراكيب الفم والفكين البتتكرر في المحاضرات والامتحانات":"The mouth and jaw structures that keep coming up in lectures and exams",
+"الهيستولوجي":"Histology",
+"أنسجة السن وما حوله تحت المجهر":"The tooth and its surrounding tissues under the microscope",
+"خليه زي التطبيق في شاشة تلفونك الرئيسية":"Make it like an app on your phone's home screen",
+"ابحث باسم الكتاب أو المؤلف، أو صفّي حسب النوع والمادة. المحاضرات والامتحانات مرتبة حسب السمستر من ١ لي ١٠، كل سمستر براهو: اضغط":"Search by book or author name, or filter by type and subject. Lectures and exams are organized by semester from 1 to 10, each semester on its own: tap",
+"محاضرات":"Lectures",
+"أو":"or",
+"امتحانات":"Exams",
+"وحتلقى أزرار السمسترات، وكل محاضرة وامتحان عندو زر":"and you will find the semester buttons; every lecture and exam has a clear",
+"تنزيل الملف":"Download file",
+"واضح جنب زر الفتح عشان تقدر تنزّلو في تلفونك. والملخصات محلها براها في":"button next to the open button so you can download it to your phone. Summaries have their own place in the",
+"قسم الملخصات":"Summaries section",
+"تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر، وزرها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن النسخ الكاملة للكتب محمية بحقوق النشر.":"below. Each reference card shows the author, edition and a short description, and its button opens the official publisher page with the contents and e-book or purchase options, because full book copies are copyright-protected.",
+"ابحث عن محاضرة، مرجع، امتحان…":"Search for a lecture, reference, exam…",
+"ابحث في المكتبة":"Search the library",
+"تصفية حسب النوع":"Filter by type",
+"· الكل":"· All",
+"· مراجع":"· References",
+"· محاضرات":"· Lectures",
+"· امتحانات":"· Exams",
+"اختار السمستر:":"Choose the semester:",
+"تصفية المحاضرات والامتحانات حسب السمستر":"Filter lectures and exams by semester",
+"تصفية حسب المادة":"Filter by subject",
+"الملخصات محلها براها هنا، مرتبة بالسمستر من ١ لي ١٠ عشان تلقى ملخص مادتك بسرعة قبل الامتحان. كل ملخص عندو زر":"Summaries have their own place here, organized by semester from 1 to 10 so you find your subject's summary quickly before the exam. Every summary has a",
+"جنب زر الفتح. وعندك ملخص مفيد لزملائك؟ أرسلو من زر بوت تيليجرام في أسفل الموقع وحيظهر هنا بعد مراجعتو.":"button next to the open button. Have a summary that would help your classmates? Send it via the Telegram bot button at the bottom of the site and it will appear here after review.",
+"ابحث في الملخصات باسم المادة أو الملخص…":"Search summaries by subject or title…",
+"ابحث في الملخصات":"Search the summaries",
+"ملخصات كل سمستر براهو — اختار السمستر:":"Each semester's summaries on their own — choose the semester:",
+"تصفية الملخصات حسب السمستر":"Filter summaries by semester",
+"الفك الكامل ثلاثي الأبعاد":"The full jaw in 3D",
+"الفكين العلوي والسفلي كاملين بـ٣٢ سنّاً مع اللثة الحمراء الواقعية":"Both upper and lower jaws complete with 32 teeth and realistic red gums",
+"والحنك":"and palate",
+"واللسان":"and tongue",
+"، وأسنان بشكل واقعي خفيف على التلفون. ما في قسم مواد هنا:":", with realistic teeth that stay light on the phone. There is no subjects section here:",
+"اضغط أي سن":"tap any tooth",
+"وحتظهر ليك في بطاقتو كل مواصفاتو في المواد —":"and its card shows all its specs across subjects —",
+"أمراض اللثة،":"periodontics,",
+"الجراحة والأعصاب وأماكن البنج،":"surgery, nerves and anesthesia points,",
+"وغيرها — مع مجسّمو وكل جزء فيه مؤشر باسمو بالإنجليزية":"and more — with its 3D model and every part labelled in English",
+"ومقطع طولي مؤشر وشرح كامل. والأورثو بس هو العندو":"plus a labelled longitudinal section and a full explanation. Only orthodontics has",
+"قسم براهو تحت":"its own section below",
+"فيه العضات كلها.":"with all the bite types.",
+"طريقة العرض":"View mode",
+"· الفك الكامل":"· Full jaw",
+"· السن وحده":"· Single tooth",
+"· اللب والقنوات":"· Pulp & canals",
+"· تدوير تلقائي":"· Auto-rotate",
+"اختيار الفك":"Choose the jaw",
+"الفكين معاً":"Both jaws",
+"· العلوي":"· Upper",
+"· السفلي":"· Lower",
+"· اللثة":"· Gums",
+"إعادة العرض":"Reset view",
+"نموذج فك كامل ثلاثي الأبعاد: اسحب للتدوير واضغط على أي سن لعرض مواصفاته":"Full 3D jaw model: drag to rotate and tap any tooth to see its specs",
+"اسحب للتدوير · اضغط على سن لاختياره":"Drag to rotate · tap a tooth to select it",
+"تكبير":"Zoom in",
+"تصغير":"Zoom out",
+"اختيار السن برقم FDI":"Choose a tooth by FDI number",
+"الصف الأول أسنان الفك العلوي والصف التاني أسنان الفك السفلي، مرقّمة بنظام":"The first row is the upper teeth and the second row the lower teeth, numbered in the",
+"كما تراها وأنت تنظر للمريض.":"system, as you see them facing the patient.",
+"مجسّم السن المختار ثلاثي الأبعاد: اسحب لتدويره":"3D model of the selected tooth: drag to rotate it",
+"اسحب لتدوير السن · قرّب بإصبعين للتكبير":"Drag to rotate the tooth · pinch to zoom",
+"طريقة عرض السن":"Tooth view mode",
+"· الشكل الخارجي":"· Outer shape",
+"· اللب والعصب":"· Pulp & nerve",
+"· أسماء الأجزاء":"· Part names",
+"جهة النظر للسن":"Tooth viewing side",
+"الدهليزي":"Buccal",
+"اللساني":"Lingual",
+"الإنسي":"Mesial",
+"الوحشي":"Distal",
+"الإطباقي":"Occlusal",
+"المينا والعاج":"Enamel & dentin",
+"الجذر والملاط":"Root & cementum",
+"اللب":"Pulp",
+"العصب":"Nerve",
+"الوعاء الدموي":"Blood vessel",
+"الأورثو والتقويم والعضة — قسم براهو":"Orthodontics & the bite — its own section",
+"الأورثو هو المادة الوحيدة العندها قسم براها هنا، لأن العضة بتتشاف على الفكين معاً ما على سن واحد. اختار نوع العضة — المعكوسة":"Orthodontics is the only subject with its own section here, because the bite is seen on both jaws together, not on one tooth. Choose the bite type — crossbite",
+"، المفتوحة":", open bite",
+"، المقفولة العميقة":", deep bite",
+"، الصنف الثاني والثالث، الازدحام والفراغات — وشوف شكلها في الرسم، وبعدها اضغط الزر عشان تشوفها على نموذج الفك ثلاثي الأبعاد باللثة الحمراء.":", Class II and III, crowding and spacing — see its shape in the drawing, then tap the button to see it on the 3D jaw model with the red gums.",
+"اختار العضة":"Choose the bite",
+"كل عضة بشكلها وشرحها بالمصطلحات الإنجليزية، وتقدر تطبّقها على نموذج الفك 3D فوق.":"Every bite with its shape and explanation in English terms, and you can apply it to the 3D jaw model above.",
+"أنواع العضة في الأورثو":"Orthodontic bite types",
+"· العضة الطبيعية":"· Normal bite",
+"· العضة المعكوسة":"· Crossbite",
+"· العضة المفتوحة":"· Open bite",
+"· العضة المقفولة":"· Deep bite",
+"· الصنف الثاني":"· Class II",
+"· الصنف الثالث":"· Class III",
+"· الازدحام":"· Crowding",
+"· الفراغات":"· Spacing",
+"رسم توضيحي لشكل العضة المختارة: أسنان علوية وسفلية بلثة حمراء":"Illustration of the selected bite: upper and lower teeth with red gums",
+"شوف العضة دي على نموذج الفك":"See this bite on the jaw model",
+"رجّع الفك للعضة الطبيعية":"Reset the jaw to a normal bite",
+"· أهم قياسين":"· The two key measurements",
+"الـ":"The",
+"هو تقدم القواطع العلوية أفقياً على السفلية، و":"is how far the upper incisors sit horizontally ahead of the lower ones, and",
+"هو تغطيتها عمودياً. الطبيعي في الاتنين حوالي ٢–٤ مم، وزيادتهم أو نقصانهم هي بداية تشخيص أي عضة.":"is their vertical overlap. Normal for both is about 2–4 mm, and more or less than that is where diagnosing any bite begins.",
+"· أورثو الأطفال":"· Kids orthodontics",
+"العضة المعكوسة عند الأطفال بتتعالج بدري بتوسيع الفك العلوي":"Crossbite in children is treated early by expanding the upper jaw",
+"، والصنف الثاني بأجهزة وظيفية":", Class II with functional appliances",
+"، والصنف الثالث بقناع الوجه":", Class III with a face mask",
+"، ومص الإصبع":", and thumb sucking",
+"بيعمل عضة مفتوحة وتقدم قواطع علوية لو استمر.":"causes an open bite and protruding upper incisors if it continues.",
+"· التقويم الثابت والشفاف":"· Fixed braces & clear aligners",
+"التقويم الثابت":"Fixed braces",
+"بأسلاك وحاصرات بيحرّك الأسنان بدقة عالية، والقوالب الشفافة":"with wires and brackets move teeth with high precision, while clear aligners",
+"متحركة وجميلة لكنها محتاجة التزام بلبسها أغلب اليوم. الاختيار حسب نوع العضة وازدحام الأسنان.":"are removable and discreet but need commitment to wear them most of the day. The choice depends on the bite type and crowding.",
+"حالات العيادة — لطلاب رابع وخامس":"Clinical cases — for 4th & 5th year",
+"الحالات البتجيك في العيادة فعلاً: حشوات":"The cases that actually come to you in the clinic: fillings",
+"، قلع بسيط وجراحي، علاج جذور، تنظيف وتلميع، تركيبات ثابتة ومتحركة، وطوارئ. اختار الحالة وحتلقى خطواتها العملية مرقمة من الاستقبال لحدي تعليمات ما بعد العلاج، وأدواتها — اضغط أي أداة وحتشوف شكلها 3D في":", simple and surgical extractions, root canal treatment, cleaning and polishing, fixed and removable prosthetics, and emergencies. Choose a case and you will find its practical steps numbered from reception to post-treatment instructions, and its instruments — tap any instrument to see it in 3D in the",
+"قسم الأدوات":"Instruments section",
+"— والأخطاء الشائعة البتقع فيها الطلبة، وزر بيوريك الحالة على نموذج الفك ثلاثي الأبعاد، وفيديو يوتيوب تعليمي مرتبط بيها. الخطوات دي مرجع للمراجعة قبل العيادة، وما بتغني عن إشراف الدكتور المشرف على حالتك.":"— plus the common mistakes students make, a button that shows the case on the 3D jaw model, and a related educational YouTube video. These steps are a revision reference before the clinic, and do not replace your supervising doctor.",
+"اختيار حالة العيادة":"Choose a clinical case",
+"الأدوات — شكلها 3D واستعمالها":"Instruments — their 3D shape & use",
+"كل أداة بصورتها واسمها بالإنجليزي واستعمالها، مرتبة حسب التخصص: فحص، حشوات، جذور، لثة وتنظيف، قلع وجراحة، وتركيبات. ولو ما عندك وقت تطلع من الموقع:":"Every instrument with its picture, English name and use, organized by specialty: examination, fillings, root canals, gums and cleaning, extraction and surgery, and prosthetics. And if you have no time to leave the site:",
+"اضغط أي أداة وحيظهر مجسّمها ثلاثي الأبعاد هنا":"tap any instrument and its 3D model appears here",
+"، لفّو بإصبعك وقرّبو عشان تعرف شكلها من كل الجهات، مع أسماء أجزائها بالإنجليزية":", spin it with your finger and zoom in to know its shape from every side, with its parts named in English",
+"ابحث عن أداة باسمها الإنجليزي أو العربي…":"Search for an instrument by its English or Arabic name…",
+"ابحث في الأدوات":"Search the instruments",
+"تصفية الأدوات حسب التخصص":"Filter instruments by specialty",
+"اسحب لتدوير الأداة · قرّب بإصبعين للتكبير":"Drag to rotate the instrument · pinch to zoom",
+"تكبير الأداة":"Zoom in on the instrument",
+"تصغير الأداة":"Zoom out on the instrument",
+"خيارات عرض الأداة":"Instrument view options",
+"أسنان الأطفال حسب العمر":"Kids' teeth by age",
+"حدّد عمر الطفل من":"Set the child's age from",
+"يوم واحد لحدي ١٤ سنة":"one day to 14 years",
+"وشوف الفك واللثة الحمراء والأسنان وهي بتتكوّن وتبزغ وتقع وتكتمل جذورها: الأسنان اللبنية":"and watch the jaw, the red gums and the teeth as they form, erupt, fall out and complete their roots: primary teeth",
+"والدائمة":"and permanent teeth",
+"وشكل كل واحدة فيهم. وما في قسم مواد هنا برضو:":"and the shape of each one. There is no subjects section here either:",
+"وحتظهر ليك في بطاقتو كل مواصفاتو —":"and its card shows all its specs —",
+"التروما بأنواعها، التسوس وعلاج اللب، الجراحة والبنج والأعصاب، أمراض اللثة، والحشوات وحافظ المسافة — مع مجسّمو وكل جزء مؤشر باسمو بالإنجليزية ومقارنة اللبني بالدائم. والأورثو في":"trauma types, caries and pulp treatment, surgery, anesthesia and nerves, gum disease, fillings and space maintainers — with its 3D model, every part labelled in English, and a primary-vs-permanent comparison. Orthodontics is in",
+"قسمو براهو فوق":"its own section above",
+". الأعمار تقريبية وبتختلف من طفل للتاني.":". Ages are approximate and vary from one child to another.",
+"العمر القبلو":"Previous age",
+"العمر البعدو":"Next age",
+"اختيار عمر الطفل من يوم واحد إلى ١٤ سنة":"Choose the child's age, from one day to 14 years",
+"يوم واحد":"1 day",
+"٦ شهور":"6 months",
+"سنة":"1 year",
+"٣ سنوات":"3 years",
+"٦ سنوات":"6 years",
+"٩ سنوات":"9 years",
+"١٢ سنة":"12 years",
+"١٤ سنة":"14 years",
+"مجموع الأسنان في الفم":"Total teeth in the mouth",
+"أسنان لبنية":"Primary teeth",
+"أسنان دائمة":"Permanent teeth",
+"مرحلة الإطباق":"Dentition stage",
+"طريقة عرض أسنان الأطفال":"Kids teeth view mode",
+"· تصميم الأرش":"· Arch design",
+"· تصميم السن وشكلها":"· Tooth design & shape",
+"اختيار الفك في قسم الأطفال":"Choose the jaw in the kids section",
+"نموذج فك الطفل ثلاثي الأبعاد حسب العمر: اسحب للتدوير واضغط على أي سن لعرض تفاصيله":"3D model of the child's jaw by age: drag to rotate and tap any tooth for its details",
+"تكبير فك الأطفال":"Zoom in on the kids jaw",
+"تصغير فك الأطفال":"Zoom out on the kids jaw",
+"سن لبني":"Primary tooth",
+"(أرقامه ٥١–٨٥)":"(numbers 51–85)",
+"سن دائم":"Permanent tooth",
+"(أرقامه ١١–٤٨)":"(numbers 11–48)",
+"اللثة الحمراء حول أعناق الأسنان، وشيلها بزر":"The red gums around the tooth necks — remove them with the",
+"عشان تشوف الجذور":"button to see the roots",
+"أسنان هذا العمر برقم FDI":"Teeth at this age by FDI number",
+"الأرقام دي هي الأسنان الموجودة في العمر المختار بس. اضغط أي رقم وحيظهر مجسّم السن وشرحو.":"These numbers are only the teeth present at the chosen age. Tap any number and the tooth's model and explanation appear.",
+"مجسّم سن الطفل المختار ثلاثي الأبعاد: اسحب لتدويره":"3D model of the selected child's tooth: drag to rotate it",
+"طريقة عرض سن الطفل":"Child tooth view mode",
+"جهة النظر لسن الطفل":"Child tooth viewing side",
+"مورفولوجي الأسنان":"Tooth morphology",
+"شكل كل سن ووظيفتو وأسطحو، وطريقة ترقيم الأسنان العالمية FDI. اضغط على أي رقم في الخريطة عشان تعرف اسم السن.":"Every tooth's shape, function and surfaces, and the universal FDI numbering system. Tap any number on the map to know the tooth's name.",
+"٨ أسنان":"8 teeth",
+"· القواطع":"· Incisors",
+"في المقدمة، حافتها حادة لقطع الأكل. القاطع المركزي":"At the front, with a sharp edge for cutting food. The central incisor",
+"والجانبي":"and lateral incisor",
+"في كل جهة، فوق وتحت.":"on each side, upper and lower.",
+"٤ أسنان":"4 teeth",
+"· الأنياب":"· Canines",
+"أطول الأسنان وأقواها، طرفها مدبب لتمزيق الأكل، وجذرها طويل بيديها ثبات كبير في الفك.":"The longest and strongest teeth, with a pointed tip for tearing food, and a long root that gives great stability in the jaw.",
+"· الضواحك":"· Premolars",
+"بين الناب والطواحن، غالباً بنتوءين":"Between the canine and the molars, usually with two cusps",
+"، بتساعد في الطحن والتمزيق. موجودة في الأسنان الدائمة بس.":", helping with grinding and tearing. Present only in the permanent dentition.",
+"١٢ سنّاً":"12 teeth",
+"· الطواحن":"· Molars",
+"في الخلف بسطح واسع ونتوءات متعددة لطحن الأكل. آخرها ضرس العقل":"At the back with a wide surface and multiple cusps for grinding food. The last of them is the wisdom tooth",
+"وقد لا يظهر عند بعض الناس.":"which may not appear in some people.",
+"· أسطح السن":"· Tooth surfaces",
+"· إنسي":"· Mesial",
+": السطح القريب من خط منتصف الفم.":": the surface nearest the mouth's midline.",
+"· وحشي":"· Distal",
+": السطح البعيد عن خط المنتصف.":": the surface farthest from the midline.",
+"· شفوي / دهليزي":"· Labial / Buccal",
+": جهة الشفة في الأمامية، وجهة الخد في الخلفية.":": the lip side at the front, and the cheek side at the back.",
+"· لساني / حنكي":"· Lingual / Palatal",
+": جهة اللسان في الفك السفلي، وجهة الحنك في العلوي.":": the tongue side in the lower jaw, and the palate side in the upper.",
+"· إطباقي / قاطع":"· Occlusal / Incisal",
+": سطح العض في الخلفية، والحافة القاطعة في الأمامية.":": the biting surface at the back, and the cutting edge at the front.",
+"· أجزاء السن":"· Parts of the tooth",
+"· التاج":"· Crown",
+": الجزء الظاهر فوق اللثة والمغطى بالمينا.":": the visible part above the gum, covered by enamel.",
+"· العنق":"· Neck",
+": منطقة التقاء التاج بالجذر عند خط اللثة.":": where the crown meets the root at the gum line.",
+"· الجذر":"· Root",
+": الجزء المثبت داخل عظم الفك والمغطى بالملاط.":": the part fixed inside the jaw bone, covered by cementum.",
+"· قمة الجذر":"· Root apex",
+": طرف الجذر، ومنها تدخل الأعصاب والأوعية للّب.":": the tip of the root, through which nerves and vessels enter the pulp.",
+"· الأسنان اللبنية":"· Primary teeth",
+"٢٠ سنّاً، و":"20 teeth, and",
+"· الدائمة":"· Permanent",
+"٣٢ سنّاً بضروس العقل.":"32 teeth including the wisdom teeth.",
+"· خريطة الترقيم":"· Numbering map",
+"الرقم الأول هو الربع: ١ علوي أيمن، ٢ علوي أيسر، ٣ سفلي أيسر، ٤ سفلي أيمن. الرقم التاني هو ترتيب السن من المنتصف للخلف. مثال:":"The first digit is the quadrant: 1 upper right, 2 upper left, 3 lower left, 4 lower right. The second digit is the tooth's order from the midline backwards. Example:",
+"يعني الطاحن الأول السفلي الأيسر. الأسنان اللبنية عند الأطفال أرقامها بنفس المنطق لكن أرباعها ٥ إلى ٨، وموجودة في":"means the lower left first molar. Children's primary teeth use the same logic but quadrants 5 to 8, and they are in the",
+"قسم الأطفال":"Kids section",
+"اضغط على أي رقم عشان يظهر اسم السن هنا، وحنوديك طوالي لمجسّمو وشرحو الكامل في قسم الفك ثلاثي الأبعاد.":"Tap any number and the tooth's name appears here, and we take you straight to its model and full explanation in the 3D jaw section.",
+"أهم تراكيب الفم والفكين البتتكرر في المحاضرات والامتحانات، باختصار واضح.":"The most important mouth and jaw structures that keep coming up in lectures and exams, in a clear summary.",
+"· عظام الفكين":"· Jaw bones",
+"الفك العلوي":"The maxilla",
+"ثابت وجزء من الجمجمة، فيه تجويف الجيب الأنفي الفكي":"is fixed and part of the skull, containing the maxillary sinus cavity",
+"القريب من جذور الطواحن العلوية.":"close to the upper molar roots.",
+"الفك السفلي":"The mandible",
+"هو العظم المتحرك الوحيد في الجمجمة، وبيتحرك من مفصل الفك":"is the only movable bone in the skull, moving at the jaw joint",
+"قدام الأذن.":"in front of the ear.",
+"· عضلات المضغ":"· Muscles of mastication",
+"أربع عضلات أساسية: العضلة الماضغة":"Four main muscles: masseter",
+"، والصدغية":", temporalis",
+"، والجناحية الإنسية":", and medial pterygoid",
+"بترفع الفك، والجناحية الوحشية":"raise the jaw, while the lateral pterygoid",
+"بتفتح وبتقدّم الفك. كلها بتتغذى من الفرع السفلي للعصب ثلاثي التوائم.":"opens and protrudes it. All are supplied by the mandibular division of the trigeminal nerve.",
+"· العصب ثلاثي التوائم":"· Trigeminal nerve",
+"العصب الحسي الرئيسي للوجه والأسنان. الفرع العلوي":"The main sensory nerve of the face and teeth. The maxillary division",
+"بيغذي أسنان الفك العلوي، والفرع السفلي":"supplies the upper teeth, and the mandibular division",
+"بيغذي أسنان الفك السفلي عبر العصب السنخي السفلي":"supplies the lower teeth through the inferior alveolar nerve",
+"، وده أساس التخدير الموضعي في العيادة.":", and this is the basis of local anesthesia in the clinic.",
+"· الغدد اللعابية":"· Salivary glands",
+"ثلاثة أزواج كبيرة: النكفية":"Three large pairs: parotid",
+"قدام الأذن، وتحت الفك":"in front of the ear, submandibular",
+"، وتحت اللسان":", and sublingual",
+". اللعاب بيرطّب الفم وبيبدأ هضم النشويات وبيحمي الأسنان من التسوس.":". Saliva moistens the mouth, begins starch digestion and protects teeth from caries.",
+"· اللسان والحنك":"· Tongue & palate",
+"اللسان عضلة للتذوق والكلام والبلع، وحليماته فيها براعم التذوق. الحنك الصلب":"The tongue is a muscle for taste, speech and swallowing, and its papillae hold the taste buds. The hard palate",
+"في الأمام عظمي، والحنك الرخو":"is bony at the front, and the soft palate",
+"في الخلف عضلي وينتهي باللهاة، وبيقفل مجرى الأنف أثناء البلع.":"is muscular at the back, ending in the uvula, and closes the nasal passage during swallowing.",
+"· التروية الدموية":"· Blood supply",
+"الشريان الفكي":"The maxillary artery",
+"، وهو فرع من الشريان السباتي الظاهر، هو المغذي الرئيسي للأسنان والفكين عبر فروعه السنخية العلوية والسفلية. الوريد الوجهي":", a branch of the external carotid artery, is the main supply to the teeth and jaws through its superior and inferior alveolar branches. The facial vein",
+"مهم سريرياً لاتصاله بأوردة داخل الجمجمة.":"is clinically important because it connects with veins inside the skull.",
+"أنسجة السن وما حوله تحت المجهر: تركيب كل نسيج ونسبة تمعدنه والخلايا المسؤولة عنه.":"The tooth and surrounding tissues under the microscope: each tissue's structure, mineral percentage and responsible cells.",
+"النسيج":"Tissue",
+"التمعدن التقريبي":"Approx. mineral",
+"أهم ما يميزه":"Key feature",
+"· المينا":"· Enamel",
+"٩٦٪":"96%",
+"أصلب نسيج في الجسم، مكوّن من قضبان":"The hardest tissue in the body, made of rods",
+"من بلورات الهيدروكسي أباتيت، تصنعه خلايا":"of hydroxyapatite crystals, made by",
+"ثم تختفي بعد بزوغ السن، فالمينا لا تتجدد.":"cells which then disappear after eruption, so enamel does not regenerate.",
+"· العاج":"· Dentin",
+"٧٠٪":"70%",
+"تحت المينا ويكوّن جسم السن، فيه أنابيب دقيقة":"Under the enamel, forming the tooth body, with tiny tubules",
+"تحمل امتدادات خلايا":"carrying the processes of",
+"، وعشان كده العاج حساس ويتكوّن طوال العمر.":"cells, which is why dentin is sensitive and keeps forming throughout life.",
+"· الملاط":"· Cementum",
+"٤٥–٥٠٪":"45–50%",
+"يغطي الجذر، وتلتصق به ألياف الرباط الداعم. يشبه العظم في تركيبه لكنه بدون أوعية دموية.":"Covers the root, with periodontal ligament fibers attached to it. Similar to bone in structure but without blood vessels.",
+"· اللب":"· Pulp",
+"غير متمعدن":"Not mineralized",
+"نسيج ضام رخو في قلب السن فيه أوعية وأعصاب، وتصطف خلايا":"Soft connective tissue in the heart of the tooth with vessels and nerves, lined by",
+"على جداره لتصنيع العاج. مسؤول عن الإحساس بالألم والحرارة.":"cells on its wall making dentin. Responsible for sensing pain and temperature.",
+"· رباط دواعم السن":"· Periodontal ligament",
+"ألياف كولاجين":"Collagen fibers",
+"تربط الملاط بعظم الفك، تمتص قوى المضغ وتسمح بحركة بسيطة للسن.":"Connect cementum to the jaw bone, absorb chewing forces and allow slight tooth movement.",
+"· العظم السنخي":"· Alveolar bone",
+"٦٥٪ تقريباً":"About 65%",
+"العظم المحيط بجذور الأسنان ويدعمها، ويتجدد باستمرار بتوازن بين البناء والهدم.":"The bone surrounding and supporting the tooth roots, constantly renewing in a balance between formation and resorption.",
+"غير متمعدنة":"Not mineralized",
+"نسيج أحمر يغطي عظم الفك ويحيط بعنق السن، وسلامتها أول خط دفاع ضد أمراض اللثة.":"Red tissue covering the jaw bone and surrounding the tooth neck; its health is the first line of defense against gum disease.",
+"· كيف يتكوّن السن؟":"· How does a tooth form?",
+"يبدأ السن من برعم صغير في الفك، ثم تتخصص الخلايا:":"The tooth starts from a small bud in the jaw, then the cells specialize:",
+"تصنع المينا من الخارج، و":"make enamel from outside, and",
+"تصنع العاج من الداخل، وبينهما يتشكل التاج ثم الجذر قبل البزوغ وبعده حتى يكتمل طرف الجذر.":"make dentin from inside; between them the crown forms, then the root, before and after eruption until the root tip completes.",
+"· لماذا يوجع السن؟":"· Why does a tooth hurt?",
+"المينا بلا أعصاب، لكن أنابيب العاج تنقل المؤثرات للّب الغني بالأعصاب. لما التسوس يوصل العاج يبدأ الألم مع الحلو والبارد، ولما يوصل اللب يبقى الألم شديداً ومستمراً، وده الفرق البتشوفه في العيادة كل يوم.":"Enamel has no nerves, but dentin tubules carry stimuli to the nerve-rich pulp. When caries reaches dentin, pain starts with sweet and cold; when it reaches the pulp, pain becomes severe and continuous — the difference you see in the clinic every day.",
+"خلي الموقع زي التطبيق في تلفونك":"Make the site like an app on your phone",
+"الموقع بيشتغل على أي تلفون، آيفون أو أندرويد، من المتصفح طوالي. ولو ضفته للشاشة الرئيسية بيفتح بأيقونة خاصة زي أي تطبيق.":"The site works on any phone, iPhone or Android, straight from the browser. Add it to your home screen and it opens with its own icon like any app.",
+"آيفون":"iPhone",
+"افتح رابط الموقع في متصفح":"Open the site link in the",
+"سفاري":"Safari",
+"اضغط زر":"Tap the",
+"المشاركة":"Share",
+"(المربع والسهم لفوق) تحت الشاشة.":"button (the square with an up arrow) at the bottom of the screen.",
+"اختار":"Choose",
+"إضافة إلى الشاشة الرئيسية":"Add to Home Screen",
+"اضغط":"Tap",
+"إضافة":"Add",
+"، وحتلقى أيقونة المكتبة جنب تطبيقاتك.":", and you will find the library icon next to your apps.",
+"أندرويد":"Android",
+"كروم":"Chrome",
+"القائمة":"the menu",
+"(النقاط الثلاثة) فوق الشاشة.":"(the three dots) at the top of the screen.",
+"تثبيت التطبيق":"Install app",
+"أكّد الإضافة، وحتظهر الأيقونة في شاشتك الرئيسية.":"Confirm, and the icon appears on your home screen.",
+"Dental Library | مكتبة الأسنان":"Dental Library",
+"مكتبة تعليمية لطلبة طب الأسنان. المحتوى للدراسة والمراجعة، وما بيغني عن محاضرات الجامعة ولا عن فحص طبيب الأسنان عند الألم أو التورم. والمحتوى بيُضاف تباعاً: مراجع، محاضرات، امتحانات وملخصات جديدة كل فترة.":"An educational library for dental students. The content is for study and revision, and does not replace university lectures or a dentist's examination when there is pain or swelling. New content is added over time: references, lectures, exams and summaries.",
+"تواصل معاي وتابعني":"Contact & follow me",
+"تيك توك":"TikTok",
+"فيديوهات أسنانك ببساطة التعليمية — اضغط للمتابعة والتواصل":"Your Teeth Simply educational videos — tap to follow and get in touch",
+"انستغرام":"Instagram",
+"ريلز ونصائح أسنان يومية — اضغط للمتابعة والتواصل":"Daily dental reels and tips — tap to follow and get in touch",
+"عندك محاضرة أو امتحان أو ملخص يفيد الطلاب؟":"Have a lecture, exam or summary that helps students?",
+"أرسل مساهمتك عبر بوت تيليجرام، وحتظهر في المكتبة في مكان سمسترها بعد مراجعتها، عشان الفايدة تعم كل الطلاب.":"Send your contribution via the Telegram bot, and it will appear in the library in its semester's place after review, so all students benefit.",
+"أرسل محاضرة أو امتحان أو ملخص":"Send a lecture, exam or summary",
+"إدارة: دكتور محمد الفائز أحمد التوم":"Managed by: Dr. Mohamed Al-Fayz Ahmed Al-Tom",
+/* dynamic interface labels */
+"تشريح الأسنان":"Dental Anatomy","علم أمراض الفم":"Oral Pathology","طب الفم":"Oral Medicine",
+"علاج الجذور":"Endodontics","أمراض اللثة":"Periodontics","التركيبات":"Prosthodontics",
+"تقويم الأسنان":"Orthodontics","جراحة الفم":"Oral Surgery","طب أسنان الأطفال":"Pedodontics",
+"الأشعة":"Oral Radiology","طب الأسنان التحفظي":"Operative Dentistry","خواص المواد":"Dental Materials",
+"التخدير الموضعي":"Local Anesthesia","زراعة الأسنان":"Implant Dentistry",
+"الكل":"All","افتح المادة":"Open item","صفحة الناشر الرسمية":"Official publisher page",
+"لا توجد نتائج":"No results","لا توجد ملخصات مطابقة":"No matching summaries",
+"قريباً":"Coming soon","المحتوى جاي في الطريق":"Content is on the way",
+"الملخصات جاية في الطريق":"Summaries are on the way",
+"كل سمستر براهو — اختار السمستر:":"Each semester on its own — choose the semester:",
+"بدون سمستر محدد":"No specific semester","ملخصات":"Summaries","مراجع":"References",
+"شوف الفيديو على يوتيوب":"Watch the video on YouTube","فيديو تعليمي على يوتيوب":"Educational video on YouTube",
+"فيديو تعليمي للحالة":"Educational video for this case","إمتى بنعملها؟":"When do we do it?",
+"وظيفته:":"Its function:","الخطوات العملية":"Practical steps","الأدوات":"Instruments",
+"أخطاء شائعة":"Common mistakes","شوفها على نموذج الفك":"See it on the jaw model",
+"العضة الطبيعية":"Normal bite","العضة المعكوسة":"Crossbite","العضة المفتوحة":"Open bite",
+"العضة المقفولة العميقة":"Deep bite","الصنف الثاني":"Class II","الصنف الثالث":"Class III",
+"ازدحام الأسنان":"Crowding","فراغات بين الأسنان":"Spacing",
+"الأسنان اللبنية الكاملة":"Complete primary dentition","الأسنان المختلطة":"Mixed dentition",
+"الأسنان الدائمة":"Permanent dentition","بدون أسنان · Gum Pads":"No teeth yet · Gum Pads",
+"وسائد لثوية من أول يوم":"Gum pads from day one","العمر:":"Age:",
+"جذر واحد":"One root","جذران":"Two roots","٣ جذور":"3 roots","قناة واحدة":"One canal",
+"قناتان":"Two canals","شكل الجذور":"Root shape","طبقات السن":"Tooth layers",
+"النتوءات والأسطح":"Cusps & surfaces","الأعصاب والأوعية":"Nerves & vessels",
+"الجذور والعظم":"Roots & bone","النمو والبزوغ واكتمال الجذر":"Growth, eruption & root completion",
+"النمو والبزوغ والوقوع":"Growth, eruption & exfoliation","التشريح السليم":"Normal anatomy",
+"اللثة السليمة":"Healthy gums","البلاك والجير":"Plaque & calculus","التهاب اللثة":"Gingivitis",
+"انحسار اللثة":"Gum recession","التهاب دواعم السن":"Periodontitis",
+"ضرس العقل":"Wisdom tooth","ضرس العقل العلوي":"Upper wisdom tooth","ضرس العقل السفلي":"Lower wisdom tooth",
+"الناب":"Canine","الناب العلوي":"Upper canine","الناب السفلي":"Lower canine",
+"القاطع المركزي":"Central incisor","القاطع الجانبي":"Lateral incisor",
+"الضاحك الأول":"First premolar","الضاحك الثاني":"Second premolar",
+"الطاحن الأول":"First molar","الطاحن الثاني":"Second molar",
+"العلوي الأيمن":"Upper right","العلوي الأيسر":"Upper left",
+"السفلي الأيسر":"Lower left","السفلي الأيمن":"Lower right",
+"الفحص والتشخيص":"Examination & diagnosis","الحشوات":"Fillings","اللثة والتنظيف":"Gums & cleaning",
+"القلع والجراحة":"Extraction & surgery","التركيبات والتيجان":"Prosthetics & crowns",
+"مراية الفم":"Mouth mirror","المسبر":"Explorer","ملقط وقف النزيف":"Hemostatic forceps",
+"سرنجة البنج":"Anesthesia syringe","التوربين":"Turbine handpiece","الهاندبيس البطيء":"Slow handpiece"
+};
+  var PHRASES=[
+    ["تنزيل الملف","Download file"],["افتح المادة","Open item"],
+    ["صفحة الناشر الرسمية","Official publisher page"],["لا توجد نتائج","No results"],
+    ["شوف الفيديو على يوتيوب","Watch the video on YouTube"],
+    ["اضغط للتشغيل هنا","tap to play here"],["سمستر","Semester"],
+    ["محاضرات","Lectures"],["امتحانات","Exams"],["ملخصات","Summaries"],
+    ["قريباً","Coming soon"],["سنّاً","teeth"],["سنوات","years"],["سنة","year"],
+    ["شهور","months"],["شهر","month"],["أيام","days"],["مادة","items"]
+  ];
+  var AR=/[\u0600-\u06FF]/;
+  var originals=new WeakMap();   /* text node -> original Arabic */
+  var attrOriginals=new WeakMap(); /* element -> {attr: original} */
+  var lang="ar";
+
+  function digits(s){
+    return s.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+            .replace(/٪/g,"%").replace(/،/g,",").replace(/؟/g,"?");
+  }
+  function translateString(s){
+    var t=s.replace(/\s+/g," ").trim();
+    if(!t||!AR.test(t)) return null;
+    if(DICT[t]) return DICT[t];
+    if(t.length>70) return digits(t)===t?null:digits(t);
+    var out=t,changed=false;
+    PHRASES.forEach(function(p){
+      if(out.indexOf(p[0])>=0){ out=out.split(p[0]).join(p[1]); changed=true; }
+    });
+    out=digits(out);
+    return (changed||out!==t)?out:null;
+  }
+  function translateNode(node){
+    if(node.nodeType===3){
+      var parent=node.parentNode;
+      if(!parent||parent.nodeName==="SCRIPT"||parent.nodeName==="STYLE") return;
+      if(!originals.has(node)) originals.set(node,node.nodeValue);
+      var en=translateString(originals.get(node));
+      if(en!==null){
+        var lead=/^\s/.test(originals.get(node))?" ":"";
+        var trail=/\s$/.test(originals.get(node))?" ":"";
+        node.nodeValue=lead+en+trail;
+      }
+      return;
+    }
+    if(node.nodeType!==1) return;
+    if(node.nodeName==="SCRIPT"||node.nodeName==="STYLE") return;
+    ["placeholder","aria-label","title"].forEach(function(attr){
+      var v=node.getAttribute&&node.getAttribute(attr);
+      if(!v||!AR.test(v)) return;
+      var store=attrOriginals.get(node);
+      if(!store){ store={}; attrOriginals.set(node,store); }
+      if(!(attr in store)) store[attr]=v;
+      var en=translateString(store[attr]);
+      if(en!==null) node.setAttribute(attr,en);
+    });
+    [].slice.call(node.childNodes).forEach(translateNode);
+  }
+  function restoreNode(node){
+    if(node.nodeType===3){
+      if(originals.has(node)) node.nodeValue=originals.get(node);
+      return;
+    }
+    if(node.nodeType!==1) return;
+    var store=attrOriginals.get(node);
+    if(store) Object.keys(store).forEach(function(attr){ node.setAttribute(attr,store[attr]); });
+    [].slice.call(node.childNodes).forEach(restoreNode);
+  }
+
+  var btnAr=document.getElementById("langAr");
+  var btnEn=document.getElementById("langEn");
+  if(!btnAr||!btnEn) return;
+  var metaDesc=document.querySelector('meta[name="description"]');
+  var arTitle=document.title;
+  var arDesc=metaDesc?metaDesc.getAttribute("content"):"";
+
+  function setLang(next){
+    if(next===lang) return;
+    lang=next;
+    var en=lang==="en";
+    document.documentElement.lang=en?"en":"ar";
+    document.documentElement.dir=en?"ltr":"rtl";
+    btnAr.setAttribute("aria-pressed",en?"false":"true");
+    btnEn.setAttribute("aria-pressed",en?"true":"false");
+    document.title=en?"Dental Library":arTitle;
+    if(metaDesc) metaDesc.setAttribute("content",en?
+      "Dental Library: references, lectures and exams, a full 3D jaw model, morphology, anatomy and histology.":arDesc);
+    if(en) translateNode(document.body); else restoreNode(document.body);
+    /* let the 3D canvases re-measure after the direction flip */
+    requestAnimationFrame(function(){ window.dispatchEvent(new Event("resize")); });
+  }
+  btnAr.addEventListener("click",function(){ setLang("ar"); });
+  btnEn.addEventListener("click",function(){ setLang("en"); });
+
+  /* content rendered later (filters, tooth cards) follows the language */
+  if("MutationObserver" in window){
+    var pending=false;
+    var mo=new MutationObserver(function(muts){
+      if(lang!=="en"||pending) return;
+      pending=true;
+      requestAnimationFrame(function(){
+        pending=false;
+        muts.forEach(function(m){
+          [].slice.call(m.addedNodes).forEach(translateNode);
+        });
+      });
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
   }
 })();
 </script>
