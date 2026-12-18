@@ -29,7 +29,6 @@
 2. عند ربط المستودع بـCloudflare (Connect to Git)، يُنشر كل تحديث تلقائياً على نفس رابط الموقع.
 3. ملفات Google (`google*.html`, `robots.txt`, `sitemap.xml`) يجب أن تبقى كما هي حتى لا تتأثر الفهرسة.
 
-كل push يمر بفحص تلقائي (GitHub Actions) يتحقق من سلامة JavaScript داخل `index.html` وصحة `manifest.webmanifest`.
 
 ## المساهمة بالمحتوى
 
