@@ -529,7 +529,7 @@
 
   /* reveal on scroll (GSAP-style stagger, vanilla + IntersectionObserver).
      Hidden state exists only when JS adds .anim, so no-JS keeps everything visible. */
-  .anim .reveal{opacity:0;transform:translateY(16px);
+  .anim .reveal{opacity:1;transform:translateY(10px);
     transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
     transition-delay:var(--rd,0s)}
   .anim .reveal.in{opacity:1;transform:none}
@@ -608,9 +608,6 @@
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="مكتبة الأسنان" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BW8RPEYWB0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BW8RPEYWB0');</script>
 </head>
@@ -663,7 +660,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1>مكتبة الأسنان <span class="accent en">Dental Library</span></h1>
-      <p class="lead">أشهر مراجع طب الأسنان المعروفة مجمعة ليك حسب المادة، ومعاها محاضرات وامتحانات وملخصات ونموذج فك كامل ثلاثي الأبعاد بلثة حمراء واقعية وأسنان واقعية: اضغط أي سن وحتظهر ليك كل مواصفاتو في المواد — لثة وجراحة وبنج وأعصاب وجذور وغيرها — وكل جزء من السن مؤشر باسمو بالإنجليزية. والأورثو والعضات قسم براهو، وقسم أطفال من عمر يوم واحد لحدي ١٤ سنة مع أنواع التروما، وقسم <span class="en">Clinical</span> لحالات العيادة لطلاب رابع وخامس وقسم <span class="en">Instruments</span> للأدوات بشكل 3D. نموذج الفك <span class="en">3D</span> مفتوح قدامك طوالي ما مطوي، وباقي الأقسام مطوية عشان الصفحة ما تطول. والترتيب بقى واضح من أول الموقع: <b>القائمة الرئيسية فيها الأساسيات، والقائمة الثانوية فيها باقي الأقسام</b> — اضغط اسم أي قسم وحيفتح وينزّلك ليهو.</p>
+      <p class="lead">أشهر مراجع طب الأسنان المعروفة مجمعة ليك حسب المادة، ومعاها محاضرات وامتحانات وملخصات ونموذج فك كامل ثلاثي الأبعاد بأسنان حقيقية بجذور مكشوفة ومقطع داخل السن: اضغط أي سن وحتظهر ليك كل مواصفاتو في المواد — لثة وجراحة وبنج وأعصاب وجذور وغيرها — وكل جزء من السن مؤشر باسمو بالإنجليزية. والأورثو والعضات قسم براهو، وقسم أطفال من عمر يوم واحد لحدي ١٤ سنة مع أنواع التروما، وقسم <span class="en">Clinical</span> لحالات العيادة لطلاب رابع وخامس وقسم <span class="en">Instruments</span> للأدوات بشكل 3D. نموذج الفك <span class="en">3D</span> مفتوح قدامك طوالي ما مطوي، وباقي الأقسام مطوية عشان الصفحة ما تطول. والترتيب بقى واضح من أول الموقع: <b>القائمة الرئيسية فيها الأساسيات، والقائمة الثانوية فيها باقي الأقسام</b> — اضغط اسم أي قسم وحيفتح وينزّلك ليهو.</p>
     </div>
   </div>
   <div class="wrap">
@@ -688,7 +685,7 @@
             <svg class="qt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01"/></svg><span class="en">QUESTION BANK</span><b>بنك الأسئلة</b><span>أسئلة اختيار من متعدد بإجاباتها وشرحها، اضغط أي سؤال وجاوب</span>
           </a>
           <a class="quick-tile" href="#tooth3d"><svg class="qt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
-            <span class="en">3D JAW</span><b>الفك ثلاثي الأبعاد</b><span>لثة حمراء واقعية — اضغط أي سن لمواصفاتو في كل المواد</span>
+            <span class="en">3D JAW</span><b>الفك ثلاثي الأبعاد</b><span>أسنان حقيقية بجذور مكشوفة ومقطع داخل السن — اضغط أي سن لمواصفاتو</span>
           </a>
           <a class="quick-tile" href="#clinical"><svg class="qt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
             <span class="en">CLINICAL</span><b>حالات العيادة — رابع وخامس</b><span>حشوات وقلع وجذور وتنظيف وتركيبات وطوارئ: خطوات عملية وأدوات وأخطاء شائعة وفيديو لكل حالة</span>
@@ -825,12 +822,13 @@
     .jaw-selected small{display:block;font-weight:600;opacity:.85;font-size:.8rem}
   </style>
   <h2><span class="en">3D Full Jaw</span> <span style="font-size:.55em;color:var(--muted)">الفك الكامل ثلاثي الأبعاد</span></h2>
-  <p class="sub">الفكين العلوي والسفلي كاملين بـ٣٢ سنّاً مع اللثة الحمراء الواقعية <span class="en">Gingiva</span> والحنك <span class="en">Palate</span> واللسان <span class="en">Tongue</span>، وأسنان بشكل واقعي خفيف على التلفون. ما في قسم مواد هنا: <b>اضغط أي سن</b> وحتظهر ليك في بطاقتو كل مواصفاتو في المواد — <span class="en">Periodontics</span> أمراض اللثة، <span class="en">Oral Surgery &amp; Local Anesthesia</span> الجراحة والأعصاب وأماكن البنج، <span class="en">Endodontics, Operative, Prosthodontics, Implant</span> وغيرها — مع مجسّمو وكل جزء فيه مؤشر باسمو بالإنجليزية <span class="en">Enamel, Dentin, Pulp, Root Canal, Apex…</span> ومقطع طولي مؤشر وشرح كامل. والأورثو بس هو العندو <a href="#orthodontics">قسم براهو تحت</a> فيه العضات كلها.</p>
+  <p class="sub">الفكين العلوي والسفلي كاملين بـ٣٢ سنّاً بشكل حقيقي: تيجان عاجية شفافة الأطراف وجذور طويلة بلون بيج وردي مكشوفة زي الصورة، واضغط زر اللثة <span class="en">Gingiva</span> عشان ترجع اللثة الحمراء الواقعية <span class="en">Gingiva</span> والحنك <span class="en">Palate</span> واللسان <span class="en">Tongue</span>، وأسنان بشكل واقعي خفيف على التلفون. ما في قسم مواد هنا: <b>اضغط أي سن</b> وحتظهر ليك في بطاقتو كل مواصفاتو في المواد — <span class="en">Periodontics</span> أمراض اللثة، <span class="en">Oral Surgery &amp; Local Anesthesia</span> الجراحة والأعصاب وأماكن البنج، <span class="en">Endodontics, Operative, Prosthodontics, Implant</span> وغيرها — مع مجسّمو وكل جزء فيه مؤشر باسمو بالإنجليزية <span class="en">Enamel, Dentin, Pulp, Root Canal, Apex…</span> ومقطع طولي مؤشر وشرح كامل. والأورثو بس هو العندو <a href="#orthodontics">قسم براهو تحت</a> فيه العضات كلها.</p>
 
 
   <div class="stage-wrap">
     <div>
       <div class="modes" role="group" aria-label="طريقة العرض">
+        <button class="chip" id="jawRealistic" aria-pressed="true"><span class="en">Realistic Teeth</span> · أسنان حقيقية</button>
         <button class="chip" data-jawmode="jaw" aria-pressed="true"><span class="en">Full Jaw</span> · الفك الكامل</button>
         <button class="chip" data-jawmode="single" aria-pressed="false"><span class="en">Single Tooth</span> · السن وحده</button>
         <button class="chip" data-jawmode="pulp" aria-pressed="false"><span class="en">Pulp &amp; Canals</span> · اللب والقنوات</button>
@@ -840,13 +838,13 @@
         <button class="chip" data-jawfilter="both" aria-pressed="true">الفكين معاً</button>
         <button class="chip" data-jawfilter="upper" aria-pressed="false"><span class="en">Upper</span> · العلوي</button>
         <button class="chip" data-jawfilter="lower" aria-pressed="false"><span class="en">Lower</span> · السفلي</button>
-        <button class="chip" id="jawGingiva" aria-pressed="true"><span class="en">Gingiva</span> · اللثة</button>
+        <button class="chip" id="jawGingiva" aria-pressed="false"><span class="en">Gingiva</span> · اللثة</button>
         <button class="chip" id="jawReset">إعادة العرض</button>
       </div>
-      <div class="stage" id="adultStage">
+      <div class="stage realistic" id="adultStage">
         <canvas id="jawCanvas" aria-label="نموذج فك كامل ثلاثي الأبعاد: اسحب للتدوير واضغط على أي سن لعرض مواصفاته"></canvas>
         <div class="jaw-selected" id="jawSelected"></div>
-        <div class="stage-hint" id="adultHint">اسحب للتدوير · اضغط على سن لاختياره</div>
+        <div class="stage-hint" id="adultHint">أسنان حقيقية بجذور مكشوفة · اسحب للتدوير واضغط أي سن</div>
         <div class="stage-tools">
           <button class="tool" id="jawZoomIn" aria-label="تكبير">+</button>
           <button class="tool" id="jawZoomOut" aria-label="تصغير">−</button>
@@ -867,6 +865,7 @@
           <div class="modes viewer-modes" role="group" aria-label="طريقة عرض السن">
             <button class="chip" data-vmode="exterior" aria-pressed="true"><span class="en">Exterior</span> · الشكل الخارجي</button>
             <button class="chip" data-vmode="pulp" aria-pressed="false"><span class="en">Pulp &amp; Nerve</span> · اللب والعصب</button>
+            <button class="chip" data-vmode="cross" aria-pressed="false"><span class="en">Inside the Tooth</span> · مقطع داخل السن</button>
             <button class="chip" data-vlabels aria-pressed="true"><span class="en">Labels</span> · أسماء الأجزاء</button>
           </div>
           <div class="modes viewer-modes" role="group" aria-label="جهة النظر للسن">
@@ -881,7 +880,10 @@
             <span><span class="dot" style="background:#b07a4a"></span>الجذر والملاط <span class="en">Root &amp; Cementum</span></span>
             <span><span class="dot" style="background:#d94f63"></span>اللب <span class="en">Pulp</span></span>
             <span><span class="dot" style="background:#f2c230"></span>العصب <span class="en">Nerve</span></span>
-            <span><span class="dot" style="background:#c62828"></span>الوعاء الدموي <span class="en">Blood Vessel</span></span>
+            <span><span class="dot" style="background:#c62828"></span>الشريان <span class="en">Artery</span></span>
+            <span><span class="dot" style="background:#2456c8"></span>الوريد <span class="en">Vein</span></span>
+            <span><span class="dot" style="background:#e56b8a"></span>رباط دواعم السن <span class="en">Periodontal Ligament</span></span>
+            <span><span class="dot" style="background:#e3d3ae"></span>العظم <span class="en">Alveolar Bone</span></span>
           </div>
         </div>
         <div id="jawDetailText"></div>
@@ -1108,6 +1110,7 @@
           <div class="modes viewer-modes" role="group" aria-label="طريقة عرض سن الطفل">
             <button class="chip" data-vmode="exterior" aria-pressed="true"><span class="en">Exterior</span> · الشكل الخارجي</button>
             <button class="chip" data-vmode="pulp" aria-pressed="false"><span class="en">Pulp &amp; Nerve</span> · اللب والعصب</button>
+            <button class="chip" data-vmode="cross" aria-pressed="false"><span class="en">Inside the Tooth</span> · مقطع داخل السن</button>
             <button class="chip" data-vlabels aria-pressed="true"><span class="en">Labels</span> · أسماء الأجزاء</button>
           </div>
           <div class="modes viewer-modes" role="group" aria-label="جهة النظر لسن الطفل">
@@ -1122,7 +1125,10 @@
             <span><span class="dot" style="background:#b07a4a"></span>الجذر والملاط <span class="en">Root &amp; Cementum</span></span>
             <span><span class="dot" style="background:#d94f63"></span>اللب <span class="en">Pulp</span></span>
             <span><span class="dot" style="background:#f2c230"></span>العصب <span class="en">Nerve</span></span>
-            <span><span class="dot" style="background:#c62828"></span>الوعاء الدموي <span class="en">Blood Vessel</span></span>
+            <span><span class="dot" style="background:#c62828"></span>الشريان <span class="en">Artery</span></span>
+            <span><span class="dot" style="background:#2456c8"></span>الوريد <span class="en">Vein</span></span>
+            <span><span class="dot" style="background:#e56b8a"></span>رباط دواعم السن <span class="en">Periodontal Ligament</span></span>
+            <span><span class="dot" style="background:#e3d3ae"></span>العظم <span class="en">Alveolar Bone</span></span>
           </div>
         </div>
         <div id="kidsDetailText"></div>
@@ -1889,7 +1895,9 @@ lower: [
   clin:"أكثر الأسنان انطماراً Impaction، وقربه من العصب السنخي السفلي يجعل خلعه الجراحي يحتاج أشعة بانورامية وأحياناً مقطعية CBCT."}
 ]};
 
-(function(){
+/* the jaw builds when its section nears the screen (or shortly after load),
+   so the page itself opens fast even on weak phones */
+function initAdultJaw(){
   var canvas=document.getElementById("jawCanvas");
   var detail=document.getElementById("jawDetail");
   var badge=document.getElementById("jawSelected");
@@ -1898,37 +1906,63 @@ lower: [
     return;
   }
   var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.14;
+  renderer.toneMappingExposure=1.06;
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(36,1,0.1,100);
   try{
     var pmrem=new THREE.PMREMGenerator(renderer);
     scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
   }catch(e){}
-  scene.add(new THREE.HemisphereLight(0xffffff,0x9db8b2,0.5));
-  var key=new THREE.DirectionalLight(0xffffff,1.35); key.position.set(-6,9,8); scene.add(key);
-  var fill=new THREE.DirectionalLight(0xe6f6f0,0.45); fill.position.set(7,3,6); scene.add(fill);
-  var rim=new THREE.DirectionalLight(0xffffff,0.8); rim.position.set(0,5,-9); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff6e8,0x5a6a72,0.38));
+  var key=new THREE.DirectionalLight(0xfff2df,2.1); key.position.set(-7,10,9); scene.add(key);
+  var fill=new THREE.DirectionalLight(0xdcecf5,0.65); fill.position.set(8,2,7); scene.add(fill);
+  var rim=new THREE.DirectionalLight(0xffffff,1.35); rim.position.set(0,6,-10); scene.add(rim);
+  var under=new THREE.DirectionalLight(0xffe4c4,0.35); under.position.set(0,-9,6); scene.add(under);
 
   /* ---------- geometry builders ---------- */
   function smooth(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
   function lerp(a,b,t){return a+(b-a)*t;}
   function mixColor(c1,c2,t){return [lerp(c1[0],c2[0],t),lerp(c1[1],c2[1],t),lerp(c1[2],c2[2],t)];}
-  var IVORY=[0.945,0.91,0.825], CREAM=[0.875,0.775,0.595],
-      ROOT_TOP=[0.88,0.72,0.52], ROOT_TIP=[0.75,0.575,0.395];
+  /* realistic palette (linear-space vertex colours): warm dentin at the neck,
+     ivory crown, translucent bluish incisal edge, pink-beige cementum roots */
+  var CROWN_K=1.10, ROOT_K=1.02;
+  function makeToothMaterial(extra){
+    var mat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.22,metalness:0,
+      clearcoat:0.85,clearcoatRoughness:0.22,sheen:0.5,sheenColor:new THREE.Color(0xfff0d6),
+      specularIntensity:1.0,ior:1.45,
+      emissive:0x0a8577,emissiveIntensity:0,envMapIntensity:0.7});
+    if(extra) for(var k in extra) mat[k]=extra[k];
+    /* enamel is glossy, cementum is satin: vary roughness + a soft fresnel
+       subsurface glow by the per-vertex aEnamel factor */
+    mat.onBeforeCompile=function(sh){
+      sh.vertexShader=sh.vertexShader
+        .replace("#include <common>","#include <common>\nattribute float aEnamel; varying float vEnamel;")
+        .replace("#include <begin_vertex>","#include <begin_vertex>\nvEnamel=aEnamel;");
+      sh.fragmentShader=sh.fragmentShader
+        .replace("#include <common>","#include <common>\nvarying float vEnamel;")
+        .replace("#include <roughnessmap_fragment>",
+          "#include <roughnessmap_fragment>\nroughnessFactor=mix(0.48,0.12,vEnamel);")
+        .replace("#include <emissivemap_fragment>",
+          "#include <emissivemap_fragment>\nfloat toothFres=pow(1.0-saturate(dot(normalize(vViewPosition),normal)),3.0);\n"
+          +"totalEmissiveRadiance+=vec3(1.0,0.82,0.60)*toothFres*(0.015+0.055*vEnamel);");
+    };
+    mat.customProgramCacheKey=function(){return "tooth-realistic";};
+    return mat;
+  }
 
   var toothGeoCache={};
   function buildTooth(spec,dir,mirror){
     var cacheKey=spec.en+"|"+spec.size.join(",")+"|"+dir+"|"+mirror;
     if(toothGeoCache[cacheKey]) return toothGeoCache[cacheKey];
-    var pos=[],col=[],idx=[];
+    var primary=spec.en.indexOf("Primary")===0;
+    var pos=[],col=[],ena=[],idx=[];
     var flip=(dir*mirror)<0;
-    function vert(x,y,z,c){
-      pos.push(x*mirror,y*dir,z); col.push(c[0],c[1],c[2]);
+    function vert(x,y,z,c,e){
+      pos.push(x*mirror,y*dir,z); col.push(c[0],c[1],c[2]); ena.push(e);
       return pos.length/3-1;
     }
     function tri(a,b,c){ if(flip) idx.push(a,c,b); else idx.push(a,b,c); }
@@ -1937,27 +1971,67 @@ lower: [
       var c=Math.cos(t),s=Math.sin(t);
       return [rx*Math.sign(c)*Math.pow(Math.abs(c),p), rz*Math.sign(s)*Math.pow(Math.abs(s),p)];
     }
-    var SEG=32, md=spec.size[0]*1.07, fl=spec.size[1]*1.05, crownL=spec.size[2]*1.18, rootL=spec.size[3]*0.94;
-    var topFx = spec.cat==="anterior"?0.90 : spec.cat==="canine"?0.72 : 0.88;
-    var topFz = spec.cat==="anterior"?0.27 : spec.cat==="canine"?0.52 : 0.86;
-    var neckF = spec.cat==="molar"?0.84 : 0.79;
-    var sq = spec.cat==="molar"?0.82 : spec.cat==="premolar"?0.86 : 0.97;
-    function crownFx(t){ return t<0.35? lerp(neckF,1,smooth(0,0.35,t)) : lerp(1,topFx,smooth(0.35,1,t)); }
-    function crownFz(t){ return t<0.35? lerp(neckF,1,smooth(0,0.35,t)) : lerp(1,topFz,smooth(0.35,1,t)); }
-    /* crown side wall: neck -> rim */
-    var RINGS=12, rings=[];
+    var SEG=38, md=spec.size[0]*1.07, fl=spec.size[1]*1.05,
+        crownL=spec.size[2]*CROWN_K, rootL=spec.size[3]*ROOT_K;
+    var topFx = spec.cat==="anterior"?0.90 : spec.cat==="canine"?0.70 : 0.88;
+    var topFz = spec.cat==="anterior"?0.26 : spec.cat==="canine"?0.50 : 0.86;
+    var neckF = primary?0.72 : spec.cat==="molar"?0.84 : 0.79;
+    var sq = spec.cat==="molar"?0.80 : spec.cat==="premolar"?0.85 : 0.96;
+    var NECK_C = primary?[0.76,0.66,0.48]:[0.60,0.42,0.24];
+    var MID_C  = primary?[0.89,0.87,0.79]:[0.82,0.72,0.53];
+    var TIP_C  = primary?[0.90,0.93,0.96]:[0.85,0.88,0.91];
+    var CUSP_C = primary?[0.89,0.87,0.78]:[0.84,0.75,0.59];
+    var ROOT_TOP=[0.48,0.30,0.17], ROOT_MID=[0.40,0.23,0.13], ROOT_TIP=[0.27,0.14,0.08];
+    function crownFx(t){ return t<0.30? lerp(neckF,1,smooth(0,0.30,t))
+      : t<0.62? lerp(1,0.99,smooth(0.30,0.62,t)) : lerp(0.99,topFx,smooth(0.62,1,t)); }
+    function crownFz(t){ return t<0.30? lerp(neckF,1,smooth(0,0.30,t))
+      : t<0.62? lerp(1,0.97,smooth(0.30,0.62,t)) : lerp(0.97,topFz,smooth(0.62,1,t)); }
+    function crownColor(t,buccal){
+      var c=t<0.45? mixColor(NECK_C,MID_C,smooth(0.02,0.45,t))
+                  : mixColor(MID_C,(spec.cat==="molar"||spec.cat==="premolar")?CUSP_C:TIP_C,smooth(0.55,1,t));
+      var warm=1-0.05*(1-buccal);
+      return [c[0]*warm,c[1]*warm,c[2]*warm];
+    }
+    /* crown side wall: CEJ neck -> incisal/occlusal rim, with cervical bulge,
+       lingual concavity + cingulum, developmental grooves and perikymata */
+    var RINGS=15, rings=[];
     for(var i=0;i<=RINGS;i++){
       var t=i/RINGS, ring=[];
       var rx=md/2*crownFx(t), rz=fl/2*crownFz(t);
-      var y=crownL*(t<1?t:0.985);
-      var c=mixColor(CREAM,IVORY,smooth(0.05,0.75,t));
       for(var j=0;j<SEG;j++){
-        var th0=j/SEG*Math.PI*2;
+        var th0=j/SEG*Math.PI*2, sn=Math.sin(th0), cs=Math.cos(th0);
         var pt=superPt(th0,rx,rz,sq);
-        var buccal=Math.max(0,Math.sin(th0));
-        var lobes=(spec.cat==="anterior"||spec.cat==="canine")?0.022*Math.cos(th0*3)*buccal:0.014*Math.cos(th0*2)*buccal;
-        var stri=0.99+0.008*Math.sin(th0*22+t*4)+lobes+0.028*smooth(0.72,1,t)*buccal;
-        ring.push(vert(pt[0],y,pt[1],[Math.min(1,c[0]*stri),Math.min(1,c[1]*stri),Math.min(1,c[2]*stri)]));
+        var buccal=Math.max(0,sn), lingual=Math.max(0,-sn);
+        var nx=md?pt[0]/(md/2):0;
+        /* lingual surface flattens / hollows, cingulum swells at the neck */
+        if(lingual>0){
+          var hollow=spec.cat==="anterior"?0.70+0.30*t : spec.cat==="canine"?0.78+0.22*t : 0.94;
+          pt[1]*=lerp(1,hollow,lingual);
+          if(spec.cat==="anterior"||spec.cat==="canine")
+            pt[1]-=fl*0.16*Math.exp(-Math.pow(nx/0.30,2))*Math.exp(-Math.pow((t-0.16)/0.16,2))*lingual;
+        }
+        /* buccal convexity in the cervical third */
+        pt[1]+=fl*0.045*Math.pow(buccal,3)*Math.sin(Math.PI*Math.min(1,t*1.12));
+        /* developmental grooves between the three labial lobes */
+        var groove=0;
+        if((spec.cat==="anterior"||spec.cat==="canine")&&buccal>0.3){
+          groove=(Math.exp(-Math.pow((nx-0.34)/0.08,2))+Math.exp(-Math.pow((nx+0.34)/0.08,2)))
+            *buccal*smooth(0.12,0.45,t)*(1-smooth(0.78,1,t));
+          pt[1]-=fl*0.018*groove;
+        }
+        /* perikymata micro-ripple + slight distal taper */
+        var ripple=1+0.004*Math.sin(t*88)*buccal;
+        pt[0]*=ripple*(nx>0?1-0.05*smooth(0.5,1,t)*nx:1);
+        pt[1]*=ripple;
+        /* CEJ curves up toward the crown on mesial/distal, distal corner rounder */
+        var y=crownL*t+(1-t)*crownL*0.055*Math.abs(cs)
+          -(spec.cat==="anterior"?crownL*0.045*smooth(0.55,1,nx)*smooth(0.7,1,t):0);
+        if(t===1) y=crownL*0.985-(spec.cat==="anterior"?crownL*0.045*smooth(0.55,1,nx):0);
+        var c=crownColor(t,buccal);
+        var shade=(1-0.055*groove)*(0.995+0.005*Math.sin(th0*26+t*5));
+        ring.push(vert(pt[0],y,pt[1],
+          [Math.min(1,c[0]*shade),Math.min(1,c[1]*shade),Math.min(1,c[2]*shade)],
+          0.55+0.45*t));
       }
       rings.push(ring);
     }
@@ -1965,29 +2039,35 @@ lower: [
       var jn=(j2+1)%SEG;
       quad(rings[i2][j2],rings[i2][jn],rings[i2+1][jn],rings[i2+1][j2]);
     }
-    /* occlusal / incisal top disc with cusps */
-    var topRx=md/2*topFx, topRz=fl/2*topFz, DR=8, disc=[];
+    /* occlusal / incisal top: cusps, stained fissures, translucent edge */
+    var topRx=md/2*topFx, topRz=fl/2*topFz, DR=9, disc=[];
     for(var r=0;r<=DR;r++){
       var rr=r/DR, ring2=[];
       for(var j3=0;j3<SEG;j3++){
         var th=j3/SEG*Math.PI*2, p2=superPt(th,topRx*rr,topRz*rr,sq);
-        var nx=topRx? p2[0]/(md/2):0, nz=fl? p2[1]/(fl/2):0;
+        var nx2=md? p2[0]/(md/2):0, nz=fl? p2[1]/(fl/2):0;
         var y2=crownL-spec.dip;
         for(var k=0;k<spec.cusps.length;k++){
           var cu=spec.cusps[k];
-          var d2=(nx-cu[0])*(nx-cu[0])+(nz-cu[1])*(nz-cu[1]);
-          y2+=cu[2]*Math.exp(-d2/0.16);
+          var d2=(nx2-cu[0])*(nx2-cu[0])+(nz-cu[1])*(nz-cu[1]);
+          y2+=cu[2]*1.15*Math.exp(-d2/0.13);
         }
         if(spec.cat==="anterior"){
-          y2=crownL-0.10*Math.abs(nz)*fl + 0.012*Math.cos(nx*9.4)*(1-Math.abs(nx));
+          y2=crownL-0.10*Math.abs(nz)*fl+0.014*Math.cos(nx2*9.4)*(1-Math.abs(nx2))
+            -crownL*0.045*smooth(0.55,1,nx2);
         }
-        var rimY=crownL*0.985;
-        var e=smooth(0.72,1,rr);
+        var rimY=crownL*0.985-(spec.cat==="anterior"?crownL*0.045*smooth(0.55,1,nx2):0);
+        var e=smooth(0.74,1,rr);
         y2=y2*(1-e)+rimY*e;
         var fissure=(spec.cat==="molar"||spec.cat==="premolar")
-          ? Math.exp(-(nz*nz)/0.012)*0.16+Math.exp(-(nx*nx)/0.012)*0.10 : 0;
-        var shade=1-0.10*Math.exp(-(nx*nx+nz*nz)/0.25)*(spec.cat==="molar"||spec.cat==="premolar"?1:0)-fissure;
-        ring2.push(vert(p2[0],y2,p2[1],[IVORY[0]*shade,IVORY[1]*shade,IVORY[2]*shade]));
+          ? Math.min(1,Math.exp(-(nz*nz)/0.010)*0.85+Math.exp(-(nx2*nx2)/0.010)*0.55)
+            *(1-smooth(0.75,1,rr)) : 0;
+        var base=(spec.cat==="anterior"||spec.cat==="canine")?TIP_C:CUSP_C;
+        var c2=mixColor(base,[0.42,0.29,0.16],fissure*0.55);
+        var shade2=1-0.08*Math.exp(-(nx2*nx2+nz*nz)/0.25)
+          *((spec.cat==="molar"||spec.cat==="premolar")?1:0);
+        ring2.push(vert(p2[0],y2,p2[1],
+          [c2[0]*shade2,c2[1]*shade2,c2[2]*shade2],1));
       }
       disc.push(ring2);
     }
@@ -1995,19 +2075,48 @@ lower: [
       var jn2=(j4+1)%SEG;
       quad(disc[i3][j4],disc[i3+1][j4],disc[i3+1][jn2],disc[i3][jn2]);
     }
-    /* roots: curved tapered tubes starting inside the crown */
+    /* root trunk for multi-rooted teeth, so the furcation reads correctly */
+    if(spec.roots.length>1){
+      var TR=4, trings=[];
+      for(var ti=0;ti<=TR;ti++){
+        var tt2=ti/TR, tring=[];
+        var trx=md/2*lerp(neckF,0.70,tt2), trz=fl/2*lerp(neckF,0.70,tt2);
+        var ty=lerp(0.10,-0.30,tt2);
+        var tc=mixColor(NECK_C,ROOT_TOP,smooth(0,0.7,tt2));
+        for(var tj=0;tj<SEG;tj++){
+          var tp=superPt(tj/SEG*Math.PI*2,trx,trz,sq);
+          tring.push(vert(tp[0],ty,tp[1],tc,0.35*(1-tt2)));
+        }
+        trings.push(tring);
+      }
+      for(var ti2=0;ti2<TR;ti2++)for(var tj2=0;tj2<SEG;tj2++){
+        var tjn=(tj2+1)%SEG;
+        quad(trings[ti2][tjn],trings[ti2][tj2],trings[ti2+1][tj2],trings[ti2+1][tjn]);
+      }
+    }
+    /* roots: long, slim, gently curved, longitudinal groove, pink-beige gradient */
     spec.roots.forEach(function(rc){
-      var RSEG=20, RR=10, rrings=[];
+      var RSEG=22, RR=12, rrings=[];
       for(var s=0;s<=RR;s++){
         var tt=s/RR;
         var cy=0.14-tt*(rootL*rc[2]+0.14);
-        var cx=rc[0]+rc[4]*tt*tt, cz=rc[1]+rc[5]*tt*tt;
-        var rad=rc[3]*1.26*(1-0.56*Math.pow(tt,1.35))*(tt===0?0.94:1);
-        var c2=mixColor(ROOT_TOP,ROOT_TIP,smooth(0.15,1,tt));
+        var cx=rc[0]+rc[4]*1.25*tt*tt, cz=rc[1]+rc[5]*1.25*tt*tt;
+        var rad=rc[3]*1.30*(1-0.54*Math.pow(tt,1.45))*(tt===0?0.96:1);
+        var c3=tt<0.5? mixColor(ROOT_TOP,ROOT_MID,smooth(0.05,0.5,tt))
+                      : mixColor(ROOT_MID,ROOT_TIP,smooth(0.5,1,tt));
         var ring3=[];
         for(var j5=0;j5<RSEG;j5++){
-          var p3=superPt(j5/RSEG*Math.PI*2,rad*rc[6],rad*rc[7],0.92);
-          ring3.push(vert(cx+p3[0],cy,cz+p3[1],c2));
+          var th5=j5/RSEG*Math.PI*2;
+          var p3=superPt(th5,rad*rc[6],rad*rc[7],0.90);
+          /* mesial/distal longitudinal groove (lower anteriors & premolars) */
+          var gr=Math.exp(-Math.pow((Math.abs(Math.cos(th5))-1)/0.30,2))
+            *Math.sin(Math.PI*Math.min(1,tt*1.05));
+          var gk=(spec.cat==="molar")?0.03:0.10;
+          p3[0]*=1-gk*gr; p3[1]*=1-gk*0.4*gr;
+          var streak=0.97+0.03*Math.sin(th5*7+tt*3.2)
+            -(tt<0.07?0.10*(1-tt/0.07):0);
+          ring3.push(vert(cx+p3[0],cy,cz+p3[1],
+            [c3[0]*streak,c3[1]*streak,c3[2]*streak],0.35*(1-tt)));
         }
         rrings.push(ring3);
       }
@@ -2015,7 +2124,7 @@ lower: [
         var jn3=(j6+1)%RSEG;
         quad(rrings[i4][jn3],rrings[i4][j6],rrings[i4+1][j6],rrings[i4+1][jn3]);
       }
-      var apex=vert(rc[0]+rc[4],-rootL*rc[2]-0.07,rc[1]+rc[5],ROOT_TIP);
+      var apex=vert(rc[0]+rc[4]*1.25,-rootL*rc[2]-0.06,rc[1]+rc[5]*1.25,ROOT_TIP,0);
       for(var j7=0;j7<RSEG;j7++){
         var jn4=(j7+1)%RSEG;
         tri(rrings[RR][jn4],rrings[RR][j7],apex);
@@ -2024,34 +2133,320 @@ lower: [
     var g=new THREE.BufferGeometry();
     g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
     g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    g.setAttribute("aEnamel",new THREE.Float32BufferAttribute(ena,1));
     g.setIndex(idx);
     g.computeVertexNormals();
     toothGeoCache[cacheKey]=g;
     return g;
   }
 
+  /* ---------- MSD-style cross-section: enamel, dentin, pulp, vessels, PDL, bone ---------- */
+  var boneTexCache=null, dentinTexCache=null;
+  function speckleTexture(base,dots,streaks){
+    var cv=document.createElement("canvas"); cv.width=cv.height=256;
+    var cx=cv.getContext("2d");
+    cx.fillStyle=base; cx.fillRect(0,0,256,256);
+    var seed=1234567;
+    function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+    for(var i=0;i<dots;i++){
+      var g=140+Math.floor(rnd()*90);
+      cx.fillStyle="rgba("+g+","+(g-28)+","+(g-72)+","+(0.16+rnd()*0.30)+")";
+      cx.beginPath();
+      cx.ellipse(rnd()*256,rnd()*256,0.6+rnd()*2.6,0.5+rnd()*1.8,rnd()*3.2,0,6.3);
+      cx.fill();
+    }
+    cx.lineWidth=1;
+    for(var j=0;j<streaks;j++){
+      cx.strokeStyle="rgba(150,118,78,"+(0.10+rnd()*0.16)+")";
+      cx.beginPath();
+      var x=rnd()*256; cx.moveTo(x,0);
+      cx.bezierCurveTo(x+8-rnd()*16,85,x+8-rnd()*16,170,x+6-rnd()*12,256);
+      cx.stroke();
+    }
+    var tex=new THREE.CanvasTexture(cv);
+    tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+    tex.repeat.set(0.55,0.55);
+    tex.colorSpace=THREE.SRGBColorSpace;
+    tex.anisotropy=4;
+    return tex;
+  }
+  function buildCrossSection(spec,side){
+    var group=new THREE.Group();
+    var primary=spec.en.indexOf("Primary")===0;
+    var md=spec.size[0]*1.07, fl=spec.size[1]*1.05,
+        crownL=spec.size[2]*CROWN_K, rootL=spec.size[3]*ROOT_K;
+    var xs=spec.roots.map(function(r){return r[0];}), zs=spec.roots.map(function(r){return r[1];});
+    var spreadX=Math.max.apply(null,xs)-Math.min.apply(null,xs);
+    var spreadZ=Math.max.apply(null,zs)-Math.min.apply(null,zs);
+    var useZ=spreadZ>spreadX+0.05;
+    var halfW=(useZ?fl:md)/2, depthDim=useZ?md:fl;
+    var topFx=spec.cat==="anterior"?0.90:spec.cat==="canine"?0.70:0.88;
+    var neckW=halfW*(primary?0.74:0.80);
+    function uOf(r){ return (useZ?r[1]:r[0]*side); }
+    function bendOf(r){ return (useZ?r[5]:r[4]*side)*1.25; }
+    function radOf(r){ return r[3]*(useZ?r[7]:r[6])*1.14; }
+    var roots=spec.roots.filter(function(r){
+      return useZ||spec.roots.length<=2||r[1]>=-0.05;
+    }).slice().sort(function(a,b){return uOf(a)-uOf(b);});
+    var canals=spec.canals.filter(function(c){
+      return useZ||spec.canals.length<=2||c[1]>=-0.05;
+    }).slice(0,3);
+    function crownProfile(t){
+      return t<0.30? lerp(neckW/halfW,1,smooth(0,0.30,t))
+        : t<0.62? lerp(1,0.99,smooth(0.30,0.62,t)) : lerp(0.99,topFx,smooth(0.62,1,t));
+    }
+    function crownPts(){
+      var pts=[],i,t;
+      for(i=8;i>=0;i--){ t=i/8; pts.push(new THREE.Vector2(-halfW*crownProfile(t),crownL*t)); }
+      return pts;
+    }
+    function topPts(){
+      var pts=[];
+      for(var i=0;i<=12;i++){
+        var u=1-i/6, y=crownL-spec.dip*(1-u*u);
+        spec.cusps.forEach(function(cu){
+          var uc=useZ?cu[1]:cu[0]*side;
+          y+=cu[2]*1.1*Math.exp(-Math.pow((u-uc)/0.30,2));
+        });
+        if(spec.cat==="anterior") y=crownL-0.015*(1-Math.abs(u))+0.012*Math.cos(u*4.7);
+        pts.push(new THREE.Vector2(u*halfW*topFx,y));
+      }
+      return pts;
+    }
+    function rootPts(expand){
+      var pts=[new THREE.Vector2(-neckW*expand,0.04)];
+      roots.forEach(function(rc,ri){
+        var u=uOf(rc)*expand, bend=bendOf(rc), rad=radOf(rc)*expand;
+        var len=rootL*rc[2], trunkY=roots.length>1?-0.30:-0.04;
+        var s,cy,cxx,rr;
+        for(s=0;s<=4;s++){
+          var tt=s/4*0.94;
+          cy=lerp(trunkY,-len,tt); cxx=u+bend*tt*tt; rr=rad*(1-0.64*Math.pow(tt,1.45));
+          pts.push(new THREE.Vector2(cxx-rr,cy));
+        }
+        pts.push(new THREE.Vector2(u+bend,-len-0.07));
+        for(s=4;s>=0;s--){
+          var tt2=s/4*0.94;
+          cy=lerp(trunkY,-len,tt2); cxx=u+bend*tt2*tt2; rr=rad*(1-0.64*Math.pow(tt2,1.45));
+          pts.push(new THREE.Vector2(cxx+rr,cy));
+        }
+        if(ri<roots.length-1)
+          pts.push(new THREE.Vector2((u+uOf(roots[ri+1])*expand)/2,-0.34));
+      });
+      pts.push(new THREE.Vector2(neckW*expand,0.04));
+      return pts;
+    }
+    function extrude(pts,depth,mat,bevel,holePts){
+      var shape=new THREE.Shape(pts);
+      if(holePts){
+        var hole=new THREE.Path(holePts.slice().reverse());
+        shape.holes.push(hole);
+      }
+      var geo=new THREE.ExtrudeGeometry(shape,{depth:depth,bevelEnabled:bevel>0,
+        bevelThickness:bevel,bevelSize:bevel*0.85,bevelSegments:3,curveSegments:6});
+      return new THREE.Mesh(geo,mat);
+    }
+    /* alveolar bone with a socket, speckled trabecular texture */
+    if(!boneTexCache) boneTexCache=speckleTexture("#d8c096",3200,26);
+    if(!dentinTexCache) dentinTexCache=speckleTexture("#ecd3a4",900,90);
+    var bw=halfW*1.85+0.55, boneTop=0.16, boneBot=-rootL-0.82;
+    var bonePts=[new THREE.Vector2(-bw,boneBot),new THREE.Vector2(bw,boneBot),
+      new THREE.Vector2(bw,boneTop),new THREE.Vector2(-bw,boneTop)];
+    var socket=rootPts(1.16).map(function(p){
+      return new THREE.Vector2(p.x+(p.x>0?0.05:-0.05),Math.min(0.10,p.y-0.03));
+    });
+    var bone=extrude(bonePts,depthDim*0.50,
+      new THREE.MeshStandardMaterial({map:boneTexCache,roughness:0.92,metalness:0}),0.02,socket);
+    bone.position.z=-depthDim*0.30;
+    group.add(bone);
+    /* dentin body (whole tooth silhouette) */
+    var bodyPts=crownPts().concat(rootPts(1),
+      crownPts().slice().reverse().map(function(p){return new THREE.Vector2(-p.x,p.y);}),
+      topPts());
+    var dentinDepth=depthDim*0.52;
+    var dentin=extrude(bodyPts,dentinDepth,
+      new THREE.MeshPhysicalMaterial({map:dentinTexCache,color:0xf3dfba,roughness:0.46,
+        clearcoat:0.30,clearcoatRoughness:0.4,envMapIntensity:0.55}),0.045);
+    dentin.position.z=-dentinDepth/2;
+    group.add(dentin);
+    var frontZ=dentinDepth/2+0.045;
+    /* enamel shell around the crown */
+    var enamelOuter=crownPts().concat(
+      crownPts().slice().reverse().map(function(p){return new THREE.Vector2(-p.x,p.y);}),
+      topPts());
+    var cyE=crownL*0.42;
+    var enamelHole=enamelOuter.map(function(p){
+      return new THREE.Vector2(p.x*0.79,cyE+(p.y-cyE)*0.84);
+    });
+    var enamelDepth=depthDim*0.58;
+    var enamel=extrude(enamelOuter,enamelDepth,
+      new THREE.MeshPhysicalMaterial({color:primary?0xf4f8ff:0xf7ecd2,roughness:0.14,
+        clearcoat:0.9,clearcoatRoughness:0.16,sheen:0.5,
+        sheenColor:new THREE.Color(0xeaf2ff),envMapIntensity:0.95}),0.04,enamelHole);
+    enamel.position.z=-enamelDepth/2+0.02;
+    group.add(enamel);
+    /* pulp chamber + canals (orange-pink, like the MSD plate) */
+    var pulpMat=new THREE.MeshPhysicalMaterial({color:0xd96a2e,roughness:0.42,
+      clearcoat:0.35,emissive:0x571f08,emissiveIntensity:0.55,envMapIntensity:0.5});
+    var chW=halfW*0.58, chTop=crownL*0.84, chBot=crownL*0.16;
+    var chamberPts=[
+      new THREE.Vector2(-chW,chBot),new THREE.Vector2(-chW*1.04,crownL*0.52),
+      new THREE.Vector2(-chW*0.92,chTop),new THREE.Vector2(-chW*0.35,chTop-crownL*0.07),
+      new THREE.Vector2(0,chTop-crownL*0.10),new THREE.Vector2(chW*0.35,chTop-crownL*0.07),
+      new THREE.Vector2(chW*0.92,chTop),new THREE.Vector2(chW*1.04,crownL*0.52),
+      new THREE.Vector2(chW,chBot),new THREE.Vector2(0,chBot-crownL*0.10)];
+    var chamber=extrude(chamberPts,0.09,pulpMat,0.02);
+    chamber.position.z=frontZ-0.035;
+    group.add(chamber);
+    canals.forEach(function(cc,ci){
+      var u=(useZ?cc[1]:cc[0]*side), bend=(useZ?cc[4]:cc[3]*side)*1.25;
+      var len=rootL*cc[2], w=Math.max(0.055,cc[5]*1.15);
+      var pts=[],s,tt;
+      for(s=0;s<=5;s++){ tt=s/5;
+        pts.push(new THREE.Vector2(u+bend*tt*tt-w*(1-0.45*tt),
+          lerp(crownL*0.34,-len,tt))); }
+      pts.push(new THREE.Vector2(u+bend,-len-0.05));
+      for(s=5;s>=0;s--){ tt=s/5;
+        pts.push(new THREE.Vector2(u+bend*tt*tt+w*(1-0.45*tt),
+          lerp(crownL*0.34,-len,tt))); }
+      var canal=extrude(pts,0.09,pulpMat,0.015);
+      canal.position.z=frontZ-0.030+ci*0.006;
+      group.add(canal);
+    });
+    /* artery (red), vein (blue) and nerve (yellow) branching through the pulp */
+    var vesselZ=frontZ+0.085;
+    var strandMats=[
+      new THREE.MeshStandardMaterial({color:0xc62828,roughness:0.35,emissive:0x4d0000,emissiveIntensity:0.5}),
+      new THREE.MeshStandardMaterial({color:0x2456c8,roughness:0.35,emissive:0x0a1e5c,emissiveIntensity:0.5}),
+      new THREE.MeshStandardMaterial({color:0xf2c230,roughness:0.4,emissive:0x6b4d00,emissiveIntensity:0.5})];
+    function strand(pts,radius,mat){
+      var curve=new THREE.CatmullRomCurve3(pts.map(function(p){
+        return new THREE.Vector3(p[0],p[1],vesselZ);}));
+      group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,28,radius,7,false),mat));
+    }
+    canals.forEach(function(cc){
+      var u=(useZ?cc[1]:cc[0]*side), bend=(useZ?cc[4]:cc[3]*side)*1.25;
+      var len=rootL*cc[2];
+      [-0.038,0.038,0].forEach(function(off,si){
+        strand([
+          [u+bend+off*2.4,-len-0.60],
+          [u+bend+off,-len-0.06],
+          [u+bend*0.55+off*0.8,-len*0.55],
+          [u+bend*0.18+off*0.7,-len*0.18],
+          [u*0.72+off,crownL*0.30],
+          [u*0.38+off*2.6,crownL*(0.52+si*0.09)],
+          [u*0.16+off*4.2,crownL*(0.68+si*0.05)]
+        ],si===2?0.022:0.030,strandMats[si]);
+      });
+    });
+    /* fine branchlets fanning inside the chamber */
+    var seed=spec.en.length*37+spec.size[0]*100;
+    function srnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+    for(var bi=0;bi<9;bi++){
+      var bx=(srnd()*2-1)*chW*0.85, by=crownL*(0.55+srnd()*0.22);
+      strand([[bx*0.25,crownL*0.34],[bx*0.62,(by+crownL*0.34)/2],[bx,by]],
+        0.015,strandMats[bi%3]);
+    }
+    /* neurovascular trunk below the bone */
+    [-0.10,0.02,0.14].forEach(function(dy,si){
+      var pts=[];
+      for(var i=0;i<=4;i++) pts.push([-bw+ (2*bw)*i/4, boneBot+0.16+dy+Math.sin(i*1.7+si)*0.03]);
+      strand(pts,si===2?0.034:0.042,strandMats[si]);
+    });
+    /* periodontal ligament: dashed pink/white Sharpey fibres around the roots */
+    var pdlPink=new THREE.MeshStandardMaterial({color:0xe56b8a,roughness:0.55});
+    var pdlWhite=new THREE.MeshStandardMaterial({color:0xf9edf1,roughness:0.55});
+    var dashGeo=new THREE.BoxGeometry(0.135,0.036,0.05);
+    var dashN=0;
+    roots.forEach(function(rc){
+      var u=uOf(rc), bend=bendOf(rc), rad=radOf(rc), len=rootL*rc[2];
+      [-1,1].forEach(function(sd){
+        for(var s=0;s<13;s++){
+          var tt=0.04+s/13*0.92;
+          var cy2=lerp(roots.length>1?-0.30:-0.04,-len,tt);
+          var cx2=u+bend*tt*tt+sd*(rad*(1-0.64*Math.pow(tt,1.45))+0.062);
+          var dash=new THREE.Mesh(dashGeo,(dashN++%2)?pdlPink:pdlWhite);
+          dash.position.set(cx2,cy2,frontZ+0.01);
+          dash.rotation.z=sd*0.55;
+          group.add(dash);
+        }
+      });
+      for(var a=0;a<5;a++){
+        var ang=Math.PI*(0.15+a*0.175);
+        var dash2=new THREE.Mesh(dashGeo,(dashN++%2)?pdlPink:pdlWhite);
+        dash2.position.set(u+bend+Math.cos(ang)*(rad*0.42+0.07),
+          -len-0.05-Math.sin(ang)*0.075,frontZ+0.01);
+        dash2.rotation.z=ang-Math.PI/2;
+        group.add(dash2);
+      }
+    });
+    /* gingiva at the neck, both sides */
+    var gumMatX=new THREE.MeshPhysicalMaterial({color:0xb92c48,roughness:0.36,
+      clearcoat:0.55,clearcoatRoughness:0.3,sheen:0.45,
+      sheenColor:new THREE.Color(0xe56b8a),envMapIntensity:0.55});
+    [-1,1].forEach(function(sd){
+      var pts=[];
+      for(var i=0;i<14;i++){
+        var a=i/14*Math.PI*2;
+        pts.push(new THREE.Vector2(Math.cos(a)*0.34,Math.sin(a)*0.23));
+      }
+      var blob=extrude(pts,depthDim*0.44,gumMatX,0.05);
+      blob.position.set(sd*(neckW+0.20),0.20,-depthDim*0.22);
+      blob.rotation.z=-sd*0.42;
+      group.add(blob);
+    });
+    group.visible=false;
+    return group;
+  }
+
   function buildPulp(spec,dir,mirror){
     var group=new THREE.Group();
-    var mat=new THREE.MeshStandardMaterial({color:0xd94f63,roughness:0.42,metalness:0,
-      emissive:0x5c1220,emissiveIntensity:0.55});
-    var md=spec.size[0],fl=spec.size[1],crownL=spec.size[2],rootL=spec.size[3];
+    var mat=new THREE.MeshPhysicalMaterial({color:0xe56b7a,roughness:0.42,metalness:0,
+      clearcoat:0.35,emissive:0x5c1220,emissiveIntensity:0.55,envMapIntensity:0.5});
+    var strandMats=[
+      new THREE.MeshStandardMaterial({color:0xc62828,roughness:0.35,emissive:0x4d0000,emissiveIntensity:0.55}),
+      new THREE.MeshStandardMaterial({color:0x2456c8,roughness:0.35,emissive:0x0a1e5c,emissiveIntensity:0.55}),
+      new THREE.MeshStandardMaterial({color:0xf2c230,roughness:0.4,emissive:0x6b4d00,emissiveIntensity:0.55})];
+    var md=spec.size[0],fl=spec.size[1],crownL=spec.size[2]*CROWN_K,rootL=spec.size[3]*ROOT_K;
     var chamber=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),mat);
-    chamber.scale.set(md*0.21,crownL*0.24,fl*0.21);
-    chamber.position.set(0,dir*crownL*0.42,0);
+    chamber.scale.set(md*0.23,crownL*0.27,fl*0.23);
+    chamber.position.set(0,dir*crownL*0.44,0);
     group.add(chamber);
+    /* pulp horns reaching toward the cusps / incisal edge */
+    var hornPts=spec.cusps.length?spec.cusps:[[-0.35,0,0.10],[0.35,0,0.10]];
+    hornPts.forEach(function(cu){
+      var horn=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),mat);
+      horn.scale.set(md*0.075,crownL*0.16,fl*0.075);
+      horn.position.set(cu[0]*md*0.34*mirror,dir*crownL*0.68,cu[1]*fl*0.30);
+      group.add(horn);
+    });
     spec.canals.forEach(function(cc){
       var pts=[];
       for(var s=0;s<=6;s++){
         var t=s/6;
-        var y=crownL*0.45-t*(crownL*0.45+rootL*cc[2]-0.10);
-        pts.push(new THREE.Vector3((cc[0]+cc[3]*t*t)*mirror,dir*y,cc[1]+cc[4]*t*t));
+        var y=crownL*0.48-t*(crownL*0.48+rootL*cc[2]-0.08);
+        pts.push(new THREE.Vector3((cc[0]+cc[3]*1.25*t*t)*mirror,dir*y,cc[1]+cc[4]*1.25*t*t));
       }
       var tube=new THREE.Mesh(
-        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,cc[5]*0.8,10,false),mat);
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,cc[5]*0.85,10,false),mat);
       group.add(tube);
       var tip=new THREE.Mesh(new THREE.SphereGeometry(cc[5]*0.9,12,10),mat);
       tip.position.copy(pts[pts.length-1]);
       group.add(tip);
+      /* artery, vein and nerve strands running inside the canal */
+      [-0.55,0.55,0].forEach(function(off,si){
+        var spts=pts.map(function(p,i){
+          var t=i/(pts.length-1);
+          return new THREE.Vector3(
+            p.x+off*cc[5]*0.55*mirror+Math.sin(t*9+si*2.1)*0.012,
+            p.y-(i===pts.length-1?dir*0.30:0),
+            p.z+(si===2?cc[5]*0.4:-off*cc[5]*0.3));
+        });
+        spts.unshift(new THREE.Vector3(off*md*0.10*mirror,dir*crownL*0.66,(si-1)*fl*0.06));
+        group.add(new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spts),24,cc[5]*0.30,7,false),
+          strandMats[si]));
+      });
     });
     group.visible=false;
     return group;
@@ -2075,13 +2470,12 @@ lower: [
         var yaw=Math.atan2(out.x,out.y);
         var group=new THREE.Group();
         group.rotation.order="YXZ";
-        var homeY=(arch==="upper"?1:-1)*(GAP/2+spec.size[2]*1.18);
+        var homeY=(arch==="upper"?1:-1)*(GAP/2+spec.size[2]*1.10);
         var home=new THREE.Vector3(x,homeY,z);
         group.position.copy(home);
         group.rotation.y=yaw;
         group.rotation.x=dir*0.04;
-        var mat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.24,metalness:0,clearcoat:0.55,clearcoatRoughness:0.18,sheen:0.35,sheenColor:new THREE.Color(0xfff2d8),
-          emissive:0x0a8577,emissiveIntensity:0,envMapIntensity:0.65});
+        var mat=makeToothMaterial();
         var mesh=new THREE.Mesh(buildTooth(spec,dir,side),mat);
         mesh.userData.fdi=fdi;
         group.add(mesh);
@@ -2278,13 +2672,13 @@ lower: [
 
 
   /* ---------- state + UI ---------- */
-  var mode="jaw", jawFilter="both", spin=false, selected=null;
+  var mode="jaw", jawFilter="both", spin=false, selected=null, realisticOn=true;
   var cam={az:-0.42,el:0.24,dist:14,targetDist:14};
   function fitDist(){
     var w=canvas.clientWidth||360,h=canvas.clientHeight||430;
     var aspect=w/h, tan=Math.tan(camera.fov*Math.PI/360);
     if(mode!=="jaw") return 6.4;
-    return Math.max(6.0/(tan*aspect),2.9/tan)*1.04;
+    return Math.max(6.7/(tan*aspect),(realisticOn?3.75:2.95)/tan)*1.04;
   }
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}
   function quadName(fdi){
@@ -2634,23 +3028,27 @@ lower: [
     /* lazy: the WebGL context is only created when the viewer nears the screen,
        so opening the page stays light on phones */
     var renderer=null, scene=null, camera=null, spinGroup=null;
-    var current=null, mesh=null, pulpGroup=null, nerveGroup=null, wrapperRef=null;
+    var current=null, mesh=null, pulpGroup=null, nerveGroup=null, crossGroup=null, gumGroupV=null, wrapperRef=null;
     var labelLayer=container.querySelector(".label-layer");
     var labelsOn=true, labelItems=[];
     var az=-0.45, el=0.06, targetAz=-0.45, targetEl=0.06, dist=5.6, targetDist=5.6;
     var viewMode="exterior", visible=false, rafId=null;
     function ensureInit(){
       if(renderer) return;
-      renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+      renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
       renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio||1));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;
       scene=new THREE.Scene();
       camera=new THREE.PerspectiveCamera(36,1,0.1,100);
-      scene.add(new THREE.HemisphereLight(0xffffff,0x9db8b2,0.75));
-      var key=new THREE.DirectionalLight(0xffffff,1.5); key.position.set(-5,8,8); scene.add(key);
-      var fill=new THREE.DirectionalLight(0xe6f6f0,0.55); fill.position.set(7,2,6); scene.add(fill);
-      var rim=new THREE.DirectionalLight(0xffffff,0.9); rim.position.set(0,5,-9); scene.add(rim);
+      try{
+        var pmrem=new THREE.PMREMGenerator(renderer);
+        scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+      }catch(e){}
+      scene.add(new THREE.HemisphereLight(0xfff6e8,0x5a6a72,0.42));
+      var key=new THREE.DirectionalLight(0xfff2df,2.0); key.position.set(-5,8,8); scene.add(key);
+      var fill=new THREE.DirectionalLight(0xdcecf5,0.6); fill.position.set(7,2,6); scene.add(fill);
+      var rim=new THREE.DirectionalLight(0xffffff,1.3); rim.position.set(0,5,-9); scene.add(rim);
       spinGroup=new THREE.Group(); scene.add(spinGroup);
       resize();
       if(current) buildCurrent();
@@ -2681,16 +3079,18 @@ lower: [
     }
     function buildNerve(spec,side){
       var group=new THREE.Group();
-      var rootL=spec.size[3], crownL=spec.size[2];
+      var rootL=spec.size[3]*1.02, crownL=spec.size[2]*1.10;
       var nerveMat=new THREE.MeshStandardMaterial({color:0xf2c230,roughness:0.45,
         emissive:0x6b4d00,emissiveIntensity:0.5});
       var vesselMat=new THREE.MeshStandardMaterial({color:0xc62828,roughness:0.45,
         emissive:0x4d0000,emissiveIntensity:0.5});
+      var veinMat=new THREE.MeshStandardMaterial({color:0x2456c8,roughness:0.45,
+        emissive:0x0a1e5c,emissiveIntensity:0.5});
       var mainRoot=spec.roots[0];
       spec.roots.forEach(function(rc){
         if(rc[2]>mainRoot[2]) mainRoot=rc;
       });
-      var apexX=(mainRoot[0]+mainRoot[4])*side, apexZ=mainRoot[1]+mainRoot[5];
+      var apexX=(mainRoot[0]+mainRoot[4]*1.25)*side, apexZ=mainRoot[1]+mainRoot[5]*1.25;
       var apexY=-rootL*mainRoot[2];
       function strand(offsetX,offsetZ,radius,mat){
         var pts=[
@@ -2705,28 +3105,32 @@ lower: [
       }
       strand(0.05,0.02,0.045,nerveMat);
       strand(-0.06,-0.02,0.034,vesselMat);
+      strand(0.0,0.07,0.030,veinMat);
       group.visible=false;
       return group;
     }
     function labelDefs(spec){
-      var md=spec.size[0], fl=spec.size[1], crownL=spec.size[2]*1.18, rootL=spec.size[3]*0.94;
+      var md=spec.size[0], fl=spec.size[1], crownL=spec.size[2]*1.10, rootL=spec.size[3]*1.02;
       var mainRoot=spec.roots[0];
       spec.roots.forEach(function(rc){ if(rc[2]>mainRoot[2]) mainRoot=rc; });
       var side=current?current.side:1;
-      var apexX=(mainRoot[0]+mainRoot[4])*side, apexZ=mainRoot[1]+mainRoot[5];
+      var apexX=(mainRoot[0]+mainRoot[4]*1.25)*side, apexZ=mainRoot[1]+mainRoot[5]*1.25;
       var top=spec.cat==="anterior"?"Incisal Edge":spec.cat==="canine"?"Cusp Tip":"Cusp";
       return [
-        {t:top,p:[0,crownL*1.0,fl*0.18],s:1},
+        {t:top,p:[0,crownL*1.0,fl*0.18],s:1,hideCross:true},
         {t:"Enamel",p:[md*0.44,crownL*0.70,fl*0.30],s:1},
         {t:"Dentin",p:[md*0.28,crownL*0.36,fl*0.22],s:1,dash:true},
         {t:"Pulp Chamber",p:[0,crownL*0.42,fl*0.16],s:-1,dash:true},
-        {t:"Crown",p:[-md*0.46,crownL*0.58,fl*0.10],s:-1},
+        {t:"Crown",p:[-md*0.46,crownL*0.58,fl*0.10],s:-1,hideCross:true},
         {t:"Gingiva",p:[-md*0.58,0.03,fl*0.30],s:-1},
         {t:"Cervix (CEJ)",p:[md*0.46,0.03,fl*0.12],s:1},
-        {t:"Cementum",p:[apexX+0.22,-rootL*0.45,0.10],s:1},
+        {t:"Cementum",p:[apexX+0.22,-rootL*0.45,0.10],s:1,hideCross:true},
         {t:"Root Canal",p:[apexX*0.55,-rootL*0.48,0.08],s:-1,dash:true},
-        {t:"Root",p:[-md*0.42,-rootL*0.68,0.05],s:-1},
-        {t:"Apex / Apical Foramen",p:[apexX,-rootL-0.04,apexZ],s:1}
+        {t:"Root",p:[-md*0.42,-rootL*0.68,0.05],s:-1,hideCross:true},
+        {t:"Apex / Apical Foramen",p:[apexX,-rootL-0.04,apexZ],s:1},
+        {t:"Periodontal Ligament",p:[-md*0.60,-rootL*0.52,fl*0.10],s:-1,cross:true},
+        {t:"Alveolar Bone",p:[md*1.05,-rootL*0.80,0],s:1,cross:true},
+        {t:"Artery · Vein · Nerve",p:[apexX*0.6,-rootL*0.58,fl*0.22],s:1,cross:true}
       ];
     }
     function buildLabels(spec){
@@ -2753,6 +3157,10 @@ lower: [
       var w=canvas.clientWidth,h=canvas.clientHeight;
       scene.updateMatrixWorld();
       labelItems.forEach(function(it){
+        if((it.def.cross&&viewMode!=="cross")||(it.def.hideCross&&viewMode==="cross")){
+          it.pill.style.opacity=0; it.line.style.opacity=0; it.dot.style.opacity=0;
+          return;
+        }
         var v=new THREE.Vector3(it.def.p[0],it.def.p[1],it.def.p[2]);
         var world=wrapperRef.localToWorld(v.clone());
         var facing=1;
@@ -2774,8 +3182,24 @@ lower: [
         it.dot.style.opacity=facing;
       });
     }
+    function fitWrapper(){
+      if(!wrapperRef) return;
+      var obj=(viewMode==="cross"&&crossGroup)?crossGroup:mesh;
+      if(!obj) return;
+      var wasVisible=obj.visible; obj.visible=true;
+      wrapperRef.scale.setScalar(1); wrapperRef.position.set(0,0,0);
+      wrapperRef.updateMatrixWorld(true);
+      var box=new THREE.Box3().setFromObject(obj);
+      var size=new THREE.Vector3(); box.getSize(size);
+      var center=new THREE.Vector3(); box.getCenter(center);
+      var scale=(viewMode==="cross"?2.32:2.18)/Math.max(size.y,size.x*0.72,0.001);
+      wrapperRef.scale.setScalar(scale);
+      wrapperRef.position.set(-center.x*scale,-center.y*scale-0.02,-center.z*scale);
+      obj.visible=wasVisible;
+    }
     function applyViewMode(){
       if(mesh){
+        mesh.visible=(viewMode!=="cross");
         mesh.material.transparent=(viewMode==="pulp");
         mesh.material.opacity=(viewMode==="pulp")?0.30:1;
         mesh.material.depthWrite=(viewMode!=="pulp");
@@ -2783,6 +3207,9 @@ lower: [
       }
       if(pulpGroup) pulpGroup.visible=(viewMode==="pulp");
       if(nerveGroup) nerveGroup.visible=(viewMode==="pulp");
+      if(crossGroup) crossGroup.visible=(viewMode==="cross");
+      if(gumGroupV) gumGroupV.visible=(viewMode!=="cross");
+      fitWrapper();
       wake();
     }
     function buildCurrent(){
@@ -2794,8 +3221,7 @@ lower: [
       }
       var spec=tooth.spec;
       var wrapper=new THREE.Group();
-      var mat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.24,metalness:0,clearcoat:0.55,clearcoatRoughness:0.18,sheen:0.35,sheenColor:new THREE.Color(0xfff2d8),
-        envMapIntensity:0.65,side:THREE.DoubleSide});
+      var mat=makeToothMaterial({side:THREE.DoubleSide});
       mesh=new THREE.Mesh(buildTooth(spec,1,tooth.side),mat);
       mesh.userData.sharedGeo=true;
       wrapper.add(mesh);
@@ -2803,6 +3229,8 @@ lower: [
       wrapper.add(pulpGroup);
       nerveGroup=buildNerve(spec,tooth.side);
       wrapper.add(nerveGroup);
+      crossGroup=buildCrossSection(spec,tooth.side);
+      wrapper.add(crossGroup);
       /* gingiva collar around the neck so the gum is part of the single tooth too */
       var gumMatV=new THREE.MeshPhysicalMaterial({color:0xa81f33,roughness:0.34,metalness:0,
         clearcoat:0.55,clearcoatRoughness:0.28,sheen:0.5,sheenColor:new THREE.Color(0xc73e4e),envMapIntensity:0.5});
@@ -2810,21 +3238,17 @@ lower: [
       collar.rotation.x=Math.PI/2;
       collar.scale.set(1,spec.size[1]/Math.max(spec.size[0],0.01),0.72);
       collar.position.y=0.0;
-      wrapper.add(collar);
+      gumGroupV=new THREE.Group();
+      gumGroupV.add(collar);
       [-1,1].forEach(function(sx){
         var pap=new THREE.Mesh(new THREE.ConeGeometry(0.15,0.40,14),gumMatV);
         pap.scale.set(1,1,1.15);
         pap.position.set(sx*spec.size[0]*0.52,0.14,0);
-        wrapper.add(pap);
+        gumGroupV.add(pap);
       });
+      wrapper.add(gumGroupV);
       wrapperRef=wrapper;
       buildLabels(spec);
-      var box=new THREE.Box3().setFromObject(mesh);
-      var size=new THREE.Vector3(); box.getSize(size);
-      var center=new THREE.Vector3(); box.getCenter(center);
-      var scale=2.12/Math.max(size.y,0.001);
-      wrapper.scale.setScalar(scale);
-      wrapper.position.set(-center.x*scale,-center.y*scale-0.04,-center.z*scale);
       spinGroup.add(wrapper);
       resize(); applyViewMode(); wake();
     }
@@ -2841,7 +3265,7 @@ lower: [
       if(buccalBtn) buccalBtn.innerHTML=front?'الشفوي <span class="en">Labial</span>':'الدهليزي <span class="en">Buccal</span>';
       if(lingualBtn) lingualBtn.innerHTML=tooth.arch==="upper"?'الحنكي <span class="en">Palatal</span>':'اللساني <span class="en">Lingual</span>';
       if(occlusalBtn) occlusalBtn.innerHTML=front?'الحافة القاطعة <span class="en">Incisal</span>':'الإطباقي <span class="en">Occlusal</span>';
-      targetAz=-0.45; targetEl=0.06; targetDist=5.6;
+      targetAz=(viewMode==="cross"?0:-0.45); targetEl=0.06; targetDist=5.6;
       container.querySelectorAll("[data-vangle]").forEach(function(b){
         b.setAttribute("aria-pressed",b.dataset.vangle==="buccal"?"true":"false");
       });
@@ -2860,6 +3284,11 @@ lower: [
         viewMode=b.dataset.vmode;
         container.querySelectorAll("[data-vmode]").forEach(function(x){
           x.setAttribute("aria-pressed",x===b?"true":"false");});
+        if(viewMode==="cross"){
+          targetAz=0; targetEl=0.03; targetDist=4.9;
+          container.querySelectorAll("[data-vangle]").forEach(function(x){
+            x.setAttribute("aria-pressed",x.dataset.vangle==="buccal"?"true":"false");});
+        }
         applyViewMode();
       });
     });
@@ -2975,6 +3404,7 @@ lower: [
   function subjectOffset(t){
     var o={x:0,y:0,z:0,yaw:0,tilt:0,roll:0};
     if(mode!=="jaw") return o;
+    if(realisticOn) o.y=(t.arch==="upper"?0.66:-0.66);
     var pos=t.fdi%10, upper=t.arch==="upper";
     if(adultSubject==="orthodontics"){
       if(adultOption==="crossbite"&&pos>=4) o.x=t.home.x*(upper?-0.10:0.15);
@@ -3117,12 +3547,12 @@ lower: [
   function selectedApex(){
     var t=selected, out=new THREE.Vector2(Math.sin(t.homeYaw),Math.cos(t.homeYaw));
     return {t:t,out:out,apex:new THREE.Vector3(
-      t.home.x+out.x*0.10,t.home.y-t.dir*t.spec.size[3]*0.94,t.home.z+out.y*0.10)};
+      t.home.x+out.x*0.10,t.home.y-t.dir*t.spec.size[3]*1.02,t.home.z+out.y*0.10)};
   }
   function refreshSubjectFx(){
     var jawMode=mode==="jaw";
-    gumUpper.visible=jawMode&&gingivaOn&&!gumHiddenBySubject&&jawFilter!=="lower";
-    gumLower.visible=jawMode&&gingivaOn&&!gumHiddenBySubject&&jawFilter!=="upper";
+    gumUpper.visible=jawMode&&gingivaOn&&!realisticOn&&!gumHiddenBySubject&&jawFilter!=="lower";
+    gumLower.visible=jawMode&&gingivaOn&&!realisticOn&&!gumHiddenBySubject&&jawFilter!=="upper";
     boneUpper.visible=jawMode&&!!fxFlags.bone&&jawFilter!=="lower";
     boneLower.visible=jawMode&&!!fxFlags.bone&&jawFilter!=="upper";
     calculusGroup.visible=jawMode&&!!fxFlags.calculus;
@@ -3224,7 +3654,7 @@ lower: [
     boneUpper.position.y=0; boneLower.position.y=0;
     fxPatchColor=0xf6efdd; fxCariesScale=1;
     document.getElementById("adultStage").classList.remove("xray");
-    document.getElementById("adultHint").textContent="اسحب للتدوير · اضغط على سن لاختياره";
+    document.getElementById("adultHint").textContent=realisticOn?"أسنان حقيقية بجذور مكشوفة · اسحب للتدوير واضغط أي سن":"اسحب للتدوير · اضغط على سن لاختياره";
     teeth.forEach(function(t){
       if(t.pulp) t.pulp.traverse(function(o){
         if(o.material&&o.material.color) o.material.color.setHex(0xd94f63); });
@@ -3304,7 +3734,23 @@ lower: [
     document.querySelectorAll("[data-jawmode]").forEach(function(x){
       x.setAttribute("aria-pressed",x.dataset.jawmode===m?"true":"false");});
   }
+  function setRealistic(on){
+    realisticOn=on;
+    document.getElementById("jawRealistic").setAttribute("aria-pressed",on?"true":"false");
+    document.getElementById("jawGingiva").setAttribute("aria-pressed",
+      (gingivaOn&&!on)?"true":"false");
+    document.getElementById("adultStage").classList.toggle("realistic",on);
+    document.getElementById("adultHint").textContent=on
+      ?"أسنان حقيقية بجذور مكشوفة · اسحب للتدوير واضغط أي سن"
+      :"اسحب للتدوير · اضغط على سن لاختياره";
+  }
+  document.getElementById("jawRealistic").addEventListener("click",function(){
+    setRealistic(!realisticOn);
+    if(realisticOn&&mode!=="jaw") setJawMode("jaw");
+    applyMode();
+  });
   document.getElementById("jawGingiva").addEventListener("click",function(){
+    if(realisticOn){ gingivaOn=true; setRealistic(false); applyMode(); return; }
     gingivaOn=!gingivaOn;
     this.setAttribute("aria-pressed",gingivaOn?"true":"false");
     refreshSubjectFx(); wake();
@@ -3453,15 +3899,18 @@ lower: [
   /* orthodontics section drives the bite on this jaw model */
   window.DentalOrtho=function(opt){
     adultSubject="orthodontics"; adultOption=opt;
+    setRealistic(false);
     setJawMode("jaw"); applyAdultSubject();
   };
   window.DentalOrthoReset=function(){
     adultSubject="anatomy"; adultOption="healthy";
+    setRealistic(true);
     setJawMode("jaw"); applyAdultSubject();
   };
   /* clinical section drives this jaw model per case */
   window.DentalClinical=function(subject,option,fdi){
     adultSubject=subject; adultOption=option;
+    setRealistic(false);
     setJawMode("jaw");
     if(fdi&&byFdi[fdi]) selectTooth(fdi);
     applyAdultSubject();
@@ -3471,6 +3920,8 @@ lower: [
   window.Dental3D={
     buildTooth:buildTooth,
     buildPulp:buildPulp,
+    makeToothMaterial:makeToothMaterial,
+    buildCrossSection:buildCrossSection,
     createToothViewer:createToothViewer,
     detailHTML:detailHTML,
     quadName:quadName,
@@ -3479,6 +3930,23 @@ lower: [
     primaryVsPermanent:primaryVsPermanent,
     TOOTH_SPECS:TOOTH_SPECS
   };
+}
+(function(){
+  var started=false;
+  window.startAdultJaw=function(){
+    if(started) return; started=true; initAdultJaw();
+  };
+  var section=document.getElementById("tooth3d");
+  if(section&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ io.disconnect(); window.startAdultJaw(); }
+    },{rootMargin:"900px"});
+    io.observe(section);
+  }
+  if("requestIdleCallback" in window)
+    requestIdleCallback(function(){ window.startAdultJaw(); },{timeout:3000});
+  else
+    setTimeout(function(){ window.startAdultJaw(); },1200);
 })();
 </script>
 <script>
@@ -3578,7 +4046,7 @@ lower: [
   clin:"سطحه الوحشي يوجّه بزوغ الطاحن الأول الدائم في عمر ٦ سنوات، وحفظه سليماً لحدي موعد وقوعه الطبيعي من أهم أهداف طب أسنان الأطفال."}
 ]};
 
-(function(){
+function initKids(){
   var canvas=document.getElementById("kidsCanvas");
   var badge=document.getElementById("kidsSelected");
   var detail=document.getElementById("kidsDetail");
@@ -3595,16 +4063,16 @@ lower: [
                31,32,33,34,35,36,37,41,42,43,44,45,46,47];
   var PERM_32=PERM_28.concat([18,28,38,48]);
   /* ---------- scene ---------- */
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(1.4,window.devicePixelRatio||1));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(36,1,0.1,100);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x9db8b2,0.75));
-  var key=new THREE.DirectionalLight(0xffffff,1.5); key.position.set(-6,9,8); scene.add(key);
-  var fill=new THREE.DirectionalLight(0xe6f6f0,0.55); fill.position.set(7,3,6); scene.add(fill);
-  var rim=new THREE.DirectionalLight(0xffffff,0.9); rim.position.set(0,5,-9); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff6e8,0x5a6a72,0.42));
+  var key=new THREE.DirectionalLight(0xfff2df,2.0); key.position.set(-6,9,8); scene.add(key);
+  var fill=new THREE.DirectionalLight(0xdcecf5,0.6); fill.position.set(7,3,6); scene.add(fill);
+  var rim=new THREE.DirectionalLight(0xffffff,1.3); rim.position.set(0,5,-9); scene.add(rim);
 
   var ARCH_X=[0.44,1.28,2.02,2.68,3.28,3.95,4.68,5.22];
   var ARCH_Z=[2.62,2.52,2.22,1.78,1.24,0.45,-0.42,-1.30];
@@ -3620,13 +4088,11 @@ lower: [
     var yaw=Math.atan2(out.x,out.y);
     var group=new THREE.Group();
     group.rotation.order="YXZ";
-    var homeY=(arch==="upper"?1:-1)*(GAP/2+spec.size[2]*1.18);
+    var homeY=(arch==="upper"?1:-1)*(GAP/2+spec.size[2]*1.10);
     group.position.set(x,homeY,z);
     group.rotation.y=yaw;
     group.rotation.x=dir*0.04;
-    var mat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.24,metalness:0,clearcoat:0.55,clearcoatRoughness:0.18,sheen:0.35,sheenColor:new THREE.Color(0xfff2d8),
-      color:isPrimary?0xf7fcff:0xffffff,
-      emissive:0x0a8577,emissiveIntensity:0,envMapIntensity:0.5});
+    var mat=D.makeToothMaterial({color:new THREE.Color(isPrimary?0xf7fcff:0xffffff)});
     var mesh=new THREE.Mesh(D.buildTooth(spec,dir,side),mat);
     mesh.userData.fdi=fdi;
     group.add(mesh);
@@ -3996,7 +4462,7 @@ lower: [
     var hx=t.home.x*gs, hz=t.home.z*gs;
     var out=new THREE.Vector2(Math.sin(t.homeYaw),Math.cos(t.homeYaw));
     var crownY=t.home.y+t.dir*t.spec.size[2]*0.78;
-    var apexY=t.home.y-t.dir*t.spec.size[3]*0.94;
+    var apexY=t.home.y-t.dir*t.spec.size[3]*1.02;
     if(kidsFxFlags.caries){
       kCaries.visible=true;
       kCaries.position.set(hx+out.x*t.spec.size[1]*0.30,
@@ -4392,6 +4858,19 @@ lower: [
   setAge(1096);
   applyKidsSubject();
   wake();
+}
+(function(){
+  var kidsCanvasEl=document.getElementById("kidsCanvas");
+  if(!kidsCanvasEl||!("IntersectionObserver" in window)){ initKids(); return; }
+  var started=false;
+  var io=new IntersectionObserver(function(es){
+    if(es[0].isIntersecting&&!started){
+      started=true; io.disconnect();
+      if(window.startAdultJaw) window.startAdultJaw();
+      initKids();
+    }
+  },{rootMargin:"700px"});
+  io.observe(kidsCanvasEl);
 })();
 </script>
 
@@ -6436,6 +6915,12 @@ var INSTRUMENTS=[
     color:var(--mint-soft);border-color:#2a4d57}
   html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#2a4d57;
     border-color:#0b1d24}
+  /* realistic teeth studio: dark backdrop so ivory crowns + beige roots read like the reference */
+  #adultStage.realistic,.viewer-stage{
+    background:radial-gradient(72% 58% at 50% 42%,rgba(255,244,220,.20),rgba(255,244,220,0) 62%),
+      radial-gradient(125% 110% at 50% 0%,#3d4a55 0%,#232e38 52%,#121a22 100%)!important;
+    border-color:#2c3a46}
+  #adultStage.realistic .stage-hint,.viewer-stage .stage-hint{background:rgba(10,18,26,.82)}
 </style>
 <script>
 /* moon toggle: dark / light for the whole page (this session only) */
