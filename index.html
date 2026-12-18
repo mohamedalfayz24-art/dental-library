@@ -391,6 +391,45 @@
   .top-options a.hot .en{color:#dff2ff}
   .top-options a.hot:hover{background:linear-gradient(135deg,#0a5fb8,#1ea8f2);border-color:transparent}
 
+  /* ===== main menu (the essentials) + secondary menu (the rest) ===== */
+  .topnav .wrap{flex-wrap:wrap}
+  .menu-label{font-weight:900;font-size:.82rem;color:var(--teal-deep);background:var(--surface2);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .navlinks{flex:1 1 auto;flex-wrap:wrap;overflow:visible;align-items:center}
+  .more-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:800;
+    font-size:.92rem;padding:9px 14px;border-radius:999px;background:var(--surface2);
+    border:1px dashed var(--mint);color:var(--teal-deep);min-height:44px;margin-inline-start:auto}
+  .more-toggle svg{transition:transform .2s ease}
+  .more-toggle[aria-expanded="true"]{background:linear-gradient(135deg,#0b6fd6,#38b6ff);
+    color:#fff;border-style:solid;border-color:transparent}
+  .more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .secondary-panel{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    padding:10px 0 4px;border-top:1px dashed var(--line)}
+  .secondary-panel[hidden]{display:none!important}
+  .secondary-label{background:var(--surface);color:var(--muted)}
+  .secondary-links{display:flex;flex-wrap:wrap;gap:6px}
+  .secondary-links a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;
+    font-size:.92rem;padding:9px 14px;border-radius:999px;background:var(--surface2);
+    border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+  .secondary-links a:hover{border-color:var(--mint);background:var(--surface)}
+  .menu-groups{margin-top:24px;display:grid;gap:24px}
+  .menu-group-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+  .menu-group-title{font-weight:900;font-size:1.2rem;color:var(--teal-deep)}
+  .menu-group-note{color:var(--muted);font-weight:600;font-size:.92rem}
+  .menu-group .quick-grid{margin-top:0}
+  .secondary-grid{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+  .secondary-grid .quick-tile{min-height:76px;padding:12px 14px;box-shadow:none;
+    background:linear-gradient(180deg,var(--surface),var(--surface2))}
+  .secondary-grid .quick-tile b{font-size:1rem}
+  @media(max-width:640px){
+    .topnav .wrap{flex-direction:row;align-items:center;gap:6px 8px}
+    .navlinks{flex:1 1 100%;flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+    .navlinks a,.more-toggle{min-height:42px;padding:7px 12px;font-size:.9rem}
+    .more-toggle{margin-inline-start:0}
+    section.fold,#tooth3d,.jaw-detail{scroll-margin-top:156px}
+  }
+  @media (prefers-reduced-motion: reduce){.more-toggle svg{transition:none}}
+
 </style>
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -403,42 +442,34 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="أقسام الموقع">
+<nav class="topnav" aria-label="القائمة الرئيسية — الأساسيات">
   <div class="wrap">
     <div class="brand">
       <svg class="tooth" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0b6fd6" d="M32 6c-4 0-6-2-11-2C12 4 6 11 6 20c0 7 3 10 4 17 1 6 2 21 8 21 5 0 4-13 7-18 1-2 3-3 7-3s6 1 7 3c3 5 2 18 7 18 6 0 7-15 8-21 1-7 4-10 4-17 0-9-6-16-15-16-5 0-7 2-11 2z"/></svg>
       مكتبة الأسنان <span class="en" style="color:var(--teal);font-size:.82rem">Dental Library</span>
     </div>
-    <div class="navlinks">
+    <span class="menu-label">القائمة الرئيسية</span>
+    <div class="navlinks menu-main">
       <a href="#library">المكتبة</a>
       <a class="hot" href="#clinical" aria-label="Clinical حالات العيادة"><span class="en">Clinical</span></a>
       <a class="hot" href="#instruments" aria-label="Instruments الأدوات"><span class="en">Instruments</span></a>
       <a href="#tooth3d"><span class="en">3D Jaw</span></a>
       <a href="#summaries">الملخصات</a>
-      <a href="#orthodontics"><span class="en">Orthodontics</span> · الأورثو</a>
-      <a href="#kids">الأطفال <span class="en">Kids</span></a>
-      <a href="#morphology"><span class="en">Morphology</span></a>
-      <a href="#anatomy"><span class="en">Anatomy</span></a>
-      <a href="#histology"><span class="en">Histology</span></a>
-      <a href="#install">ثبّت الموقع</a>
+      <button class="more-toggle" type="button" id="secondaryToggle" aria-expanded="false" aria-controls="secondaryPanel">القائمة الثانوية
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-  </div>
-</nav>
-
-<nav class="top-options" aria-label="خيارات الموقع">
-  <div class="wrap">
-    <span class="rail-title">OPTIONS · الخيارات — الـ3D مفتوح، وباقي الخيارات مطوية: اضغط أي قسم وحيفتح وينزّلك ليهو</span>
-    <a href="#library"><span class="en">LIBRARY</span>المكتبة</a>
-    <a class="hot" href="#clinical"><span class="en">CLINICAL · 4TH &amp; 5TH YEAR</span>حالات العيادة</a>
-    <a class="hot" href="#instruments"><span class="en">INSTRUMENTS 3D</span>الأدوات ثلاثية الأبعاد</a>
-    <a href="#tooth3d"><span class="en">3D JAW</span>الفك 3D</a>
-    <a href="#summaries"><span class="en">SUMMARIES</span>الملخصات</a>
-    <a href="#orthodontics"><span class="en">ORTHODONTICS</span>الأورثو والعضة</a>
-    <a href="#kids"><span class="en">KIDS 1 DAY–14 Y</span>الأطفال بالعمر</a>
-    <a href="#morphology"><span class="en">MORPHOLOGY</span>المورفولوجي</a>
-    <a href="#anatomy"><span class="en">ANATOMY</span>الأناتومي</a>
-    <a href="#histology"><span class="en">HISTOLOGY</span>الهيستولوجي</a>
-    <a href="#install"><span class="en">INSTALL</span>ثبّت الموقع</a>
+    <div class="secondary-panel" id="secondaryPanel" hidden>
+      <span class="menu-label secondary-label">القائمة الثانوية · باقي الأقسام</span>
+      <div class="secondary-links">
+        <a href="#orthodontics"><span class="en">Orthodontics</span> · الأورثو</a>
+        <a href="#kids">الأطفال <span class="en">Kids</span></a>
+        <a href="#morphology"><span class="en">Morphology</span></a>
+        <a href="#anatomy"><span class="en">Anatomy</span></a>
+        <a href="#histology"><span class="en">Histology</span></a>
+        <a href="#install">ثبّت الموقع</a>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -446,7 +477,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1>مكتبة الأسنان<br><span class="accent en">Dental Library</span></h1>
-      <p class="lead">أشهر مراجع طب الأسنان المعروفة مجمعة ليك حسب المادة، ومعاها محاضرات وامتحانات وملخصات ونموذج فك كامل ثلاثي الأبعاد بلثة حمراء واقعية وأسنان واقعية: اضغط أي سن وحتظهر ليك كل مواصفاتو في المواد — لثة وجراحة وبنج وأعصاب وجذور وغيرها — وكل جزء من السن مؤشر باسمو بالإنجليزية. والأورثو والعضات قسم براهو، وقسم أطفال من عمر يوم واحد لحدي ١٤ سنة مع أنواع التروما، وقسم <span class="en">Clinical</span> لحالات العيادة لطلاب رابع وخامس وقسم <span class="en">Instruments</span> للأدوات بشكل 3D. نموذج الفك <span class="en">3D</span> مفتوح قدامك طوالي ما مطوي، وباقي الخيارات والأقسام مطوية عشان الصفحة ما تطول: <b>اضغط اسم أي قسم فوق أو تحت وحيفتح وينزّلك ليهو</b>.</p>
+      <p class="lead">أشهر مراجع طب الأسنان المعروفة مجمعة ليك حسب المادة، ومعاها محاضرات وامتحانات وملخصات ونموذج فك كامل ثلاثي الأبعاد بلثة حمراء واقعية وأسنان واقعية: اضغط أي سن وحتظهر ليك كل مواصفاتو في المواد — لثة وجراحة وبنج وأعصاب وجذور وغيرها — وكل جزء من السن مؤشر باسمو بالإنجليزية. والأورثو والعضات قسم براهو، وقسم أطفال من عمر يوم واحد لحدي ١٤ سنة مع أنواع التروما، وقسم <span class="en">Clinical</span> لحالات العيادة لطلاب رابع وخامس وقسم <span class="en">Instruments</span> للأدوات بشكل 3D. نموذج الفك <span class="en">3D</span> مفتوح قدامك طوالي ما مطوي، وباقي الأقسام مطوية عشان الصفحة ما تطول. والترتيب بقى واضح من أول الموقع: <b>القائمة الرئيسية فيها الأساسيات، والقائمة الثانوية فيها باقي الأقسام</b> — اضغط اسم أي قسم وحيفتح وينزّلك ليهو.</p>
       <div class="hero-cta">
         <a class="btn primary" href="#library">تصفح المكتبة</a>
         <a class="btn ghost" href="#tooth3d">جرّب نموذج <span class="en">3D Jaw</span></a>
@@ -462,31 +493,61 @@
     </div>
   </div>
   <div class="wrap">
-    <div class="quick-grid" aria-label="وصول سريع لأقسام الموقع">
-      <button class="quick-tile" type="button" data-quick-type="lecture">
-        <span class="en">LECTURES</span><b>المحاضرات</b><span>مرتبة بالسمستر من ١ لي ١٠، مع زر تنزيل</span>
-      </button>
-      <button class="quick-tile" type="button" data-quick-type="exam">
-        <span class="en">EXAMS</span><b>الامتحانات</b><span>امتحانات كل سمستر براهو، مع زر تنزيل</span>
-      </button>
-      <a class="quick-tile" href="#summaries">
-        <span class="en">SUMMARIES</span><b>الملخصات</b><span>محلها براها هنا، جاهزة للمراجعة والتنزيل</span>
-      </a>
-      <a class="quick-tile" href="#tooth3d">
-        <span class="en">3D JAW</span><b>الفك ثلاثي الأبعاد</b><span>لثة حمراء واقعية — اضغط أي سن لمواصفاتو في كل المواد</span>
-      </a>
-      <a class="quick-tile" href="#orthodontics">
-        <span class="en">ORTHODONTICS</span><b>الأورثو والعضة</b><span>المعكوسة والمفتوحة والمقفولة وكل العضات، قسم براهو</span>
-      </a>
-      <a class="quick-tile" href="#clinical">
-        <span class="en">CLINICAL</span><b>حالات العيادة — رابع وخامس</b><span>حشوات وقلع وجذور وتنظيف وتركيبات وطوارئ: خطوات عملية وأدوات وأخطاء شائعة وفيديو لكل حالة</span>
-      </a>
-      <a class="quick-tile" href="#instruments">
-        <span class="en">INSTRUMENTS 3D</span><b>الأدوات بشكل 3D</b><span>كل أداة بمجسّمها جوّه الموقع: لفّها بإصبعك واعرف شكلها واستعمالها بدون ما تطلع</span>
-      </a>
-      <a class="quick-tile" href="#kids">
-        <span class="en">KIDS</span><b>أسنان الأطفال</b><span>من يوم واحد لحدي ١٤ سنة + التروما بأنواعها</span>
-      </a>
+    <div class="menu-groups">
+      <div class="menu-group" aria-label="القائمة الرئيسية — الأساسيات">
+        <p class="menu-group-head">
+          <span class="menu-label">القائمة الرئيسية</span>
+          <span class="menu-group-title">الأساسيات</span>
+          <span class="menu-group-note">المحاضرات والامتحانات والملخصات والفك 3D وحالات العيادة والأدوات</span>
+        </p>
+        <div class="quick-grid">
+          <button class="quick-tile" type="button" data-quick-type="lecture">
+            <span class="en">LECTURES</span><b>المحاضرات</b><span>مرتبة بالسمستر من ١ لي ١٠، مع زر تنزيل</span>
+          </button>
+          <button class="quick-tile" type="button" data-quick-type="exam">
+            <span class="en">EXAMS</span><b>الامتحانات</b><span>امتحانات كل سمستر براهو، مع زر تنزيل</span>
+          </button>
+          <a class="quick-tile" href="#summaries">
+            <span class="en">SUMMARIES</span><b>الملخصات</b><span>محلها براها هنا، جاهزة للمراجعة والتنزيل</span>
+          </a>
+          <a class="quick-tile" href="#tooth3d">
+            <span class="en">3D JAW</span><b>الفك ثلاثي الأبعاد</b><span>لثة حمراء واقعية — اضغط أي سن لمواصفاتو في كل المواد</span>
+          </a>
+          <a class="quick-tile" href="#clinical">
+            <span class="en">CLINICAL</span><b>حالات العيادة — رابع وخامس</b><span>حشوات وقلع وجذور وتنظيف وتركيبات وطوارئ: خطوات عملية وأدوات وأخطاء شائعة وفيديو لكل حالة</span>
+          </a>
+          <a class="quick-tile" href="#instruments">
+            <span class="en">INSTRUMENTS 3D</span><b>الأدوات بشكل 3D</b><span>كل أداة بمجسّمها جوّه الموقع: لفّها بإصبعك واعرف شكلها واستعمالها بدون ما تطلع</span>
+          </a>
+        </div>
+      </div>
+      <div class="menu-group" aria-label="القائمة الثانوية — باقي الأقسام">
+        <p class="menu-group-head">
+          <span class="menu-label secondary-label">القائمة الثانوية</span>
+          <span class="menu-group-title">باقي الأقسام</span>
+          <span class="menu-group-note">الأورثو والأطفال والمورفولوجي والأناتومي والهيستولوجي وتثبيت الموقع</span>
+        </p>
+        <div class="quick-grid secondary-grid">
+          <a class="quick-tile" href="#orthodontics">
+            <span class="en">ORTHODONTICS</span><b>الأورثو والعضة</b><span>المعكوسة والمفتوحة والمقفولة وكل العضات، قسم براهو</span>
+          </a>
+          <a class="quick-tile" href="#kids">
+            <span class="en">KIDS</span><b>أسنان الأطفال</b><span>من يوم واحد لحدي ١٤ سنة + التروما بأنواعها</span>
+          </a>
+          <a class="quick-tile" href="#morphology">
+            <span class="en">MORPHOLOGY</span><b>المورفولوجي</b><span>شكل كل سن ووظيفتو وأسطحو وترقيم FDI</span>
+          </a>
+          <a class="quick-tile" href="#anatomy">
+            <span class="en">ANATOMY</span><b>الأناتومي</b><span>أهم تراكيب الفم والفكين البتتكرر في المحاضرات والامتحانات</span>
+          </a>
+          <a class="quick-tile" href="#histology">
+            <span class="en">HISTOLOGY</span><b>الهيستولوجي</b><span>أنسجة السن وما حوله تحت المجهر</span>
+          </a>
+          <a class="quick-tile" href="#install">
+            <span class="en">INSTALL</span><b>ثبّت الموقع</b><span>خليه زي التطبيق في شاشة تلفونك الرئيسية</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -1018,11 +1079,37 @@
 </footer>
 
 <script>
+/* ===== secondary menu: the rest of the sections, opened from the
+   top bar so the main menu keeps only the essentials ===== */
+(function(){
+  "use strict";
+  var btn=document.getElementById("secondaryToggle");
+  var panel=document.getElementById("secondaryPanel");
+  if(!btn||!panel) return;
+  function setOpen(open){
+    panel.hidden=!open;
+    btn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  btn.addEventListener("click",function(){ setOpen(panel.hidden); });
+  panel.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click",function(e){
+    if(panel.hidden) return;
+    if(e.target.closest&&e.target.closest(".topnav")) return;
+    setOpen(false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!panel.hidden){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+<script>
 /* ===== collapsible sections =====
    The 3D jaw section is never folded: it stays open on the page.
    Only the other options (sections) stay closed so the page is
-   short; tapping a name (in the top navigation, the options row,
-   a quick tile, or the section bar itself) opens that section and
+   short; tapping a name (in the main menu, the secondary menu,
+   a menu tile, or the section bar itself) opens that section and
    scrolls down to it. Opening one folded section closes the other
    folded sections, but never the 3D jaw. */
 (function(){
