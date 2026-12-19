@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص سوء الإطباق · Malocclusion Screening — مكتبة الأسنان</title>
+<meta name="description" content="فحص أولي تعليمي لعلامات سوء الإطباق من صورة أمامية داخل الفم — Malocclusion screening, Dental Library.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--text:#12303a;--muted:#5b737c;--line:#dce8e4;--teal:#0b3b46;--green:#1d9e75;--green-soft:#e3f4ee}
+body.dark{--bg:#0d1b20;--card:#14262d;--text:#e8f2f0;--muted:#9db8b2;--line:#23404a;--green-soft:#173a31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+header{background:var(--teal);color:#fff;padding:18px 16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}
+header small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.pill{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 13px;cursor:pointer;font-size:13px}
+main{padding:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:16.5px;margin:0 0 6px;color:var(--text);border-bottom:3px solid var(--green);display:inline-block;padding-bottom:2px}
+.muted{color:var(--muted);font-size:13.5px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--green-soft);color:var(--text);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+video,canvas.stage{width:100%;border-radius:14px;background:#000;display:none}
+.stage-wrap{position:relative;margin-top:12px}
+.legend{display:none;background:rgba(8,30,38,.88);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:10px}
+.legend b{display:block;margin-bottom:4px}
+.legend span{display:inline-block;margin-inline-end:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.msg{display:none;border-radius:12px;padding:11px 14px;margin-top:12px;font-size:14px}
+.msg.err{background:#fdecec;color:#8c1d1d}
+.msg.info{background:var(--green-soft);color:var(--text)}
+body.dark .msg.err{background:#3d1a1a;color:#ffb4b4}
+.warn{border-inline-start:4px solid #e8a13a;background:var(--green-soft);border-radius:10px;padding:10px 14px;font-size:13.5px}
+ul{margin:6px 0;padding-inline-start:20px}
+a{color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px}
+.en{font-family:system-ui,Arial,sans-serif}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>فحص سوء الإطباق <span class="en">Malocclusion Screening</span>
+  <small>مكتبة الأسنان · Dental Library — أسنانك ببساطة</small></h1>
+  <button class="pill" id="langBtn" type="button">EN</button>
+  <button class="pill" id="themeBtn" type="button" aria-label="Dark / light">☾</button>
+  <a class="pill" href="./" style="text-decoration:none" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <h2 data-ar="صوّر أسنانك من الأمام" data-en="Take a frontal teeth photo">صوّر أسنانك من الأمام</h2>
+    <p class="muted" data-ar="افتح الكاميرا أو ارفع صورة أمامية داخل الفم والأسنان مقفولة على بعضها (في وضع العض الطبيعي)، الشفايف مفتوحة والأسنان العلوية والسفلية ظاهرة، وإضاءة كويسة ومن غير فلتر. الصورة بتتحلل لحظياً وما بتتخزن عندنا."
+       data-en="Open the camera or upload a frontal intraoral photo with teeth closed in natural bite, lips retracted, upper and lower teeth visible, good light, no filter. The photo is analysed instantly and is not stored.">افتح الكاميرا أو ارفع صورة أمامية داخل الفم والأسنان مقفولة على بعضها (في وضع العض الطبيعي)، الشفايف مفتوحة والأسنان العلوية والسفلية ظاهرة، وإضاءة كويسة ومن غير فلتر. الصورة بتتحلل لحظياً وما بتتخزن عندنا.</p>
+    <div class="row">
+      <button class="btn" id="camBtn" type="button" data-ar="افتح الكاميرا" data-en="Open camera">افتح الكاميرا</button>
+      <label class="btn ghost" for="fileIn" data-ar="ارفع صورة" data-en="Upload photo">ارفع صورة</label>
+      <input id="fileIn" type="file" accept="image/*" hidden>
+      <button class="btn ghost" id="shotBtn" type="button" style="display:none" data-ar="التقط" data-en="Capture">التقط</button>
+    </div>
+    <div class="stage-wrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="stage" class="stage"></canvas>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="row">
+      <button class="btn" id="analyzeBtn" type="button" disabled data-ar="حلّل الصورة" data-en="Analyse photo">حلّل الصورة</button>
+      <button class="btn ghost" id="saveBtn" type="button" style="display:none" data-ar="نزّل النتيجة" data-en="Download result">نزّل النتيجة</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-ar="شنو بنفحص؟" data-en="What is checked?">شنو بنفحص؟</h2>
+    <ul class="muted">
+      <li><span class="en">Deep bite / Open bite / Edge-to-edge</span> — <span data-ar="العضة العميقة والمفتوحة والحافة على الحافة" data-en="vertical bite relationship">العضة العميقة والمفتوحة والحافة على الحافة</span></li>
+      <li><span class="en">Crossbite</span> — <span data-ar="العضة المعكوسة أمامية أو خلفية" data-en="anterior or posterior">العضة المعكوسة أمامية أو خلفية</span></li>
+      <li><span class="en">Diastema / Spacing / Crowding</span> — <span data-ar="فراغات أو تزاحم الأسنان" data-en="gaps or crowded teeth">فراغات أو تزاحم الأسنان</span></li>
+      <li><span class="en">Midline shift</span> — <span data-ar="انحراف خط المنتصف" data-en="upper/lower midlines not aligned">انحراف خط المنتصف</span></li>
+    </ul>
+    <p class="warn" data-ar="تنبيه: ده فحص أولي تعليمي تجريبي (Beta) بذكاء اصطناعي، ما تشخيص طبي. العلامات الواضحة بس هي البتظهر، وممكن يغلط. القرار النهائي والعلاج عند طبيب الأسنان بعد الفحص السريري والأشعة."
+       data-en="Note: this is an experimental educational AI screening (Beta), not a medical diagnosis. Only clearly visible signs are shown and it can be wrong. Final decisions belong to your dentist after clinical examination and X-rays.">تنبيه: ده فحص أولي تعليمي تجريبي (Beta) بذكاء اصطناعي، ما تشخيص طبي. العلامات الواضحة بس هي البتظهر، وممكن يغلط. القرار النهائي والعلاج عند طبيب الأسنان بعد الفحص السريري والأشعة.</p>
+  </section>
+</main>
+<footer>أسنانك ببساطة · مكتبة الأسنان — <span class="en">Dental Library</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const LABELS={deep_bite:"Deep bite",anterior_open_bite:"Anterior open bite",edge_to_edge_bite:"Edge-to-edge bite",anterior_crossbite:"Anterior crossbite",posterior_crossbite:"Posterior crossbite",midline_diastema:"Midline diastema",spacing:"Spacing",crowding:"Crowding",midline_shift:"Midline shift"};
+const COLORS={deep_bite:"#00c2d1",anterior_open_bite:"#00c2d1",edge_to_edge_bite:"#00c2d1",anterior_crossbite:"#e63946",posterior_crossbite:"#e63946",midline_diastema:"#e8b400",spacing:"#e8b400",crowding:"#f77f00",midline_shift:"#d633c5"};
+let lang="ar",stream=null,img=null,findings=[];
+const T={
+ not_enabled:{ar:"الميزة قيد التفعيل حالياً، جرّب بعد شوية.",en:"This feature is being activated, please try again shortly."},
+ rate_limit:{ar:"وصلت حد المحاولات لهذه الساعة، جرّب لاحقاً.",en:"Hourly limit reached, please try later."},
+ too_large:{ar:"الصورة كبيرة شديد، جرّب صورة أصغر.",en:"Image too large, try a smaller photo."},
+ unusable:{ar:"الصورة ما واضحة كفاية: صوّر من الأمام والأسنان مقفولة والشفايف مفتوحة وإضاءة كويسة.",en:"Photo not clear enough: frontal view, teeth closed, lips retracted, good light."},
+ none:{ar:"ما ظهرت علامات واضحة في الصورة. ده ما معناهو ما في مشكلة — الفحص عند الطبيب هو المؤكد.",en:"No clear signs were detected. That does not rule out a problem — a dentist's examination is definitive."},
+ found:{ar:"ظهرت علامات محتملة موضحة في الصورة. راجع طبيب أسنان للتأكيد.",en:"Possible signs are marked on the photo. See a dentist to confirm."},
+ error:{ar:"حصلت مشكلة في التحليل، جرّب تاني.",en:"Analysis failed, please try again."},
+ analyzing:{ar:"جاري التحليل…",en:"Analysing…"},
+ cam_err:{ar:"ما قدرنا نفتح الكاميرا. اسمح للموقع بالكاميرا أو ارفع صورة.",en:"Could not open the camera. Allow camera access or upload a photo."}
+};
+function msg(kind,key){const m=$("msg");m.className="msg "+kind;m.textContent=T[key][lang];m.style.display="block";}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>el.textContent=el.dataset[l]);
+ $("langBtn").textContent=l==="ar"?"EN":"عربي";}
+$("langBtn").onclick=()=>setLang(lang==="ar"?"en":"ar");
+$("themeBtn").onclick=()=>document.body.classList.toggle("dark");
+if(matchMedia("(prefers-color-scheme: dark)").matches)document.body.classList.add("dark");
+
+function loadImage(src){const i=new Image();i.onload=()=>{img=i;findings=[];draw();$("analyzeBtn").disabled=false;$("legend").style.display="none";$("saveBtn").style.display="none";$("msg").style.display="none";};i.src=src;}
+function draw(){
+ const c=$("stage");if(!img)return;
+ const scale=Math.min(1,1024/Math.max(img.width,img.height));
+ c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+ const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+ c.style.display="block";
+ for(const f of findings){
+  const col=COLORS[f.type]||"#fff",b=f.box;
+  const bx=b.x/1000*c.width,by=b.y/1000*c.height,bw=b.w/1000*c.width,bh=b.h/1000*c.height;
+  x.save();x.strokeStyle=col;x.lineWidth=Math.max(2,c.width/320);x.shadowColor=col;x.shadowBlur=8;
+  x.beginPath();x.roundRect(bx,by,bw,bh,12);x.stroke();x.restore();
+  const label=LABELS[f.type]||f.type;
+  x.font="600 "+Math.max(13,c.width/42)+"px system-ui,Arial";
+  const tw=x.measureText(label).width+16,th=Math.max(22,c.width/26);
+  let lx=Math.min(bx,c.width-tw-4),ly=Math.max(4,by-th-6);
+  x.fillStyle="rgba(8,30,38,.88)";x.beginPath();x.roundRect(lx,ly,tw,th,9);x.fill();
+  x.fillStyle=col;x.fillText(label,lx+8,ly+th-7);
+ }
+ if(findings.length){
+  x.font="600 "+Math.max(12,c.width/48)+"px system-ui,Arial";
+  const sig="أسنانك ببساطة · مكتبة الأسنان";
+  const tw=x.measureText(sig).width+14;
+  x.fillStyle="rgba(8,30,38,.75)";x.beginPath();x.roundRect(c.width-tw-10,c.height-34,tw,24,8);x.fill();
+  x.fillStyle="#fff";x.fillText(sig,c.width-tw-3,c.height-17);
+ }
+}
+$("camBtn").onclick=async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+  const v=$("video");v.srcObject=stream;v.style.display="block";await v.play();
+  $("shotBtn").style.display="";$("stage").style.display="none";
+ }catch(e){msg("err","cam_err");}
+};
+$("shotBtn").onclick=()=>{
+ const v=$("video"),c=document.createElement("canvas");
+ c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ v.style.display="none";$("shotBtn").style.display="none";
+ loadImage(c.toDataURL("image/jpeg",0.9));
+};
+$("fileIn").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>loadImage(r.result);r.readAsDataURL(f);
+};
+$("analyzeBtn").onclick=async()=>{
+ if(!img)return;
+ const btn=$("analyzeBtn");btn.disabled=true;msg("info","analyzing");
+ try{
+  const c=document.createElement("canvas");
+  const scale=Math.min(1,1024/Math.max(img.width,img.height));
+  c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const res=await fetch("/api/screening",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({image:c.toDataURL("image/jpeg",0.85)})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){msg("err",T[data.error]?data.error:"error");return;}
+  if(data.usable===false){findings=[];draw();msg("err","unusable");return;}
+  findings=data.findings||[];draw();
+  const lg=$("legend");
+  if(findings.length){
+   lg.innerHTML="<b>Malocclusion screening</b>"+findings.map(f=>
+    '<span><i class="dot" style="background:'+COLORS[f.type]+'"></i>'+LABELS[f.type]+"</span>").join("");
+   lg.style.display="block";$("saveBtn").style.display="";msg("info","found");
+  }else{lg.style.display="none";msg("info","none");}
+ }catch(e){msg("err","error");}
+ finally{btn.disabled=false;}
+};
+$("saveBtn").onclick=()=>{
+ const a=document.createElement("a");a.download="malocclusion-screening.png";
+ a.href=$("stage").toDataURL("image/png");a.click();
+};
+</script>
+</body>
+</html>
