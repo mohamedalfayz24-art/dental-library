@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنزيل المرجع | Dental Library مكتبة الأسنان</title>
+<meta name="description" content="نسخة مبسطة ومشروحة بالعربي من مرجع Oxford Handbook of Clinical Dentistry — إهداء من مكتبة الأسنان، أسنانك ببساطة.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#0a2540;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#fff;color:#123;border-radius:20px;max-width:520px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .badge{display:inline-block;background:#c9a227;color:#0a2540;font-weight:700;border-radius:999px;padding:5px 16px;font-size:14px}
+  h1{font-size:23px;line-height:1.5;margin:16px 0 6px;color:#0a2540}
+  p{color:#456;line-height:1.9;margin:8px 0;font-size:15.5px}
+  .btn{display:block;background:#0b6fd6;color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:14px;padding:15px;margin-top:18px;border:0;width:100%;cursor:pointer}
+  .btn:disabled{opacity:.55}
+  .ghost{background:#eef4fb;color:#0b6fd6}
+  #status{font-size:14px;color:#789;min-height:22px}
+  .foot{margin-top:20px;font-size:13.5px;color:#89a}
+  .foot a{color:#0b6fd6;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="badge">هدية مجانية 🎁</span>
+  <h1>مرجع Oxford Handbook of Clinical Dentistry<br>نسخة مبسطة ومشروحة بالعربي</h1>
+  <p>إهداء من مكتبة الأسنان — أسنانك ببساطة<br>By Dr. Mohamed Al-Fayz</p>
+  <p>414 صفحة · الـ21 فصلاً كاملة · سطر إنجليزي وتحتو الترجمة والشرح</p>
+  <button class="btn" id="dl">نزّل المرجع PDF مجاناً</button>
+  <button class="btn ghost" id="open">افتح المرجع للقراءة</button>
+  <p id="status">بيجهّز ليك الملف…</p>
+  <div class="foot">
+    <a href="./">Dental Library | مكتبة الأسنان</a> ·
+    <a href="https://www.instagram.com/drmohameddental" target="_blank" rel="noopener">Instagram @drmohameddental</a> ·
+    <a href="https://www.tiktok.com/@dr.mohamed.dental" target="_blank" rel="noopener">TikTok dr.mohamed.dental</a>
+  </div>
+</main>
+<script>
+(function(){
+  var status=document.getElementById('status');
+  var blobUrl=null;
+  function prepare(){
+    if(blobUrl) return Promise.resolve(blobUrl);
+    status.textContent='بيجهّز ليك الملف…';
+    return fetch('oxford-book-ar.b64.txt').then(function(r){
+      if(!r.ok) throw new Error('fetch failed');
+      return r.text();
+    }).then(function(b64){
+      var bin=atob(b64.replace(/\s+/g,''));
+      var bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+      status.textContent='الملف جاهز ✅';
+      return blobUrl;
+    }).catch(function(){
+      status.textContent='حصلت مشكلة في التجهيز، حدّث الصفحة وحاول تاني.';
+      throw new Error('prepare failed');
+    });
+  }
+  document.getElementById('dl').addEventListener('click',function(){
+    prepare().then(function(url){
+      var a=document.createElement('a');
+      a.href=url;
+      a.download='Oxford-Clinical-Dentistry-Full-Book-Ar.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function(){});
+  });
+  document.getElementById('open').addEventListener('click',function(){
+    prepare().then(function(url){ window.open(url,'_blank'); }).catch(function(){});
+  });
+  prepare().catch(function(){});
+})();
+</script>
+</body>
+</html>
