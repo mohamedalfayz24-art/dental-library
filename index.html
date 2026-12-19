@@ -194,7 +194,9 @@
     box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
   .controls-card .chips{margin-bottom:0}
   .controls-card #semesterWrap{margin-top:14px}
-  .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  @media(max-width:860px){.social-grid{grid-template-columns:1fr 1fr}
+    .social-card.personal{grid-column:1/-1}}
   @media(max-width:560px){.social-grid{grid-template-columns:1fr}}
   .social-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;
     padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
@@ -1756,13 +1758,18 @@
         <span class="handle-name en">@drmohameddental</span>
         <small>ريلز ونصائح أسنان يومية — اضغط للمتابعة والتواصل</small>
       </a>
+      <a class="social-card personal" href="https://www.instagram.com/0loser_7" target="_blank" rel="noopener">
+        <b>انستغرام الشخصي <span class="en">Personal Instagram</span></b>
+        <span class="handle-name en">@0loser_7</span>
+        <small>حسابي الشخصي على انستغرام، غير حساب الأسنان — اضغط للمتابعة والتواصل</small>
+      </a>
     </div>
 
     <h3 style="color:var(--ink);margin:22px 0 4px">عندك محاضرة أو امتحان أو ملخص يفيد الطلاب؟</h3>
     <p style="margin:0 0 12px">أرسل مساهمتك عبر بوت تيليجرام، وحتظهر في المكتبة في مكان سمسترها بعد مراجعتها، عشان الفايدة تعم كل الطلاب.</p>
     <a class="btn primary" href="https://t.me/drmohamed_dental_library_bot" target="_blank" rel="noopener">أرسل محاضرة أو امتحان أو ملخص</a>
 
-    <p class="admin-line">إدارة: دكتور محمد الفائز أحمد التوم</p>
+    <p class="admin-line" lang="en" dir="ltr">Managed by: Dr. Mohamed Al-Fayz Ahmed Al-Tom</p>
   </div>
 </footer>
 
@@ -6915,6 +6922,8 @@ var INSTRUMENTS=[
 "فيديوهات أسنانك ببساطة التعليمية — اضغط للمتابعة والتواصل":"Your Teeth Simply educational videos — tap to follow and get in touch",
 "انستغرام":"Instagram",
 "ريلز ونصائح أسنان يومية — اضغط للمتابعة والتواصل":"Daily dental reels and tips — tap to follow and get in touch",
+"انستغرام الشخصي":"Personal Instagram",
+"حسابي الشخصي على انستغرام، غير حساب الأسنان — اضغط للمتابعة والتواصل":"My personal Instagram account, separate from the dental one — tap to follow and get in touch",
 "عندك محاضرة أو امتحان أو ملخص يفيد الطلاب؟":"Have a lecture, exam or summary that helps students?",
 "أرسل مساهمتك عبر بوت تيليجرام، وحتظهر في المكتبة في مكان سمسترها بعد مراجعتها، عشان الفايدة تعم كل الطلاب.":"Send your contribution via the Telegram bot, and it will appear in the library in its semester's place after review, so all students benefit.",
 "أرسل محاضرة أو امتحان أو ملخص":"Send a lecture, exam or summary",
@@ -8106,6 +8115,9 @@ var INSTRUMENTS=[
     .catch(function(){ /* البوت لسه بيجهز — المحتوى الثابت شغال */ });
 })();
 </script>
+<!-- Dental Library visit counter: paste before </body> in index.html.
+     Counts one visit per browser session; the number is visible only
+     in the admin dashboard, never to visitors. -->
 <script>
 (function () {
   try {
