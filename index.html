@@ -95,6 +95,21 @@
   .meta{font-size:.85rem;color:var(--muted);font-weight:700}
   .item h3{direction:ltr;text-align:right;line-height:1.45}
   .author{font-weight:800;color:var(--teal-deep);font-size:.93rem}
+  .access{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;border-radius:14px;
+    padding:8px 12px;font-size:.88rem;line-height:1.6}
+  .access b{border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:900;white-space:nowrap}
+  .access.free{background:#e3f6ea;color:#0d5a3a}
+  .access.free b{background:#0e7a4d;color:#fff}
+  .access.paid{background:#fdf0e2;color:#7a4d12}
+  .access.paid b{background:#9a6212;color:#fff}
+  html[data-theme="dark"] .access.free{background:#12352a;color:#9fe8c4}
+  html[data-theme="dark"] .access.paid{background:#3a2c14;color:#f2cf9a}
+  .item-links{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+  .item-links .links-head{font-size:.82rem;font-weight:800;color:var(--muted)}
+  .item-links a{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 2px;
+    font-weight:700;font-size:.92rem;text-decoration:none}
+  .item-links a::before{content:"\2197";font-size:.85em;flex:0 0 auto}
+  .item-links a:hover{text-decoration:underline}
 
   /* 3d */
   .stage-wrap{display:grid;gap:16px}
@@ -778,7 +793,7 @@
 <!-- ============ LIBRARY ============ -->
 <section id="library">
   <h2>المكتبة</h2>
-  <p class="sub">ابحث باسم الكتاب أو المؤلف، أو صفّي حسب النوع والمادة. المحاضرات والامتحانات مرتبة حسب السمستر من ١ لي ١٠، كل سمستر براهو: اضغط <b>محاضرات</b> أو <b>امتحانات</b> وحتلقى أزرار السمسترات، وكل محاضرة وامتحان عندو زر <b>تنزيل الملف</b> واضح جنب زر الفتح عشان تقدر تنزّلو في تلفونك. والملخصات محلها براها في <a href="#summaries">قسم الملخصات</a> تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر، وزرها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن النسخ الكاملة للكتب محمية بحقوق النشر.</p>
+  <p class="sub">ابحث باسم الكتاب أو المؤلف، أو صفّي حسب النوع والمادة. المحاضرات والامتحانات مرتبة حسب السمستر من ١ لي ١٠، كل سمستر براهو: اضغط <b>محاضرات</b> أو <b>امتحانات</b> وحتلقى أزرار السمسترات، وكل محاضرة وامتحان عندو زر <b>تنزيل الملف</b> واضح جنب زر الفتح عشان تقدر تنزّلو في تلفونك. والملخصات محلها براها في <a href="#summaries">قسم الملخصات</a> تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر. ومراجع حالات العيادة الجديدة معلّمة بوضوح: المجاني مكتوب عليه «مجاني» وزرّو بيفتح الدليل الرسمي طوالي للمشاهدة أو التنزيل حسب مصدرو — زي أدلة MSD Manuals وSDCEP — أما الكتب المدفوعة فزرّها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن نسخها الكاملة محمية بحقوق النشر. ولو عايز المجاني بس، اكتب «مجاني» في البحث.</p>
 
   <div class="controls-card">
     <div class="searchbox">
@@ -1931,6 +1946,49 @@
    في مكان سمسترها، كل سمستر براهو.
    ================================================================ */
 var LIBRARY = [
+ {title:"Oxford Handbook of Clinical Dentistry",type:"reference",subject:"طب الأسنان السريري",
+  author:"Bethany Rushworth · Anastasios Kanatas",edition:"الطبعة 7 · 2020 · Oxford University Press",
+  desc:"كتاب الجيب الأشهر لحالات العيادة: التاريخ المرضي والفحص، طب أسنان الأطفال، التقويم، جراحة الفم، طب الفم، وجراحة الوجه والفكين، مع فصل جديد عن الزراعة وتصنيف أمراض اللثة الحديث وإرشادات الأدوية والمواد. شرح مختصر وعملي مصمم يمشي معاك العيادة.",
+  access:"paid",accessNote:"الناشر ما موفّر نسخة كاملة بدون مقابل. الرابط صفحة Oxford University Press الرسمية فيها الفهرس وخيارات الشراء، وشوف مكتبة الجامعة قبل ما تشتري.",
+  url:"https://www.oup.com.au/books/higher-education/medicine-dentistry/9780198832171"},
+ {title:"Odell's Clinical Problem Solving in Dentistry",type:"reference",subject:"طب الأسنان السريري",
+  author:"Avijit Banerjee · Selvam Thavaraj",edition:"الطبعة 4 · 2021 · Elsevier",
+  desc:"حالات سريرية جاهزة بتاريخها المرضي وتشخيصها وخطة علاجها خطوة بخطوة، بتغطي أساسيات الرعاية في العيادة العامة والتخصصية. أحسن طريقة تربط بيها النظري بالحالة القدامك، ومفيد شديد قبل امتحانات الحالات.",
+  access:"paid",accessNote:"كتاب مدفوع، والناشر ما موفّر نسخة كاملة بدون مقابل. الرابط صفحة Elsevier الرسمية، والنسخة الإلكترونية بتجي مع الشراء.",
+  links:[{label:"الطبعة الخامسة الجاية في فبراير 2027 · Elsevier",url:"https://shop.elsevier.com/books/odells-clinical-problem-solving-in-dentistry/banerjee/978-0-443-27990-4"}],
+  url:"https://www.us.elsevierhealth.com/odells-clinical-problem-solving-in-dentistry-9780702077005.html"},
+ {title:"MSD Manuals — Dental Disorders",type:"reference",subject:"طب الأسنان السريري",
+  author:"MSD Manual Professional Edition",edition:"أونلاين · بيتحدّث باستمرار · MSD Manuals",
+  desc:"أدلة MSD لاضطرابات الأسنان والفم بنسخة المهنيين: التسوس والتهاب اللب، ألم الأسنان والعدوى، أمراض اللثة، وطوارئ الأسنان زي الكسور والسن المخلوع ومشاكل ما بعد القلع. كل حالة بأسبابها وأعراضها وتشخيصها وعلاجها.",
+  access:"free",accessNote:"مجاني أونلاين بالكامل، بدون تسجيل ولا اشتراك، وعندو تطبيق تلفون مجاني كمان.",
+  openLabel:"افتح الدليل المجاني",
+  links:[{label:"Dental Emergencies · طوارئ الأسنان",url:"https://www.msdmanuals.com/professional/dental-disorders/dental-emergencies"},
+         {label:"Approach to the Dental Patient · التعامل مع مريض الأسنان",url:"https://www.msdmanuals.com/professional/dental-disorders/approach-to-the-dental-patient"},
+         {label:"Symptoms of Dental and Oral Disorders · الأعراض",url:"https://www.msdmanuals.com/professional/dental-disorders/symptoms-of-dental-and-oral-disorders"},
+         {label:"Periodontal Disorders · أمراض اللثة والدواعم",url:"https://www.msdmanuals.com/professional/dental-disorders/periodontal-disorders"}],
+  url:"https://www.msdmanuals.com/professional/dental-disorders/common-dental-disorders"},
+ {title:"SDCEP — Management of Acute Dental Problems",type:"reference",subject:"طب الأسنان السريري",
+  author:"Scottish Dental Clinical Effectiveness Programme",edition:"الطبعة 2 · مارس 2026 · SDCEP",
+  desc:"الدليل العملي للحالات الحادة البتجيك بدون موعد: مخططات قرار حسب شكوى المريض — ألم، تورم، نزيف، إصابة، تقرحات، أو تغير إحساس — بتوريك التصرف الفوري ودرجة الاستعجال ومنو المفروض يعالج الحالة بعد كده.",
+  access:"free",accessNote:"مجاني أونلاين في موقعو الرسمي، ومعاهو دليل عيادة قابل للطباعة PDF وأداة قرار تفاعلية في قسم الأدوات المساندة.",
+  openLabel:"افتح الدليل المجاني",
+  links:[{label:"صفحة الدليل في موقع SDCEP الرسمي",url:"https://www.sdcep.org.uk/published-guidance/acute-dental-problems/"},
+         {label:"الأدوات المساندة: دليل العيادة PDF وأداة القرار",url:"https://www.sdcep.org.uk/news/new-supporting-tools-for-the-sdcep-management-of-acute-dental-problems-guidance/"}],
+  url:"https://www.acutedentalproblems.sdcep.org.uk/"},
+ {title:"SDCEP — Published Guidance",type:"reference",subject:"طب الأسنان السريري",
+  author:"Scottish Dental Clinical Effectiveness Programme",edition:"أدلة أونلاين · SDCEP · NHS Scotland",
+  desc:"باقي أدلة SDCEP السريرية في محل واحد: وصف الأدوية في طب الأسنان، الوقاية من تسوس الأطفال وعلاجو، علاج اللثة في الرعاية الأولية، مرضى أدوية السيولة، التخدير الواعي، نخر عظم الفك المرتبط بالأدوية، والوقاية بالمضاد الحيوي من التهاب شغاف القلب.",
+  access:"free",accessNote:"كلها مجانية أونلاين من مصدرها الرسمي: بعضها مواقع تفاعلية وبعضها ملفات بتقدر تنزّلها.",
+  openLabel:"شوف كل الأدلة المجانية",
+  links:[{label:"تسوس الأطفال: ملخص الدليل · Guidance in Brief",url:"https://www.childcaries.sdcep.org.uk/guidance/guidance-in-brief/"}],
+  url:"https://www.sdcep.org.uk/published-guidance"},
+ {title:"Standards in Dentistry",type:"reference",subject:"طب الأسنان السريري",
+  author:"College of General Dentistry",edition:"الطبعة 3 · 2025 · College of General Dentistry",
+  desc:"دليل شامل بيجمع معايير وإرشادات طب الأسنان في الرعاية الأولية في 17 مجال من مجالات الممارسة، من التشخيص لحدي العلاج. مرجع كرسي عيادة بيوريك المستوى الأساسي المطلوب والمستوى الطموح لكل إجراء.",
+  access:"free",accessNote:"المشاهدة أونلاين مجانية بعد تسجيل حساب College Subscriber مجاني. تنزيل ملف PDF للأعضاء بس، لكن النص الكامل بتقراهو مجاناً في الموقع.",
+  openLabel:"شوفو مجاناً أونلاين",
+  links:[{label:"كل معايير وإرشادات الكلية · Standards & Guidance",url:"https://cgdent.uk/standards-guidance/"}],
+  url:"http://cgdent.uk/standards-in-dentistry/"},
  {title:"Wheeler's Dental Anatomy, Physiology and Occlusion",type:"reference",subject:"تشريح الأسنان",
   author:"Stanley J. Nelson",edition:"الطبعة 11 · 2020 · Elsevier",
   desc:"المرجع الأشهر في تشريح الأسنان والمورفولوجي والإطباق: شكل كل سن، تسلسل البزوغ، وتطبيقات سريرية على التشريح.",
@@ -2010,7 +2068,7 @@ var LIBRARY = [
 ];
 
 var SUBJECTS = [
-  ["تشريح الأسنان","Dental Anatomy"],["المورفولوجي","Morphology"],
+  ["طب الأسنان السريري","Clinical Dentistry"],["تشريح الأسنان","Dental Anatomy"],["المورفولوجي","Morphology"],
   ["الهيستولوجي","Oral Histology"],["علم أمراض الفم","Oral Pathology"],
   ["طب الفم","Oral Medicine"],["علاج الجذور","Endodontics"],
   ["أمراض اللثة","Periodontics"],["التركيبات","Prosthodontics"],
@@ -2053,7 +2111,7 @@ function itemCard(i){
   if(i.url||downloadUrl){
     actions='<div class="item-actions">'
       +(i.url?'<a class="btn primary open" href="'+i.url+'" target="_blank" rel="noopener">'
-        +(i.type==="reference"?"صفحة الناشر الرسمية":"افتح المادة")+'</a>':"")
+        +(i.openLabel||(i.type==="reference"?"صفحة الناشر الرسمية":"افتح المادة"))+'</a>':"")
       +(downloadUrl?'<a class="btn ghost download" href="'+downloadUrl+'" download target="_blank" rel="noopener"'
         +' aria-label="تنزيل '+i.title+'">تنزيل الملف <span class="en">Download</span></a>':"")
       +'</div>';
@@ -2066,6 +2124,11 @@ function itemCard(i){
     + (i.desc?'<p>'+i.desc+'</p>':"")
     + (i.edition?'<div class="meta">'+i.edition+'</div>':"")
     + (i.date?'<div class="meta">'+i.date+'</div>':"")
+    + (i.access?'<div class="access '+i.access+'"><b>'
+        +(i.access==="free"?"مجاني":"كتاب مدفوع")+'</b><span>'+(i.accessNote||"")+'</span></div>':"")
+    + ((i.links&&i.links.length)?'<ul class="item-links"><li class="links-head">روابط رسمية تانية</li>'
+        +i.links.map(function(l){return '<li><a href="'+l.url+'" target="_blank" rel="noopener">'+l.label+'</a></li>';}).join("")
+        +'</ul>':"")
     + actions
     + '</article>';
 }
@@ -2086,6 +2149,8 @@ function renderResults(){
   var q = state.q.trim();
   var items = LIBRARY.filter(function(i){
     var searchable = (i.title+" "+i.subject+" "+(i.author||"")+" "+(i.desc||"")
+      +" "+(i.edition||"")+" "+(i.accessNote||"")+" "+(i.access==="free"?"مجاني free":i.access==="paid"?"مدفوع paid":"")
+      +" "+((i.links||[]).map(function(l){return l.label;}).join(" "))
       +(i.semester?" semester "+i.semester+" سمستر "+arNum(i.semester):"")).toLowerCase();
     return (state.type==="all"||i.type===state.type)
       && (state.subject==="all"||i.subject===state.subject)
@@ -6624,7 +6689,7 @@ var INSTRUMENTS=[
 "تنزيل الملف":"Download file",
 "واضح جنب زر الفتح عشان تقدر تنزّلو في تلفونك. والملخصات محلها براها في":"button next to the open button so you can download it to your phone. Summaries have their own place in the",
 "قسم الملخصات":"Summaries section",
-"تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر، وزرها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن النسخ الكاملة للكتب محمية بحقوق النشر.":"below. Each reference card shows the author, edition and a short description, and its button opens the official publisher page with the contents and e-book or purchase options, because full book copies are copyright-protected.",
+"تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر. ومراجع حالات العيادة الجديدة معلّمة بوضوح: المجاني مكتوب عليه «مجاني» وزرّو بيفتح الدليل الرسمي طوالي للمشاهدة أو التنزيل حسب مصدرو — زي أدلة MSD Manuals وSDCEP — أما الكتب المدفوعة فزرّها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن نسخها الكاملة محمية بحقوق النشر. ولو عايز المجاني بس، اكتب «مجاني» في البحث.":"below. Each reference card shows the author, edition and a short description. The new clinic-case references are clearly marked: free ones say Free and open the official guide straight away to view or download, depending on the source — like the MSD Manuals and SDCEP guides — while paid books open the official publisher page with the contents and e-book or purchase options, because their full copies are copyright-protected. To see only the free ones, type مجاني in the search.",
 "ابحث عن محاضرة، مرجع، امتحان…":"Search for a lecture, reference, exam…",
 "ابحث في المكتبة":"Search the library",
 "تصفية حسب النوع":"Filter by type",
@@ -6928,6 +6993,41 @@ var INSTRUMENTS=[
 "أرسل مساهمتك عبر بوت تيليجرام، وحتظهر في المكتبة في مكان سمسترها بعد مراجعتها، عشان الفايدة تعم كل الطلاب.":"Send your contribution via the Telegram bot, and it will appear in the library in its semester's place after review, so all students benefit.",
 "أرسل محاضرة أو امتحان أو ملخص":"Send a lecture, exam or summary",
 "إدارة: دكتور محمد الفائز أحمد التوم":"Managed by: Dr. Mohamed Al-Fayz Ahmed Al-Tom",
+/* clinical references: free guides and paid books */
+"طب الأسنان السريري":"Clinical Dentistry",
+"مجاني":"Free",
+"كتاب مدفوع":"Paid book",
+"افتح الدليل المجاني":"Open the free guide",
+"شوف كل الأدلة المجانية":"See all the free guides",
+"شوفو مجاناً أونلاين":"View it free online",
+"روابط رسمية تانية":"More official links",
+"الطبعة 7 · 2020 · Oxford University Press":"7th edition · 2020 · Oxford University Press",
+"كتاب الجيب الأشهر لحالات العيادة: التاريخ المرضي والفحص، طب أسنان الأطفال، التقويم، جراحة الفم، طب الفم، وجراحة الوجه والفكين، مع فصل جديد عن الزراعة وتصنيف أمراض اللثة الحديث وإرشادات الأدوية والمواد. شرح مختصر وعملي مصمم يمشي معاك العيادة.":"The best-known pocket book for clinic cases: history and examination, paediatric dentistry, orthodontics, oral surgery, oral medicine and maxillofacial surgery, with a new chapter on implants, the modern periodontal classification, and guidance on therapeutics and materials. Concise, practical, and made to take into the clinic with you.",
+"الناشر ما موفّر نسخة كاملة بدون مقابل. الرابط صفحة Oxford University Press الرسمية فيها الفهرس وخيارات الشراء، وشوف مكتبة الجامعة قبل ما تشتري.":"There is no legal free full copy from the publisher. The link is the official Oxford University Press page with the contents and purchase options — check your university library before buying.",
+"الطبعة 4 · 2021 · Elsevier":"4th edition · 2021 · Elsevier",
+"حالات سريرية جاهزة بتاريخها المرضي وتشخيصها وخطة علاجها خطوة بخطوة، بتغطي أساسيات الرعاية في العيادة العامة والتخصصية. أحسن طريقة تربط بيها النظري بالحالة القدامك، ومفيد شديد قبل امتحانات الحالات.":"Ready-made clinical cases with their history, diagnosis and step-by-step treatment plan, covering the core of general and specialist care. The best way to connect theory to the patient in front of you, and very useful before case exams.",
+"كتاب مدفوع، والناشر ما موفّر نسخة كاملة بدون مقابل. الرابط صفحة Elsevier الرسمية، والنسخة الإلكترونية بتجي مع الشراء.":"A paid book, with no legal free full copy. The link is the official Elsevier page, and the eBook comes with the purchase.",
+"الطبعة الخامسة الجاية في فبراير 2027 · Elsevier":"The 5th edition, coming February 2027 · Elsevier",
+"أونلاين · بيتحدّث باستمرار · MSD Manuals":"Online · updated continuously · MSD Manuals",
+"أدلة MSD لاضطرابات الأسنان والفم بنسخة المهنيين: التسوس والتهاب اللب، ألم الأسنان والعدوى، أمراض اللثة، وطوارئ الأسنان زي الكسور والسن المخلوع ومشاكل ما بعد القلع. كل حالة بأسبابها وأعراضها وتشخيصها وعلاجها.":"The MSD guides to dental and oral disorders, professional edition: caries and pulpitis, toothache and infection, periodontal disorders, and dental emergencies such as fractures, avulsed teeth and post-extraction problems. Each condition with its causes, symptoms, diagnosis and treatment.",
+"مجاني أونلاين بالكامل، بدون تسجيل ولا اشتراك، وعندو تطبيق تلفون مجاني كمان.":"Completely free online, with no registration or subscription, and there is a free phone app too.",
+"Dental Emergencies · طوارئ الأسنان":"Dental Emergencies",
+"Approach to the Dental Patient · التعامل مع مريض الأسنان":"Approach to the Dental Patient",
+"Symptoms of Dental and Oral Disorders · الأعراض":"Symptoms of Dental and Oral Disorders",
+"Periodontal Disorders · أمراض اللثة والدواعم":"Periodontal Disorders",
+"الطبعة 2 · مارس 2026 · SDCEP":"2nd edition · March 2026 · SDCEP",
+"الدليل العملي للحالات الحادة البتجيك بدون موعد: مخططات قرار حسب شكوى المريض — ألم، تورم، نزيف، إصابة، تقرحات، أو تغير إحساس — بتوريك التصرف الفوري ودرجة الاستعجال ومنو المفروض يعالج الحالة بعد كده.":"The practical guide to acute cases that arrive without an appointment: decision flowcharts by the patient's complaint — pain, swelling, bleeding, trauma, ulceration or altered sensation — showing the immediate action, the urgency, and who should treat the case next.",
+"مجاني أونلاين في موقعو الرسمي، ومعاهو دليل عيادة قابل للطباعة PDF وأداة قرار تفاعلية في قسم الأدوات المساندة.":"Free online on its official website, with a printable PDF practice guide and an interactive decision toolkit in the supporting tools.",
+"صفحة الدليل في موقع SDCEP الرسمي":"The guidance page on the official SDCEP site",
+"الأدوات المساندة: دليل العيادة PDF وأداة القرار":"Supporting tools: PDF practice guide and decision toolkit",
+"أدلة أونلاين · SDCEP · NHS Scotland":"Online guidance · SDCEP · NHS Scotland",
+"باقي أدلة SDCEP السريرية في محل واحد: وصف الأدوية في طب الأسنان، الوقاية من تسوس الأطفال وعلاجو، علاج اللثة في الرعاية الأولية، مرضى أدوية السيولة، التخدير الواعي، نخر عظم الفك المرتبط بالأدوية، والوقاية بالمضاد الحيوي من التهاب شغاف القلب.":"The rest of SDCEP's clinical guidance in one place: drug prescribing for dentistry, prevention and management of caries in children, periodontal care in primary care, patients on anticoagulants, conscious sedation, medication-related osteonecrosis of the jaw, and antibiotic prophylaxis against infective endocarditis.",
+"كلها مجانية أونلاين من مصدرها الرسمي: بعضها مواقع تفاعلية وبعضها ملفات بتقدر تنزّلها.":"All free online from the official source: some are interactive websites and some are files you can download.",
+"تسوس الأطفال: ملخص الدليل · Guidance in Brief":"Caries in children: Guidance in Brief",
+"الطبعة 3 · 2025 · College of General Dentistry":"3rd edition · 2025 · College of General Dentistry",
+"دليل شامل بيجمع معايير وإرشادات طب الأسنان في الرعاية الأولية في 17 مجال من مجالات الممارسة، من التشخيص لحدي العلاج. مرجع كرسي عيادة بيوريك المستوى الأساسي المطلوب والمستوى الطموح لكل إجراء.":"A comprehensive manual bringing together standards and guidelines for primary care dentistry across 17 areas of practice, from diagnosis to treatment. A chairside reference showing the basic and the aspirational standard for each procedure.",
+"المشاهدة أونلاين مجانية بعد تسجيل حساب College Subscriber مجاني. تنزيل ملف PDF للأعضاء بس، لكن النص الكامل بتقراهو مجاناً في الموقع.":"Free to view online after registering a free College Subscriber account. PDF download is for members only, but you can read the full text free on the site.",
+"كل معايير وإرشادات الكلية · Standards & Guidance":"All the College's standards & guidance",
 /* dynamic interface labels */
 "تشريح الأسنان":"Dental Anatomy","علم أمراض الفم":"Oral Pathology","طب الفم":"Oral Medicine",
 "علاج الجذور":"Endodontics","أمراض اللثة":"Periodontics","التركيبات":"Prosthodontics",
