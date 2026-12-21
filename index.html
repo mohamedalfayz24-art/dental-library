@@ -635,6 +635,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BW8RPEYWB0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BW8RPEYWB0');</script>
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<style>
+.pagefind-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;margin:18px 0;box-shadow:var(--shadow)}
+.pagefind-card h2{margin:0 0 4px;font-size:1.25rem}.pagefind-card p{margin:0 0 12px;color:var(--muted)}
+#search{--pagefind-ui-scale:.9;--pagefind-ui-primary:#097a6e;--pagefind-ui-text:#0e2f3f;--pagefind-ui-background:#fff;--pagefind-ui-border:#d5e8e1;--pagefind-ui-tag:#e1f2ec;--pagefind-ui-border-width:2px;--pagefind-ui-border-radius:16px;--pagefind-ui-font:"Cairo",system-ui,sans-serif}
+</style>
 </head>
 <body>
 
@@ -696,6 +702,11 @@
     </div>
   </div>
   <div class="wrap">
+    <div class="pagefind-card" data-pagefind-ignore>
+      <h2>ابحث في كل مكتبة الأسنان</h2>
+      <p>جرّب: إندو، Endo، أشعة، علاج الجذور</p>
+      <div id="search"></div>
+    </div>
     <div class="menu-groups">
       <div class="menu-group" aria-label="القائمة الرئيسية — الأساسيات">
         <p class="menu-group-head">
@@ -805,7 +816,7 @@
 
 <!-- ============ LIBRARY ============ -->
 <section id="library">
-  <h2>المكتبة</h2>
+  <h2 id="pf-heading-1">المكتبة</h2>
   <p class="sub">ابحث باسم الكتاب أو المؤلف، أو صفّي حسب النوع والمادة. المحاضرات والامتحانات مرتبة حسب السمستر من ١ لي ١٠، كل سمستر براهو: اضغط <b>محاضرات</b> أو <b>امتحانات</b> وحتلقى أزرار السمسترات، وكل محاضرة وامتحان عندو زر <b>تنزيل الملف</b> واضح جنب زر الفتح عشان تقدر تنزّلو في تلفونك. والملخصات محلها براها في <a href="#summaries">قسم الملخصات</a> تحت. وبطاقة كل مرجع فيها المؤلف والطبعة ووصف مختصر. ومراجع حالات العيادة الجديدة معلّمة بوضوح: المجاني مكتوب عليه «مجاني» وزرّو بيفتح الدليل الرسمي طوالي للمشاهدة أو التنزيل حسب مصدرو — زي أدلة MSD Manuals وSDCEP — أما الكتب المدفوعة فزرّها بيفتح صفحة الناشر الرسمية فيها الفهرس وخيارات النسخة الإلكترونية أو الشراء، لأن نسخها الكاملة محمية بحقوق النشر. ولو عايز المجاني بس، اكتب «مجاني» في البحث.</p>
 
   <div class="controls-card">
@@ -831,7 +842,7 @@
 
 <!-- ============ SUMMARIES (own section) ============ -->
 <section id="summaries">
-  <h2>الملخصات <span class="en" style="font-size:.55em;color:var(--muted)">Summaries</span></h2>
+  <h2 id="pf-heading-2">الملخصات <span class="en" style="font-size:.55em;color:var(--muted)">Summaries</span></h2>
   <p class="sub">الملخصات محلها براها هنا، مرتبة بالسمستر من ١ لي ١٠ عشان تلقى ملخص مادتك بسرعة قبل الامتحان. كل ملخص عندو زر <b>تنزيل الملف</b> جنب زر الفتح. وعندك ملخص مفيد لزملائك؟ أرسلو من زر بوت تيليجرام في أسفل الموقع وحيظهر هنا بعد مراجعتو.</p>
 
   <div class="controls-card">
@@ -847,7 +858,7 @@
 
 <!-- ============ QUESTION BANK ============ -->
 <section id="questions">
-  <h2>بنك الأسئلة <span class="en" style="font-size:.55em;color:var(--muted)">Question Bank</span></h2>
+  <h2 id="pf-heading-3">بنك الأسئلة <span class="en" style="font-size:.55em;color:var(--muted)">Question Bank</span></h2>
   <p class="sub">أسئلة اختيار من متعدد من مواد الموقع: اختار المادة، واضغط إجابتك وحتظهر ليك طوالي إذا صح ولا غلط مع الشرح.</p>
   <div class="controls-card">
     <div class="chips" id="qCats" role="group" aria-label="تصفية الأسئلة حسب المادة"></div>
@@ -880,7 +891,7 @@
       border-radius:14px;padding:8px 16px;font-weight:800;font-size:.95rem;pointer-events:none;direction:ltr;text-align:left}
     .jaw-selected small{display:block;font-weight:600;opacity:.85;font-size:.8rem}
   </style>
-  <h2><span class="en">3D Full Jaw</span> <span style="font-size:.55em;color:var(--muted)">الفك الكامل ثلاثي الأبعاد</span></h2>
+  <h2 id="pf-heading-4"><span class="en">3D Full Jaw</span> <span style="font-size:.55em;color:var(--muted)">الفك الكامل ثلاثي الأبعاد</span></h2>
   <p class="sub">الفكين العلوي والسفلي كاملين بـ٣٢ سنّاً بشكل حقيقي: تيجان عاجية شفافة الأطراف وجذور طويلة بلون بيج وردي مكشوفة زي الصورة، واضغط زر اللثة <span class="en">Gingiva</span> عشان ترجع اللثة الحمراء الواقعية <span class="en">Gingiva</span> والحنك <span class="en">Palate</span> واللسان <span class="en">Tongue</span>، وأسنان بشكل واقعي خفيف على التلفون. ما في قسم مواد هنا: <b>اضغط أي سن</b> وحتظهر ليك في بطاقتو كل مواصفاتو في المواد — <span class="en">Periodontics</span> أمراض اللثة، <span class="en">Oral Surgery &amp; Local Anesthesia</span> الجراحة والأعصاب وأماكن البنج، <span class="en">Endodontics, Operative, Prosthodontics, Implant</span> وغيرها — مع مجسّمو وكل جزء فيه مؤشر باسمو بالإنجليزية <span class="en">Enamel, Dentin, Pulp, Root Canal, Apex…</span> ومقطع طولي مؤشر وشرح كامل. والأورثو عندو <a href="#orthodontics">قسم براهو تحت</a> فيه العضات كلها، والمواد السريرية — <a href="#endodontics">الإندو</a> و<a href="#operative">الكونز</a> و<a href="#periodontics">البريو</a> و<a href="#pedodontics">البيدو</a> و<a href="#fixed">الفيكسد</a> — كل واحدة عندها قسمها برضو تحت.</p>
 
 
@@ -953,11 +964,11 @@
 
 <!-- ============ ORTHODONTICS (own section) ============ -->
 <section id="orthodontics">
-  <h2><span class="en">Orthodontics</span> <span style="font-size:.55em;color:var(--muted)">الأورثو والتقويم والعضة — قسم براهو</span></h2>
+  <h2 id="pf-heading-5"><span class="en">Orthodontics</span> <span style="font-size:.55em;color:var(--muted)">الأورثو والتقويم والعضة — قسم براهو</span></h2>
   <p class="sub">الأورثو قسم براهو لأن العضة بتتشاف على الفكين معاً ما على سن واحد، زي ما المواد السريرية التانية — الإندو والكونز والبريو والبيدو والفيكسد — عندها أقسامها برضو. اختار نوع العضة — المعكوسة <span class="en">Crossbite</span>، المفتوحة <span class="en">Open Bite</span>، المقفولة العميقة <span class="en">Deep Bite</span>، الصنف الثاني والثالث، الازدحام والفراغات — وشوف شكلها في الرسم، وبعدها اضغط الزر عشان تشوفها على نموذج الفك ثلاثي الأبعاد باللثة الحمراء.</p>
 
   <div class="explorer" id="orthoExplorer">
-    <h3>اختار العضة <span class="en" style="color:var(--teal);font-size:.8em">Types of Bite</span></h3>
+    <h3 id="pf-heading-6">اختار العضة <span class="en" style="color:var(--teal);font-size:.8em">Types of Bite</span></h3>
     <p class="explorer-sub">كل عضة بشكلها وشرحها بالمصطلحات الإنجليزية، وتقدر تطبّقها على نموذج الفك 3D فوق.</p>
     <div class="subject-chips" role="group" aria-label="أنواع العضة في الأورثو">
       <button class="chip" data-bite="normal" aria-pressed="true"><span class="en">Class I · Normal</span> · العضة الطبيعية</button>
@@ -986,11 +997,11 @@
   </div>
 
   <div class="grid cols3">
-    <div class="card"><h3><span class="en">Overjet &amp; Overbite</span> · أهم قياسين</h3>
+    <div class="card"><h3 id="pf-heading-7"><span class="en">Overjet &amp; Overbite</span> · أهم قياسين</h3>
       <p><b>الـ<span class="en">Overjet</span></b> هو تقدم القواطع العلوية أفقياً على السفلية، و<b>الـ<span class="en">Overbite</span></b> هو تغطيتها عمودياً. الطبيعي في الاتنين حوالي ٢–٤ مم، وزيادتهم أو نقصانهم هي بداية تشخيص أي عضة.</p></div>
-    <div class="card"><h3><span class="en">Kids Orthodontics</span> · أورثو الأطفال</h3>
+    <div class="card"><h3 id="pf-heading-8"><span class="en">Kids Orthodontics</span> · أورثو الأطفال</h3>
       <p>العضة المعكوسة عند الأطفال بتتعالج بدري بتوسيع الفك العلوي <span class="en">Expansion</span>، والصنف الثاني بأجهزة وظيفية <span class="en">Functional Appliances</span>، والصنف الثالث بقناع الوجه <span class="en">Face Mask</span>، ومص الإصبع <span class="en">Thumb Sucking</span> بيعمل عضة مفتوحة وتقدم قواطع علوية لو استمر.</p></div>
-    <div class="card"><h3><span class="en">Braces &amp; Aligners</span> · التقويم الثابت والشفاف</h3>
+    <div class="card"><h3 id="pf-heading-9"><span class="en">Braces &amp; Aligners</span> · التقويم الثابت والشفاف</h3>
       <p>التقويم الثابت <span class="en">Braces</span> بأسلاك وحاصرات بيحرّك الأسنان بدقة عالية، والقوالب الشفافة <span class="en">Clear Aligners</span> متحركة وجميلة لكنها محتاجة التزام بلبسها أغلب اليوم. الاختيار حسب نوع العضة وازدحام الأسنان.</p></div>
   </div>
 </section>
@@ -1055,7 +1066,7 @@
     .inst-card span{display:block;color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.6}
     .inst-card .cat{color:var(--teal);font-size:.74rem;font-weight:900;letter-spacing:.03em}
   </style>
-  <h2><span class="en">Clinical</span> <span style="font-size:.55em;color:var(--muted)">حالات العيادة — لطلاب رابع وخامس</span></h2>
+  <h2 id="pf-heading-10"><span class="en">Clinical</span> <span style="font-size:.55em;color:var(--muted)">حالات العيادة — لطلاب رابع وخامس</span></h2>
   <p class="sub">الحالات البتجيك في العيادة فعلاً: حشوات <span class="en">Composite / Amalgam / GIC</span>، قلع بسيط وجراحي، علاج جذور، تنظيف وتلميع، تركيبات ثابتة ومتحركة، وطوارئ. اختار الحالة وحتلقى خطواتها العملية مرقمة من الاستقبال لحدي تعليمات ما بعد العلاج، وأدواتها — اضغط أي أداة وحتشوف شكلها 3D في <a href="#instruments">قسم الأدوات</a> — والأخطاء الشائعة البتقع فيها الطلبة، وزر بيوريك الحالة على نموذج الفك ثلاثي الأبعاد، وفيديو يوتيوب تعليمي مرتبط بيها. الخطوات دي مرجع للمراجعة قبل العيادة، وما بتغني عن إشراف الدكتور المشرف على حالتك.</p>
 
   <div class="case-chips" id="caseChips" role="group" aria-label="اختيار حالة العيادة"></div>
@@ -1064,7 +1075,7 @@
 
 <!-- ============ INSTRUMENTS 3D ============ -->
 <section id="instruments">
-  <h2><span class="en">Instruments</span> <span style="font-size:.55em;color:var(--muted)">الأدوات — شكلها 3D واستعمالها</span></h2>
+  <h2 id="pf-heading-11"><span class="en">Instruments</span> <span style="font-size:.55em;color:var(--muted)">الأدوات — شكلها 3D واستعمالها</span></h2>
   <p class="sub">كل أداة بصورتها واسمها بالإنجليزي واستعمالها، مرتبة حسب التخصص: فحص، حشوات، جذور، لثة وتنظيف، قلع وجراحة، وتركيبات. ولو ما عندك وقت تطلع من الموقع: <b>اضغط أي أداة وحيظهر مجسّمها ثلاثي الأبعاد هنا</b>، لفّو بإصبعك وقرّبو عشان تعرف شكلها من كل الجهات، مع أسماء أجزائها بالإنجليزية <span class="en">Handle · Shank · Working End</span>.</p>
 
   <div class="controls-card">
@@ -1098,11 +1109,11 @@
 
 <!-- ============ ENDODONTICS (Endo) ============ -->
 <section id="endodontics">
-  <h2><span class="en">Endodontics</span> <span style="font-size:.55em;color:var(--muted)">علاج الجذور — الإندو</span></h2>
+  <h2 id="pf-heading-12"><span class="en">Endodontics</span> <span style="font-size:.55em;color:var(--muted)">علاج الجذور — الإندو</span></h2>
   <p class="sub">الإندو هو علاج لب السن وقنوات الجذور: بنشيل اللب الملتهب أو الميت، وننضّف القنوات ونعقّمها، وبعدين نحشيها بالجوتا بيركا <span class="en">Gutta-Percha</span> عشان نحافظ على السن بدل خلعه. أهم حاجة في الإندو إنك تعرف <b>عدد جذور وقنوات كل سن</b> قبل ما تبدأ، لأن القناة البتفوتك هي أشهر سبب لفشل العلاج. اختار السن تحت وحتشوف قنواته مرسومة ومسماة، وفتحة الدخول <span class="en">Access Cavity</span> المناسبة ليهو، والفايلات البتشتغل بيها معاهو، وتقدر تشوفو على مجسّم الفك ثلاثي الأبعاد.</p>
 
   <div class="explorer" id="endoExplorer">
-    <h3>عدد قنوات كل سن <span class="en" style="color:var(--teal);font-size:.8em">Root Canals of Every Tooth</span></h3>
+    <h3 id="pf-heading-13">عدد قنوات كل سن <span class="en" style="color:var(--teal);font-size:.8em">Root Canals of Every Tooth</span></h3>
     <p class="explorer-sub">اختار الفك وبعدين السن، وحيظهر ليك رسمو بقنواته ملوّنة ومسماة بالإنجليزية، وعدد الجذور والقنوات، وشكل فتحة الدخول، والفايلات المناسبة للقناة دي بالذات.</p>
     <div class="subject-chips" role="group" aria-label="اختيار الفك في قسم الإندو">
       <button class="chip" type="button" data-endo-arch="upper" aria-pressed="true"><span class="en">Upper</span> · الفك العلوي</button>
@@ -1113,7 +1124,7 @@
   </div>
 
   <div class="card tablewrap">
-    <h3>جدول القنوات السريع <span class="en">Canal Count at a Glance</span></h3>
+    <h3 id="pf-heading-14">جدول القنوات السريع <span class="en">Canal Count at a Glance</span></h3>
     <table>
       <thead><tr><th>السن</th><th>الجذور</th><th>القنوات</th><th>أهم ملحوظة</th></tr></thead>
       <tbody>
@@ -1132,14 +1143,14 @@
   </div>
 
   <div class="grid cols2" style="margin-top:14px">
-    <div class="card"><h3><span class="en">Irreversible Pulpitis</span> · التهاب اللب غير الراجع</h3>
+    <div class="card"><h3 id="pf-heading-15"><span class="en">Irreversible Pulpitis</span> · التهاب اللب غير الراجع</h3>
       <p>ألم شديد مع الساخن، بيستمر بعد إزالة المؤثر وبيصحّي المريض من النوم. اللب ما بيتصلح، والعلاج علاج جذور أو خلع. لو الألم مع البارد وبيروح طوالي، ده غالباً التهاب راجع <span class="en">Reversible Pulpitis</span> وبيتعالج بإزالة التسوس والحشو.</p></div>
-    <div class="card"><h3><span class="en">Pulp Necrosis &amp; Abscess</span> · موت اللب والخراج</h3>
+    <div class="card"><h3 id="pf-heading-16"><span class="en">Pulp Necrosis &amp; Abscess</span> · موت اللب والخراج</h3>
       <p>اللب مات فالسن ما بيستجيب للبارد، والألم بيبقى عند العض والضغط، وممكن انتفاخ وناسور <span class="en">Sinus Tract</span> على اللثة. الأشعة بتوري منطقة شفافة عند قمة الجذر <span class="en">Periapical Radiolucency</span>.</p></div>
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h3>خطوات علاج الجذور <span class="en">Root Canal Treatment Steps</span></h3>
+    <h3 id="pf-heading-17">خطوات علاج الجذور <span class="en">Root Canal Treatment Steps</span></h3>
     <ol class="steps">
       <li><span><b>التشخيص والأشعة:</b> اختبار حيوية اللب <span class="en">Vitality Test</span> وأشعة قمة الجذر عشان تشوف عدد الجذور والقنوات وانحنائها قبل ما تبدأ.</span></li>
       <li><span><b>البنج والعزل:</b> تخدير كويس وعزل بالحاجز المطاطي <span class="en">Rubber Dam</span>، وهو إلزامي في الإندو لحماية المريض ومنع التلوث.</span></li>
@@ -1153,7 +1164,7 @@
   </div>
 
   <div class="card tablewrap" style="margin-top:14px">
-    <h3>أنواع الفايلات وبتستعمل وين <span class="en">Endodontic Files — Which File, Where</span></h3>
+    <h3 id="pf-heading-18">أنواع الفايلات وبتستعمل وين <span class="en">Endodontic Files — Which File, Where</span></h3>
     <table>
       <thead><tr><th>الفايل</th><th>شكله وحركته</th><th>بيستعمل في شنو</th><th>خلي بالك</th></tr></thead>
       <tbody>
@@ -1186,7 +1197,7 @@
   </div>
 
   <div class="card tablewrap" style="margin-top:14px">
-    <h3>الماتيريال في الإندو <span class="en">Endodontic Materials</span></h3>
+    <h3 id="pf-heading-19">الماتيريال في الإندو <span class="en">Endodontic Materials</span></h3>
     <table>
       <thead><tr><th>المادة</th><th>وظيفتها</th><th>ملحوظة مهمة</th></tr></thead>
       <tbody>
@@ -1204,7 +1215,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>أدوات الإندو <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
+      <h3 id="pf-heading-20">أدوات الإندو <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
       <div class="inst-chips">
         <button type="button" class="inst-chip" data-goto-inst="k-file"><span class="en">K-File</span> · مبرد K</button>
         <button type="button" class="inst-chip" data-goto-inst="h-file"><span class="en">H-File</span> · مبرد H</button>
@@ -1216,7 +1227,7 @@
       <p style="margin-top:12px">وباقي عدة الإندو: حاجز مطاطي <span class="en">Rubber Dam</span>، جهاز تحديد القمة <span class="en">Apex Locator</span>، موتور إندو <span class="en">Endo Motor</span>، مسبر <span class="en">DG16</span>، سرنجة غسيل بإبرة جانبية الفتحة <span class="en">Side-Vented Needle</span>، نقاط ورقية <span class="en">Paper Points</span>، وأشعة أو <span class="en">CBCT</span> للحالات المعقدة.</p>
     </div>
     <div class="card">
-      <h3>أخطاء شائعة <span class="en">Common Mistakes</span></h3>
+      <h3 id="pf-heading-21">أخطاء شائعة <span class="en">Common Mistakes</span></h3>
       <ul class="mistakes">
         <li><b>فوات قناة:</b> خصوصاً <span class="en">MB2</span> في الطاحن العلوي، وهي أشهر سبب لفشل العلاج واستمرار الألم.</li>
         <li><b>طول شغل غلط:</b> الحشو القصير بيخلي بكتيريا، والطويل بيطلع مادة برّه القمة وبيعمل ألم والتهاب.</li>
@@ -1231,18 +1242,18 @@
 
 <!-- ============ OPERATIVE / CONSERVATIVE (Cons) ============ -->
 <section id="operative">
-  <h2><span class="en">Operative Dentistry</span> <span style="font-size:.55em;color:var(--muted)">الحشوات والترميم — الكونز</span></h2>
+  <h2 id="pf-heading-22"><span class="en">Operative Dentistry</span> <span style="font-size:.55em;color:var(--muted)">الحشوات والترميم — الكونز</span></h2>
   <p class="sub">الكونز هو ترميم السن بعد إزالة التسوس وإرجاع شكله ووظيفته ولونه: كمبوزيت وأملغم وجلاس أيونومر. أساس المادة تصنيف بلاك <span class="en">G.V. Black Classification</span> لأماكن التسوس، واختيار المادة المناسبة لكل حالة، وخطوات الشغل النضيفة من العزل لحدي التلميع. اختار صنف التجويف تحت وشوف مكانه ومادته المناسبة.</p>
 
   <div class="explorer" id="consExplorer">
-    <h3>تصنيف بلاك للتجاويف <span class="en" style="color:var(--teal);font-size:.8em">G.V. Black Classes I–VI</span></h3>
+    <h3 id="pf-heading-23">تصنيف بلاك للتجاويف <span class="en" style="color:var(--teal);font-size:.8em">G.V. Black Classes I–VI</span></h3>
     <p class="explorer-sub">كل صنف بمكانه ومثاله والمادة المناسبة ليهو في العيادة.</p>
     <div class="subject-chips" id="consClasses" role="group" aria-label="اختيار صنف التجويف في تصنيف بلاك"></div>
     <div class="subject-info" id="consDetail" aria-live="polite"></div>
   </div>
 
   <div class="card tablewrap">
-    <h3>مواد الحشو ومقارنتها <span class="en">Restorative Materials</span></h3>
+    <h3 id="pf-heading-24">مواد الحشو ومقارنتها <span class="en">Restorative Materials</span></h3>
     <table>
       <thead><tr><th>المادة</th><th>أحسن استعمال</th><th>مميزاتها</th><th>عيوبها</th></tr></thead>
       <tbody>
@@ -1258,7 +1269,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>خطوات حشو الكمبوزيت <span class="en">Composite Steps</span></h3>
+      <h3 id="pf-heading-25">خطوات حشو الكمبوزيت <span class="en">Composite Steps</span></h3>
       <ol class="steps">
         <li><span><b>البنج والعزل:</b> حاجز مطاطي <span class="en">Rubber Dam</span> هو سر نجاح الكمبوزيت، لأن الرطوبة بتضعف الالتصاق.</span></li>
         <li><span><b>إزالة التسوس:</b> بالبير والحفارة اليدوية <span class="en">Spoon Excavator</span>، وحافظ على النسيج السليم قدر الإمكان.</span></li>
@@ -1269,7 +1280,7 @@
       </ol>
     </div>
     <div class="card">
-      <h3>بيرات التحضير <span class="en">Dental Burs</span></h3>
+      <h3 id="pf-heading-26">بيرات التحضير <span class="en">Dental Burs</span></h3>
       <ul class="tight">
         <li><b><span class="en">Round Bur</span> · البير الدائري:</b> فتح التجويف وإزالة التسوس، وحجمه حسب التجويف.</li>
         <li><b><span class="en">Inverted Cone</span> · المخروط المقلوب:</b> عمل تثبيت ميكانيكي <span class="en">Undercut</span> لحشوات الأملغم.</li>
@@ -1284,7 +1295,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>أدوات الكونز <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
+      <h3 id="pf-heading-27">أدوات الكونز <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
       <div class="inst-chips">
         <button type="button" class="inst-chip" data-goto-inst="highspeed-handpiece"><span class="en">High-Speed Handpiece</span> · التوربين</button>
         <button type="button" class="inst-chip" data-goto-inst="lowspeed-handpiece"><span class="en">Low-Speed Handpiece</span> · الهاندبيس البطيء</button>
@@ -1299,7 +1310,7 @@
       </div>
     </div>
     <div class="card">
-      <h3>أخطاء شائعة <span class="en">Common Mistakes</span></h3>
+      <h3 id="pf-heading-28">أخطاء شائعة <span class="en">Common Mistakes</span></h3>
       <ul class="mistakes">
         <li><b>كمبوزيت في رطوبة:</b> لعاب أو دم على اللاصق بيضعف الالتصاق وبيعمل حساسية وتسوس راجع.</li>
         <li><b>طبقة سميكة واحدة:</b> الضوء ما بيوصل لعمقها فبتفضل طرية من جوّه، إلا لو كمبوزيت <span class="en">Bulk-Fill</span> مخصص.</li>
@@ -1314,33 +1325,33 @@
 
 <!-- ============ PERIODONTICS (Perio) ============ -->
 <section id="periodontics">
-  <h2><span class="en">Periodontics</span> <span style="font-size:.55em;color:var(--muted)">أمراض اللثة — البريو</span></h2>
+  <h2 id="pf-heading-29"><span class="en">Periodontics</span> <span style="font-size:.55em;color:var(--muted)">أمراض اللثة — البريو</span></h2>
   <p class="sub">البريو هو صحة اللثة والعظم والرباط البيمسك السن في مكانه. التهاب اللثة <span class="en">Gingivitis</span> بيرجع بالتنظيف لو اتلحق بدري، لكن التهاب دواعم السن <span class="en">Periodontitis</span> بياكل العظم وبيخلي السن يتحرك ويقع لو ما اتعالج. اختار الحالة تحت وشوف علاماتها وعلاجها، وتقدر تشوفها على مجسّم الفك ثلاثي الأبعاد.</p>
 
   <div class="explorer" id="perioExplorer">
-    <h3>من اللثة السليمة لالتهاب الدواعم <span class="en" style="color:var(--teal);font-size:.8em">Healthy → Gingivitis → Periodontitis</span></h3>
+    <h3 id="pf-heading-30">من اللثة السليمة لالتهاب الدواعم <span class="en" style="color:var(--teal);font-size:.8em">Healthy → Gingivitis → Periodontitis</span></h3>
     <p class="explorer-sub">كل مرحلة بعلاماتها وقياساتها وعلاجها، وزر بيوريك شكلها على نموذج الفك 3D.</p>
     <div class="subject-chips" id="perioStages" role="group" aria-label="اختيار مرحلة مرض اللثة"></div>
     <div class="subject-info" id="perioDetail" aria-live="polite"></div>
   </div>
 
   <div class="grid cols3">
-    <div class="card"><h3><span class="en">Probing Depth</span> · عمق الجيب</h3>
+    <div class="card"><h3 id="pf-heading-31"><span class="en">Probing Depth</span> · عمق الجيب</h3>
       <p>بمسبر اللثة <span class="en">Periodontal Probe</span> بنقيس من حافة اللثة لقاع الجيب. الطبيعي ١–٣ مم بدون نزيف، و٤ مم فأكثر يعني جيب مرضي محتاج علاج ومتابعة.</p></div>
-    <div class="card"><h3><span class="en">Clinical Attachment Level</span> · مستوى الالتصاق</h3>
+    <div class="card"><h3 id="pf-heading-32"><span class="en">Clinical Attachment Level</span> · مستوى الالتصاق</h3>
       <p>المسافة من ملتقى المينا والملاط <span class="en">CEJ</span> لقاع الجيب، وهي المقياس الحقيقي لفقدان الدعم والعظم، وبيها بنصنّف مراحل التهاب الدواعم.</p></div>
-    <div class="card"><h3><span class="en">Bleeding on Probing</span> · النزيف عند المسبر</h3>
+    <div class="card"><h3 id="pf-heading-33"><span class="en">Bleeding on Probing</span> · النزيف عند المسبر</h3>
       <p>النزيف عند المسبر الخفيف علامة التهاب نشط، وغيابه علامة صحة واستقرار. اللثة السليمة ما بتنزف مع التفريش ولا المسبر.</p></div>
-    <div class="card"><h3><span class="en">Mobility</span> · حركة السن</h3>
+    <div class="card"><h3 id="pf-heading-34"><span class="en">Mobility</span> · حركة السن</h3>
       <p>درجة أولى حركة أفقية بسيطة، تانية حركة أفقية أوضح، تالتة حركة أفقية وعمودية معاً. زيادتها تعني فقدان عظم متقدم أو ضغط عض زائد.</p></div>
-    <div class="card"><h3><span class="en">Furcation</span> · تفرع الجذور</h3>
+    <div class="card"><h3 id="pf-heading-35"><span class="en">Furcation</span> · تفرع الجذور</h3>
       <p>لما العظم يروح بين جذور الطاحن: درجة أولى بداية، تانية دخول جزئي للمسبر، تالتة مرور كامل من جهة للتانية. علاجها أصعب وتنظيفها أهم.</p></div>
-    <div class="card"><h3><span class="en">Risk Factors</span> · عوامل الخطر</h3>
+    <div class="card"><h3 id="pf-heading-36"><span class="en">Risk Factors</span> · عوامل الخطر</h3>
       <p>التدخين والتمباك والسكري غير المضبوط بيضاعفوا سرعة تدمير العظم وبيضعفوا الاستجابة للعلاج، والبلاك والجير هم السبب الأساسي البنبدأ بيهو.</p></div>
   </div>
 
   <div class="card tablewrap" style="margin-top:14px">
-    <h3>مكحتات جريسي وأماكنها <span class="en">Gracey Curettes by Area</span></h3>
+    <h3 id="pf-heading-37">مكحتات جريسي وأماكنها <span class="en">Gracey Curettes by Area</span></h3>
     <table>
       <thead><tr><th>المكحتة</th><th>بتشتغل وين</th><th>ملحوظة</th></tr></thead>
       <tbody>
@@ -1357,7 +1368,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>خطوات التنظيف العميق <span class="en">Scaling &amp; Root Planing</span></h3>
+      <h3 id="pf-heading-38">خطوات التنظيف العميق <span class="en">Scaling &amp; Root Planing</span></h3>
       <ol class="steps">
         <li><span><b>الفحص والقياس:</b> مسبر وقياس الجيوب في ٦ نقاط حول كل سن، وأشعة لقياس مستوى العظم.</span></li>
         <li><span><b>تعليمات النظافة:</b> فرشاة وخيط أو فرش بين الأسنان، لأن العلاج بدون نظافة يومية بيرجع المرض.</span></li>
@@ -1368,7 +1379,7 @@
       </ol>
     </div>
     <div class="card">
-      <h3>الماتيريال والأدوات <span class="en">Materials &amp; Instruments</span></h3>
+      <h3 id="pf-heading-39">الماتيريال والأدوات <span class="en">Materials &amp; Instruments</span></h3>
       <p><b>الماتيريال:</b> غسول كلورهيكسيدين <span class="en">Chlorhexidine</span> لفترة قصيرة بعد الجراحة أو مع الالتهاب الشديد، وفلورايد لحماية الجذور المكشوفة من الحساسية والتسوس. المضاد الحيوي ما هو علاج التهاب اللثة الأساسي، وبيستعمل لحالات محددة زي الخراج المنتشر أو أمراض معينة بقرار الدكتور.</p>
       <div class="inst-chips" style="margin-top:12px">
         <button type="button" class="inst-chip" data-goto-inst="perio-probe"><span class="en">Periodontal Probe</span> · مسبر اللثة</button>
@@ -1390,11 +1401,11 @@
 
 <!-- ============ PEDODONTICS (Pedo) ============ -->
 <section id="pedodontics">
-  <h2><span class="en">Pedodontics</span> <span style="font-size:.55em;color:var(--muted)">طب أسنان الأطفال — البيدو</span></h2>
+  <h2 id="pf-heading-40"><span class="en">Pedodontics</span> <span style="font-size:.55em;color:var(--muted)">طب أسنان الأطفال — البيدو</span></h2>
   <p class="sub">البيدو هو علاج أسنان الأطفال اللبنية والدائمة الصغيرة، مع التعامل النفسي مع الطفل وأهله. السن اللبني مهم رغم إنه حيقع: بيحفظ مكان السن الدائم وبيساعد في الأكل والكلام. وشكل الفك والأسنان حسب العمر من يوم واحد لحدي ١٤ سنة موجود في <a href="#kids">قسم الأطفال</a>، وهنا العلاجات والماتيريال والأدوات. اختار العلاج تحت وشوف خطواته ومادته.</p>
 
   <div class="explorer" id="pedoExplorer">
-    <h3>علاجات الأطفال الأساسية <span class="en" style="color:var(--teal);font-size:.8em">Pediatric Treatments</span></h3>
+    <h3 id="pf-heading-41">علاجات الأطفال الأساسية <span class="en" style="color:var(--teal);font-size:.8em">Pediatric Treatments</span></h3>
     <p class="explorer-sub">كل علاج بيتعمل إمتى وخطواته والمادة المستعملة فيه.</p>
     <div class="subject-chips" id="pedoTreatments" role="group" aria-label="اختيار علاج في طب أسنان الأطفال"></div>
     <div class="subject-info" id="pedoDetail" aria-live="polite"></div>
@@ -1402,7 +1413,7 @@
 
   <div class="grid cols2">
     <div class="card tablewrap">
-      <h3>بزوغ الأسنان اللبنية <span class="en">Primary Eruption</span></h3>
+      <h3 id="pf-heading-42">بزوغ الأسنان اللبنية <span class="en">Primary Eruption</span></h3>
       <table>
         <thead><tr><th>السن</th><th>البزوغ التقريبي</th><th>الوقوع التقريبي</th></tr></thead>
         <tbody>
@@ -1416,7 +1427,7 @@
       <p style="margin:10px 0 0">المجموع ٢٠ سنّاً لبنياً بيكتملوا حوالي عمر سنتين ونصف لثلاث سنوات، والأعمار تقريبية وبتختلف من طفل للتاني.</p>
     </div>
     <div class="card">
-      <h3>اللبني مقابل الدائم <span class="en">Primary vs Permanent</span></h3>
+      <h3 id="pf-heading-43">اللبني مقابل الدائم <span class="en">Primary vs Permanent</span></h3>
       <ul class="tight">
         <li><b>المينا والعاج أرق</b> في اللبني، فالتسوس بيصل اللب أسرع.</li>
         <li><b>حجرة اللب أكبر</b> وقمم اللب <span class="en">Pulp Horns</span> أعلى وأقرب للسطح، فخلي بالك عند إزالة التسوس.</li>
@@ -1428,7 +1439,7 @@
   </div>
 
   <div class="card tablewrap" style="margin-top:14px">
-    <h3>الماتيريال في البيدو <span class="en">Pediatric Materials</span></h3>
+    <h3 id="pf-heading-44">الماتيريال في البيدو <span class="en">Pediatric Materials</span></h3>
     <table>
       <thead><tr><th>المادة</th><th>بتستعمل في شنو</th><th>ملحوظة</th></tr></thead>
       <tbody>
@@ -1445,7 +1456,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>التعامل مع الطفل والأدوات <span class="en">Behavior &amp; Instruments</span></h3>
+      <h3 id="pf-heading-45">التعامل مع الطفل والأدوات <span class="en">Behavior &amp; Instruments</span></h3>
       <p><b>قول وورّي واعمل</b> <span class="en">Tell-Show-Do</span> هي القاعدة: اشرح بكلمات بسيطة، ورّي الأداة على صباعه، وبعدين اشتغل. وكلمات مهدية بدل المخيفة: «نوم السن» بدل الحقنة، و«دش المية» بدل التوربين. وجرعة البنج بتتحسب حسب وزن الطفل دائماً.</p>
       <p style="margin-top:10px"><b>أدوات البيدو:</b> كماشات قلع صغيرة للأسنان اللبنية، مقص ومكبس تشكيل التيجان المعدنية <span class="en">SSC Scissors &amp; Crimping Pliers</span>، أطواق وحافظات مسافة، وحاجز مطاطي بمقاسات صغيرة. وأدوات الفحص والحشو نفسها بتشوفها في <a href="#instruments">قسم الأدوات 3D</a>.</p>
       <div class="inst-chips" style="margin-top:12px">
@@ -1455,7 +1466,7 @@
       </div>
     </div>
     <div class="card">
-      <h3>أخطاء شائعة <span class="en">Common Mistakes</span></h3>
+      <h3 id="pf-heading-46">أخطاء شائعة <span class="en">Common Mistakes</span></h3>
       <ul class="mistakes">
         <li><b>خلع لبني بدري بدون حافظ مسافة:</b> الأسنان المجاورة بتتحرك والمكان بيضيق على السن الدائم.</li>
         <li><b>إعادة زرع سن لبني واقع:</b> السن اللبني الواقع من مكانه <span class="en">Avulsion</span> ما بيترجع، عكس الدائم البنرجعو بسرعة.</li>
@@ -1469,33 +1480,33 @@
 
 <!-- ============ FIXED PROSTHODONTICS (Fixed) ============ -->
 <section id="fixed">
-  <h2><span class="en">Fixed Prosthodontics</span> <span style="font-size:.55em;color:var(--muted)">التركيبات الثابتة — الفيكسد</span></h2>
+  <h2 id="pf-heading-47"><span class="en">Fixed Prosthodontics</span> <span style="font-size:.55em;color:var(--muted)">التركيبات الثابتة — الفيكسد</span></h2>
   <p class="sub">الفيكسد هو التيجان والجسور البتثبت في الفم وما بتتشال: تاج <span class="en">Crown</span> بيغطي سن ضعيف أو بعد علاج جذور، وجسر <span class="en">Bridge</span> بيعوض سن مفقود بدعامتين <span class="en">Abutments</span> وسن معلق بينهما <span class="en">Pontic</span>. نجاح الشغل معتمد على التحضير الصحيح، واختيار المادة، والمقاس الدقيق، والإسمنت المناسب. اختار المادة تحت وشوف استعمالها وتحضيرها وإسمنتها.</p>
 
   <div class="explorer" id="fixedExplorer">
-    <h3>مواد التيجان والجسور <span class="en" style="color:var(--teal);font-size:.8em">Crown &amp; Bridge Materials</span></h3>
+    <h3 id="pf-heading-48">مواد التيجان والجسور <span class="en" style="color:var(--teal);font-size:.8em">Crown &amp; Bridge Materials</span></h3>
     <p class="explorer-sub">كل مادة بمكانها المناسب ومقدار البرد وخط النهاية والإسمنت.</p>
     <div class="subject-chips" id="fixedMaterials" role="group" aria-label="اختيار مادة التاج أو الجسر"></div>
     <div class="subject-info" id="fixedDetail" aria-live="polite"></div>
   </div>
 
   <div class="grid cols3">
-    <div class="card"><h3><span class="en">Retention &amp; Resistance</span> · التثبيت والمقاومة</h3>
+    <div class="card"><h3 id="pf-heading-49"><span class="en">Retention &amp; Resistance</span> · التثبيت والمقاومة</h3>
       <p>جدران التحضير شبه متوازية بميل بسيط حوالي ٦ درجات، وارتفاع كافي للجدران، عشان التاج ما يطلع مع الأكل اللاصق وما يلف حول السن.</p></div>
-    <div class="card"><h3><span class="en">Finish Lines</span> · خطوط النهاية</h3>
+    <div class="card"><h3 id="pf-heading-50"><span class="en">Finish Lines</span> · خطوط النهاية</h3>
       <p><span class="en">Chamfer</span> للزركونيا والمعدن، و<span class="en">Shoulder</span> للسيراميك الكامل والبورسلين، و<span class="en">Feather Edge</span> نادراً. الخط الواضح الناعم هو سر المقاس الدقيق وحافة تاج محكمة.</p></div>
-    <div class="card"><h3><span class="en">Ferrule Effect</span> · تأثير الطوق</h3>
+    <div class="card"><h3 id="pf-heading-51"><span class="en">Ferrule Effect</span> · تأثير الطوق</h3>
       <p>لما السن معالج جذور وبوتد، لازم يفضل حوالي ١٫٥–٢ مم من نسيج السن السليم فوق اللثة يمسكه التاج زي الطوق، وده بيحمي الجذر من الكسر.</p></div>
-    <div class="card"><h3><span class="en">Pontic Designs</span> · أشكال السن المعلق</h3>
+    <div class="card"><h3 id="pf-heading-52"><span class="en">Pontic Designs</span> · أشكال السن المعلق</h3>
       <p><span class="en">Ovate</span> الأجمل وبيبان طالع من اللثة، و<span class="en">Modified Ridge Lap</span> شائع ومتوازن، و<span class="en">Hygienic</span> مفتوح من تحت للتنظيف في الخلفيات غير الظاهرة.</p></div>
-    <div class="card"><h3><span class="en">Post &amp; Core</span> · الوتد والقلب</h3>
+    <div class="card"><h3 id="pf-heading-53"><span class="en">Post &amp; Core</span> · الوتد والقلب</h3>
       <p>لما تاج السن مكسور أغلبه، وتد <span class="en">Post</span> جوّه القناة بيمسك قلب <span class="en">Core</span> نبني عليه التاج. الوتد الليفي <span class="en">Fiber Post</span> مرن ولونه مناسب، والمعدني المصبوب أقوى لكنه أقسى على الجذر.</p></div>
-    <div class="card"><h3><span class="en">Shade Selection</span> · اختيار اللون</h3>
+    <div class="card"><h3 id="pf-heading-54"><span class="en">Shade Selection</span> · اختيار اللون</h3>
       <p>بدليل الألوان <span class="en">Shade Guide</span> في ضوء طبيعي وقبل ما السن ينشف ويفتح لونه، وبنقارن بالأسنان المجاورة والمقابلة.</p></div>
   </div>
 
   <div class="card tablewrap" style="margin-top:14px">
-    <h3>مواد المقاس والإسمنت <span class="en">Impression &amp; Cement Materials</span></h3>
+    <h3 id="pf-heading-55">مواد المقاس والإسمنت <span class="en">Impression &amp; Cement Materials</span></h3>
     <table>
       <thead><tr><th>المادة</th><th>بتستعمل في شنو</th><th>ملحوظة</th></tr></thead>
       <tbody>
@@ -1513,7 +1524,7 @@
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3>خطوات التاج في جلستين <span class="en">Crown Steps</span></h3>
+      <h3 id="pf-heading-56">خطوات التاج في جلستين <span class="en">Crown Steps</span></h3>
       <ol class="steps">
         <li><span><b>التخطيط واللون:</b> أشعة وتقييم السن واللثة والعضة، واختيار اللون قبل البنج والتجفيف.</span></li>
         <li><span><b>التحضير <span class="en">Preparation</span>:</b> برد منتظم حسب المادة مع خط نهاية واضح وناعم، وحماية الأسنان المجاورة.</span></li>
@@ -1524,7 +1535,7 @@
       </ol>
     </div>
     <div class="card">
-      <h3>أدوات الفيكسد <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
+      <h3 id="pf-heading-57">أدوات الفيكسد <span class="en">Instruments</span> — اضغط أي أداة لشكلها 3D</h3>
       <div class="inst-chips">
         <button type="button" class="inst-chip" data-goto-inst="impression-tray"><span class="en">Impression Tray</span> · صينية المقاس</button>
         <button type="button" class="inst-chip" data-goto-inst="shade-guide"><span class="en">Shade Guide</span> · دليل الألوان</button>
@@ -1547,7 +1558,7 @@
 
 <!-- ============ KIDS DENTITION BY AGE ============ -->
 <section id="kids">
-  <h2>أسنان الأطفال حسب العمر <span class="en" style="font-size:.55em;color:var(--muted)">Kids Dentition by Age</span></h2>
+  <h2 id="pf-heading-58">أسنان الأطفال حسب العمر <span class="en" style="font-size:.55em;color:var(--muted)">Kids Dentition by Age</span></h2>
   <p class="sub">حدّد عمر الطفل من <b>يوم واحد لحدي ١٤ سنة</b> وشوف الفك واللثة الحمراء والأسنان وهي بتتكوّن وتبزغ وتقع وتكتمل جذورها: الأسنان اللبنية <span class="en">Primary Teeth</span> والدائمة <span class="en">Permanent Teeth</span> وشكل كل واحدة فيهم. وما في قسم مواد هنا برضو: <b>اضغط أي سن</b> وحتظهر ليك في بطاقتو كل مواصفاتو — <span class="en">Dental Trauma</span> التروما بأنواعها، التسوس وعلاج اللب، الجراحة والبنج والأعصاب، أمراض اللثة، والحشوات وحافظ المسافة — مع مجسّمو وكل جزء مؤشر باسمو بالإنجليزية ومقارنة اللبني بالدائم. والأورثو في <a href="#orthodontics">قسمو براهو فوق</a>. الأعمار تقريبية وبتختلف من طفل للتاني.</p>
 
   <div class="age-control">
@@ -1647,23 +1658,23 @@
 
 <!-- ============ MORPHOLOGY ============ -->
 <section id="morphology">
-  <h2><span class="en">Dental Morphology</span> <span style="font-size:.55em;color:var(--muted)">مورفولوجي الأسنان</span></h2>
+  <h2 id="pf-heading-59"><span class="en">Dental Morphology</span> <span style="font-size:.55em;color:var(--muted)">مورفولوجي الأسنان</span></h2>
   <p class="sub">شكل كل سن ووظيفتو وأسطحو، وطريقة ترقيم الأسنان العالمية FDI. اضغط على أي رقم في الخريطة عشان تعرف اسم السن.</p>
 
   <div class="grid cols4">
-    <div class="card"><span class="tag">٨ أسنان</span><h3><span class="en">Incisors</span> · القواطع</h3>
+    <div class="card"><span class="tag">٨ أسنان</span><h3 id="pf-heading-60"><span class="en">Incisors</span> · القواطع</h3>
       <p>في المقدمة، حافتها حادة لقطع الأكل. القاطع المركزي <span class="en">Central</span> والجانبي <span class="en">Lateral</span> في كل جهة، فوق وتحت.</p></div>
-    <div class="card"><span class="tag">٤ أسنان</span><h3><span class="en">Canines</span> · الأنياب</h3>
+    <div class="card"><span class="tag">٤ أسنان</span><h3 id="pf-heading-61"><span class="en">Canines</span> · الأنياب</h3>
       <p>أطول الأسنان وأقواها، طرفها مدبب لتمزيق الأكل، وجذرها طويل بيديها ثبات كبير في الفك.</p></div>
-    <div class="card"><span class="tag">٨ أسنان</span><h3><span class="en">Premolars</span> · الضواحك</h3>
+    <div class="card"><span class="tag">٨ أسنان</span><h3 id="pf-heading-62"><span class="en">Premolars</span> · الضواحك</h3>
       <p>بين الناب والطواحن، غالباً بنتوءين <span class="en">Cusps</span>، بتساعد في الطحن والتمزيق. موجودة في الأسنان الدائمة بس.</p></div>
-    <div class="card"><span class="tag">١٢ سنّاً</span><h3><span class="en">Molars</span> · الطواحن</h3>
+    <div class="card"><span class="tag">١٢ سنّاً</span><h3 id="pf-heading-63"><span class="en">Molars</span> · الطواحن</h3>
       <p>في الخلف بسطح واسع ونتوءات متعددة لطحن الأكل. آخرها ضرس العقل <span class="en">Third Molar</span> وقد لا يظهر عند بعض الناس.</p></div>
   </div>
 
   <div class="grid cols2" style="margin-top:14px">
     <div class="card">
-      <h3><span class="en">Tooth Surfaces</span> · أسطح السن</h3>
+      <h3 id="pf-heading-64"><span class="en">Tooth Surfaces</span> · أسطح السن</h3>
       <ul class="tight">
         <li><b><span class="en">Mesial</span> · إنسي</b>: السطح القريب من خط منتصف الفم.</li>
         <li><b><span class="en">Distal</span> · وحشي</b>: السطح البعيد عن خط المنتصف.</li>
@@ -1673,7 +1684,7 @@
       </ul>
     </div>
     <div class="card">
-      <h3><span class="en">Parts of the Tooth</span> · أجزاء السن</h3>
+      <h3 id="pf-heading-65"><span class="en">Parts of the Tooth</span> · أجزاء السن</h3>
       <ul class="tight">
         <li><b><span class="en">Crown</span> · التاج</b>: الجزء الظاهر فوق اللثة والمغطى بالمينا.</li>
         <li><b><span class="en">Neck / Cervix</span> · العنق</b>: منطقة التقاء التاج بالجذر عند خط اللثة.</li>
@@ -1685,7 +1696,7 @@
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h3><span class="en">FDI Notation</span> · خريطة الترقيم</h3>
+    <h3 id="pf-heading-66"><span class="en">FDI Notation</span> · خريطة الترقيم</h3>
     <p>الرقم الأول هو الربع: ١ علوي أيمن، ٢ علوي أيسر، ٣ سفلي أيسر، ٤ سفلي أيمن. الرقم التاني هو ترتيب السن من المنتصف للخلف. مثال: <span class="en">36</span> يعني الطاحن الأول السفلي الأيسر. الأسنان اللبنية عند الأطفال أرقامها بنفس المنطق لكن أرباعها ٥ إلى ٨، وموجودة في <a href="#kids">قسم الأطفال</a>.</p>
     <div class="fdi" id="fdi" style="margin-top:14px"></div>
     <p class="fdi-note" id="fdiInfo" aria-live="polite" style="margin:12px 0 0">اضغط على أي رقم عشان يظهر اسم السن هنا، وحنوديك طوالي لمجسّمو وشرحو الكامل في قسم الفك ثلاثي الأبعاد.</p>
@@ -1694,28 +1705,28 @@
 
 <!-- ============ ANATOMY ============ -->
 <section id="anatomy">
-  <h2><span class="en">Oral Anatomy</span> <span style="font-size:.55em;color:var(--muted)">الأناتومي</span></h2>
+  <h2 id="pf-heading-67"><span class="en">Oral Anatomy</span> <span style="font-size:.55em;color:var(--muted)">الأناتومي</span></h2>
   <p class="sub">أهم تراكيب الفم والفكين البتتكرر في المحاضرات والامتحانات، باختصار واضح.</p>
 
   <div class="grid cols3">
-    <div class="card"><h3><span class="en">Maxilla &amp; Mandible</span> · عظام الفكين</h3>
+    <div class="card"><h3 id="pf-heading-68"><span class="en">Maxilla &amp; Mandible</span> · عظام الفكين</h3>
       <p><b>الفك العلوي <span class="en">Maxilla</span></b> ثابت وجزء من الجمجمة، فيه تجويف الجيب الأنفي الفكي <span class="en">Maxillary Sinus</span> القريب من جذور الطواحن العلوية. <b>الفك السفلي <span class="en">Mandible</span></b> هو العظم المتحرك الوحيد في الجمجمة، وبيتحرك من مفصل الفك <span class="en">TMJ</span> قدام الأذن.</p></div>
-    <div class="card"><h3><span class="en">Muscles of Mastication</span> · عضلات المضغ</h3>
+    <div class="card"><h3 id="pf-heading-69"><span class="en">Muscles of Mastication</span> · عضلات المضغ</h3>
       <p>أربع عضلات أساسية: العضلة الماضغة <span class="en">Masseter</span>، والصدغية <span class="en">Temporalis</span>، والجناحية الإنسية <span class="en">Medial Pterygoid</span> بترفع الفك، والجناحية الوحشية <span class="en">Lateral Pterygoid</span> بتفتح وبتقدّم الفك. كلها بتتغذى من الفرع السفلي للعصب ثلاثي التوائم.</p></div>
-    <div class="card"><h3><span class="en">Trigeminal Nerve (CN V)</span> · العصب ثلاثي التوائم</h3>
+    <div class="card"><h3 id="pf-heading-70"><span class="en">Trigeminal Nerve (CN V)</span> · العصب ثلاثي التوائم</h3>
       <p>العصب الحسي الرئيسي للوجه والأسنان. الفرع العلوي <span class="en">V2 Maxillary</span> بيغذي أسنان الفك العلوي، والفرع السفلي <span class="en">V3 Mandibular</span> بيغذي أسنان الفك السفلي عبر العصب السنخي السفلي <span class="en">Inferior Alveolar Nerve</span>، وده أساس التخدير الموضعي في العيادة.</p></div>
-    <div class="card"><h3><span class="en">Salivary Glands</span> · الغدد اللعابية</h3>
+    <div class="card"><h3 id="pf-heading-71"><span class="en">Salivary Glands</span> · الغدد اللعابية</h3>
       <p>ثلاثة أزواج كبيرة: النكفية <span class="en">Parotid</span> قدام الأذن، وتحت الفك <span class="en">Submandibular</span>، وتحت اللسان <span class="en">Sublingual</span>. اللعاب بيرطّب الفم وبيبدأ هضم النشويات وبيحمي الأسنان من التسوس.</p></div>
-    <div class="card"><h3><span class="en">Tongue &amp; Palate</span> · اللسان والحنك</h3>
+    <div class="card"><h3 id="pf-heading-72"><span class="en">Tongue &amp; Palate</span> · اللسان والحنك</h3>
       <p>اللسان عضلة للتذوق والكلام والبلع، وحليماته فيها براعم التذوق. الحنك الصلب <span class="en">Hard Palate</span> في الأمام عظمي، والحنك الرخو <span class="en">Soft Palate</span> في الخلف عضلي وينتهي باللهاة، وبيقفل مجرى الأنف أثناء البلع.</p></div>
-    <div class="card"><h3><span class="en">Blood Supply</span> · التروية الدموية</h3>
+    <div class="card"><h3 id="pf-heading-73"><span class="en">Blood Supply</span> · التروية الدموية</h3>
       <p>الشريان الفكي <span class="en">Maxillary Artery</span>، وهو فرع من الشريان السباتي الظاهر، هو المغذي الرئيسي للأسنان والفكين عبر فروعه السنخية العلوية والسفلية. الوريد الوجهي <span class="en">Facial Vein</span> مهم سريرياً لاتصاله بأوردة داخل الجمجمة.</p></div>
   </div>
 </section>
 
 <!-- ============ HISTOLOGY ============ -->
 <section id="histology">
-  <h2><span class="en">Dental Histology</span> <span style="font-size:.55em;color:var(--muted)">الهيستولوجي</span></h2>
+  <h2 id="pf-heading-74"><span class="en">Dental Histology</span> <span style="font-size:.55em;color:var(--muted)">الهيستولوجي</span></h2>
   <p class="sub">أنسجة السن وما حوله تحت المجهر: تركيب كل نسيج ونسبة تمعدنه والخلايا المسؤولة عنه.</p>
 
   <div class="card tablewrap">
@@ -1734,20 +1745,20 @@
   </div>
 
   <div class="grid cols2" style="margin-top:14px">
-    <div class="card"><h3><span class="en">Odontogenesis</span> · كيف يتكوّن السن؟</h3>
+    <div class="card"><h3 id="pf-heading-75"><span class="en">Odontogenesis</span> · كيف يتكوّن السن؟</h3>
       <p>يبدأ السن من برعم صغير في الفك، ثم تتخصص الخلايا: <span class="en">Ameloblasts</span> تصنع المينا من الخارج، و<span class="en">Odontoblasts</span> تصنع العاج من الداخل، وبينهما يتشكل التاج ثم الجذر قبل البزوغ وبعده حتى يكتمل طرف الجذر.</p></div>
-    <div class="card"><h3><span class="en">Why Does a Tooth Hurt?</span> · لماذا يوجع السن؟</h3>
+    <div class="card"><h3 id="pf-heading-76"><span class="en">Why Does a Tooth Hurt?</span> · لماذا يوجع السن؟</h3>
       <p>المينا بلا أعصاب، لكن أنابيب العاج تنقل المؤثرات للّب الغني بالأعصاب. لما التسوس يوصل العاج يبدأ الألم مع الحلو والبارد، ولما يوصل اللب يبقى الألم شديداً ومستمراً، وده الفرق البتشوفه في العيادة كل يوم.</p></div>
   </div>
 </section>
 
 <!-- ============ INSTALL ============ -->
 <section id="install">
-  <h2>خلي الموقع زي التطبيق في تلفونك</h2>
+  <h2 id="pf-heading-77">خلي الموقع زي التطبيق في تلفونك</h2>
   <p class="sub">الموقع بيشتغل على أي تلفون، آيفون أو أندرويد، من المتصفح طوالي. ولو ضفته للشاشة الرئيسية بيفتح بأيقونة خاصة زي أي تطبيق.</p>
   <div class="grid cols2">
     <div class="card">
-      <h3>آيفون <span class="en">iPhone — Safari</span></h3>
+      <h3 id="pf-heading-78">آيفون <span class="en">iPhone — Safari</span></h3>
       <ol class="steps">
         <li><span>افتح رابط الموقع في متصفح <b>سفاري</b>.</span></li>
         <li><span>اضغط زر <b>المشاركة</b> (المربع والسهم لفوق) تحت الشاشة.</span></li>
@@ -1756,7 +1767,7 @@
       </ol>
     </div>
     <div class="card">
-      <h3>أندرويد <span class="en">Android — Chrome</span></h3>
+      <h3 id="pf-heading-79">أندرويد <span class="en">Android — Chrome</span></h3>
       <ol class="steps">
         <li><span>افتح رابط الموقع في متصفح <b>كروم</b>.</span></li>
         <li><span>اضغط <b>القائمة</b> (النقاط الثلاثة) فوق الشاشة.</span></li>
@@ -1774,7 +1785,7 @@
     <b style="color:var(--ink)">Dental Library | مكتبة الأسنان</b>
     <p style="margin:6px 0 0">مكتبة تعليمية لطلبة طب الأسنان. المحتوى للدراسة والمراجعة، وما بيغني عن محاضرات الجامعة ولا عن فحص طبيب الأسنان عند الألم أو التورم. والمحتوى بيُضاف تباعاً: مراجع، محاضرات، امتحانات وملخصات جديدة كل فترة.</p>
 
-    <h3 style="color:var(--ink);margin:22px 0 4px">تواصل معاي وتابعني</h3>
+    <h3 id="pf-heading-80" style="color:var(--ink);margin:22px 0 4px">تواصل معاي وتابعني</h3>
     <div class="social-grid">
       <a class="social-card" href="https://www.tiktok.com/@dr.mohamed.dental" target="_blank" rel="noopener">
         <b>تيك توك <span class="en">TikTok</span></b>
@@ -1793,7 +1804,7 @@
       </a>
     </div>
 
-    <h3 style="color:var(--ink);margin:22px 0 4px">عندك محاضرة أو امتحان أو ملخص يفيد الطلاب؟</h3>
+    <h3 id="pf-heading-81" style="color:var(--ink);margin:22px 0 4px">عندك محاضرة أو امتحان أو ملخص يفيد الطلاب؟</h3>
     <p style="margin:0 0 12px">أرسل مساهمتك عبر بوت تيليجرام، وحتظهر في المكتبة في مكان سمسترها بعد مراجعتها، عشان الفايدة تعم كل الطلاب.</p>
     <a class="btn primary" href="https://t.me/drmohamed_dental_library_bot" target="_blank" rel="noopener">أرسل محاضرة أو امتحان أو ملخص</a>
 
@@ -8234,9 +8245,13 @@ var INSTRUMENTS=[
     .catch(function(){ /* البوت لسه بيجهز — المحتوى الثابت شغال */ });
 })();
 </script>
-<!-- Dental Library visit counter: paste before </body> in index.html.
-     Counts one visit per browser session; the number is visible only
-     in the admin dashboard, never to visitors. -->
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  new PagefindUI({ element: '#search', showSubResults: true, showImages: false,
+    translations: { placeholder: 'ابحث في كل الموقع…', clear_search: 'مسح', load_more: 'نتائج أكثر', search_label: 'ابحث في كل مكتبة الأسنان', filters_label: 'الفلاتر', zero_results: 'ما لقينا نتيجة لـ [SEARCH_TERM]', many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]', one_result: 'نتيجة واحدة لـ [SEARCH_TERM]', alt_search: 'ما لقينا [SEARCH_TERM]، بنعرض نتائج [DIFFERENT_TERM]', search_suggestion: 'ما لقينا [SEARCH_TERM]، جرّب كلمة تانية', searching: 'بنفتش عن [SEARCH_TERM]…' } });
+});
+</script>
 <script>
 (function () {
   try {

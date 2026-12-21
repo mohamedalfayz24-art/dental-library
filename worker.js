@@ -107,11 +107,43 @@ async function screening(request, env) {
   return json(parsed);
 }
 
+// Pagefind search (trial, added 2026-12-21; remove this block, the
+// pagefind-b64/ folder, the search card in index.html and the
+// "/pagefind/*" run_worker_first entry to undo).
+// Index files are stored base64-encoded as text because the GitHub
+// snapshot route only carries UTF-8 files; decoded here on request.
+const PF_TYPES = {
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8"
+};
+async function pagefindAsset(request, env, url) {
+  const rel = decodeURIComponent(url.pathname.slice("/pagefind/".length));
+  if (!/^[A-Za-z0-9._\/-]+$/.test(rel) || rel.includes("..")) {
+    return new Response("Not found", { status: 404 });
+  }
+  const assetUrl = new URL("/pagefind-b64/" + rel + ".b64.txt", url.origin);
+  const res = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
+  if (!res.ok) return new Response("Not found", { status: 404 });
+  const b64 = (await res.text()).trim();
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const ext = rel.slice(rel.lastIndexOf("."));
+  return new Response(bytes, {
+    headers: {
+      "content-type": PF_TYPES[ext] || "application/octet-stream",
+      "cache-control": "public, max-age=86400"
+    }
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/screening") return screening(request, env);
     if (url.pathname === "/api/health") return json({ ok: true, ai: Boolean(env.AI) });
+    if (url.pathname.startsWith("/pagefind/")) return pagefindAsset(request, env, url);
     return env.ASSETS.fetch(request);
   }
 };
