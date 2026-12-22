@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي اليوم | مكتبة الأسنان</title>
+<meta name="description" content="تحدي يومي: 10 أسئلة MCQ في طب الأسنان، نتيجة من 100 ولوحة صدارة يومية.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0d3b3e,#123f5a 55%,#3b2a5a);min-height:100vh;color:#1d2b2e;font-size:14px}
+.wrap{max-width:430px;margin:auto;padding:16px 14px 30px}
+header{color:#fff}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{color:#d8e6e2;text-decoration:none;font-size:12px;border:1px solid rgba(255,255,255,.35);padding:5px 10px;border-radius:99px;white-space:nowrap}
+h1{font-size:19px;margin:10px 0 2px}
+header p{font-size:12px;opacity:.85;margin:3px 0;line-height:1.7}
+.datechip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;padding:3px 10px;border-radius:99px;margin-top:6px}
+#progress{margin:14px 2px 6px;font-size:12px;color:#d8e6e2;display:none;justify-content:space-between}
+.track{height:6px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;display:none}
+#bar{height:100%;background:linear-gradient(90deg,#2ec4a6,#ffd166);width:0;transition:width .3s}
+.stack{position:relative;margin-top:14px}
+.stack:before,.stack:after{content:"";position:absolute;inset:0;border-radius:20px;background:rgba(255,255,255,.35);transform:rotate(-1.6deg) translateY(6px)}
+.stack:after{transform:rotate(1.4deg) translateY(3px);background:rgba(255,255,255,.55)}
+#card{position:relative;z-index:1;background:rgba(255,255,255,.97);border-radius:20px;padding:18px 16px;box-shadow:0 14px 34px rgba(0,0,0,.28);min-height:220px}
+label{font-size:12px;font-weight:700;color:#40565c;display:block;margin:12px 0 6px}
+input[type=text]{width:100%;padding:11px 12px;border:1.5px solid #dbe5e1;border-radius:13px;font-size:14px;font-family:inherit;background:#fbfcfc}
+input[type=text]:focus{outline:2px solid #2ec4a6;border-color:transparent}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subj{border:1.5px solid #dbe5e1;background:#f4f7f6;border-radius:13px;padding:10px 8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:#23424a;line-height:1.5}
+.subj small{display:block;font-weight:400;color:#6b828a;font-size:10.5px}
+.subj.sel{background:#0d3b3e;color:#fff;border-color:#0d3b3e}
+.subj.sel small{color:#bfe3da}
+.subj.played{opacity:.75}
+.subj .donebadge{color:#1e7d4f;font-weight:700}
+.subj.sel .donebadge{color:#ffd166}
+.startbtn{width:100%;margin-top:16px;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0d7a63,#1565c0);cursor:pointer;font-family:inherit}
+.startbtn:disabled{opacity:.5;cursor:not-allowed}
+.ghostbtn{width:100%;margin-top:9px;border:1.5px solid #dbe5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:700;color:#23424a;background:#fff;cursor:pointer;font-family:inherit}
+.hint{font-size:11.5px;color:#6b828a;line-height:1.8;margin-top:10px}
+.err{color:#b3261e;font-size:12px;margin-top:8px;min-height:16px}
+.tag{font-size:11px;color:#7a1f2b;font-weight:700;text-transform:uppercase;letter-spacing:.4px;direction:ltr;text-align:left}
+.q{font-size:15px;line-height:1.55;font-weight:700;margin:8px 0 14px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#f4f7f6;border:1.5px solid #dbe5e1;border-radius:13px;padding:11px 12px;margin:8px 0;font-size:13px;cursor:pointer;font-family:inherit;color:#1d2b2e}
+.opt b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#0d3b3e;color:#fff;align-items:center;justify-content:center;font-size:11px;margin-right:8px;flex:none}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{background:#e2f5e9;border-color:#1e7d4f}
+.opt.correct b{background:#1e7d4f}
+.opt.wrong{background:#fde8e6;border-color:#b3261e}
+.opt.wrong b{background:#b3261e}
+.opt .mark{float:right;font-weight:800}
+.opt.correct .mark{color:#1e7d4f}.opt.wrong .mark{color:#b3261e}
+.exp{display:none;background:#f6f1e7;border-radius:13px;padding:11px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;direction:ltr;text-align:left}
+.exp.show{display:block}
+.exp .verdict{color:#7a1f2b;font-weight:800}
+.fsrslabel{display:none;font-size:11.5px;color:#6b828a;margin:14px 2px 0;text-align:center}
+.fsrslabel.show{display:block}
+#actions{display:none;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px;position:relative;z-index:1}
+#actions.show{display:grid}
+.rate{border:0;border-radius:13px;padding:10px 2px;font-size:13px;font-weight:700;color:#fff;display:flex;flex-direction:column;cursor:pointer;font-family:inherit}
+.rate small{font-weight:400;font-size:10.5px;opacity:.92}
+.again{background:#b3261e}.hard{background:#e07b24}.good{background:#1e7d4f}.easy{background:#1565c0}
+.note{text-align:center;color:#b9cdc7;font-size:11px;line-height:1.8;margin-top:16px}
+.done{text-align:center;padding:8px 2px;font-size:14px;line-height:1.8}
+.bigscore{font-size:44px;font-weight:900;color:#0d3b3e;line-height:1.1}
+.bigscore small{font-size:16px;color:#6b828a;font-weight:700}
+.lb{margin-top:14px;text-align:right}
+.lb h2{font-size:14px;margin:0 0 4px;color:#23424a}
+.lb .lbsub{font-size:11px;color:#6b828a;margin-bottom:10px}
+.lbrow{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:#f4f7f6;border:1.5px solid #e3ebe8;margin:6px 0;font-size:13px}
+.lbrow.me{background:#fff4d6;border-color:#ffd166;font-weight:800}
+.lbrow .medal{font-size:17px;width:26px;text-align:center;flex:none}
+.lbrow .rank{font-size:12px;color:#6b828a;width:26px;text-align:center;flex:none;font-weight:700}
+.lbrow .nm{flex:1;word-break:break-word}
+.lbrow .sc{font-weight:800;color:#0d3b3e;white-space:nowrap}
+.lbrow .sc small{color:#6b828a;font-weight:400;font-size:11px}
+.lbempty,.lbwait{background:#f6f1e7;border-radius:13px;padding:12px;font-size:12.5px;line-height:1.8;color:#5a4a2a;text-align:center}
+.myrank{background:#e2f5e9;border:1.5px solid #1e7d4f;color:#14532d;border-radius:13px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:12px;text-align:center;line-height:1.8}
+.reviewdue{font-size:11.5px;color:#6b828a;margin-top:10px;line-height:1.8}
+@media (max-width:360px){.subjects{grid-template-columns:1fr 1fr}.q{font-size:14px}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="toprow"><span style="font-size:12px;opacity:.9">Dental Library | مكتبة الأسنان</span><a class="back" href="index.html">← رجوع للموقع</a></div>
+<h1>🏆 تحدي اليوم</h1>
+<p>١٠ أسئلة MCQ بالإنجليزي في المادة البتختارها — كل إجابة صح بـ ١٠ نقاط، والمجموع ١٠٠. الأسئلة بتتجدد كل يوم، ونفسها لكل الطلبة في نفس اليوم.</p>
+<span class="datechip" id="datechip"></span>
+</header>
+<div id="progress"><span id="count"></span><span id="score"></span></div>
+<div class="track" id="track"><div id="bar"></div></div>
+<div class="stack"><div id="card"></div></div>
+<p class="fsrslabel" id="fsrslabel">قيّم تذكّرك للسؤال دا (FSRS) عشان نحدد موعد مراجعتك:</p>
+<div id="actions">
+<button class="rate again" data-rate="again">Again<small>1 min</small></button>
+<button class="rate hard" data-rate="hard">Hard<small>6 min</small></button>
+<button class="rate good" data-rate="good">Good<small>10 min</small></button>
+<button class="rate easy" data-rate="easy">Easy<small>8 days</small></button>
+</div>
+<p class="note">تقدمك وتقييمات المراجعة بتتحفظ في متصفحك بس.<br>Managed by: Dr. Mohamed Al-Fayz Ahmed Al-Tom</p>
+</div>
+<script>
+"use strict";
+var API_BASE = "https://dental-library-bot.njzcbcnyf9.workers.dev";
+var SUBJECTS = [
+  {id:"Endodontics", ar:"علاج الجذور"},
+  {id:"Conservative/Operative", ar:"العلاج التحفظي"},
+  {id:"Periodontics", ar:"أمراض اللثة"},
+  {id:"Pedodontics", ar:"طب أسنان الأطفال"},
+  {id:"Fixed Prosthodontics", ar:"التركيبات الثابتة"},
+  {id:"Orthodontics", ar:"تقويم الأسنان"},
+  {id:"Anatomy", ar:"التشريح"},
+  {id:"Morphology", ar:"مورفولوجيا الأسنان"}
+];
+var BANK = {"Endodontics":[{"q":"Which test best indicates pulp vitality by measuring pulpal blood flow?","o":["Cold test","Electric pulp test","Laser Doppler flowmetry","Percussion test"],"a":2,"e":"Laser Doppler flowmetry measures pulpal blood flow, a true vitality sign."},{"q":"Lingering pain to cold lasting more than 30 seconds after stimulus removal suggests:","o":["Reversible pulpitis","Irreversible pulpitis","Pulp necrosis","Normal pulp"],"a":1,"e":"Lingering thermal pain is a classic sign of symptomatic irreversible pulpitis."},{"q":"The most common cause of pulpitis is:","o":["Trauma","Bacterial invasion from caries","Occlusal wear","Chemical irritation"],"a":1,"e":"Bacteria from deep caries are the leading cause of pulpal inflammation."},{"q":"Which irrigant is most effective for dissolving organic tissue in root canals?","o":["Saline","Chlorhexidine 2%","Sodium hypochlorite","EDTA 17%"],"a":2,"e":"NaOCl dissolves organic tissue and is antimicrobial."},{"q":"EDTA is mainly used in endodontics to:","o":["Dissolve pulp tissue","Remove the smear layer","Disinfect dentinal tubules","Stop bleeding"],"a":1,"e":"EDTA chelates calcium and removes the inorganic smear layer."},{"q":"The working length should ideally end at:","o":["Radiographic apex","Apical constriction, 0.5-1 mm short of radiographic apex","2 mm beyond apex","Middle third of root"],"a":1,"e":"Instrumentation ends at the apical constriction near the CDJ."},{"q":"Which file system uses a crown-down technique primarily to:","o":["Increase apical pressure","Reduce coronal interference and improve access","Shorten working length","Avoid irrigation"],"a":1,"e":"Crown-down flaring improves straight-line access and irrigant penetration."},{"q":"A tooth with a sinus tract tracing to the apex most likely has:","o":["Reversible pulpitis","Chronic apical abscess","Gingivitis","Cracked tooth only"],"a":1,"e":"A draining sinus tract indicates chronic apical abscess."},{"q":"The main obturation material used with gutta-percha is:","o":["Calcium hydroxide","Sealer","Zinc oxide powder alone","MTA in all cases"],"a":1,"e":"Gutta-percha core plus sealer fills irregularities and seals the canal."},{"q":"Which material is preferred for direct pulp capping in a young permanent tooth with a small exposure?","o":["Amalgam","MTA or calcium hydroxide","Zinc phosphate","Glass ionomer alone"],"a":1,"e":"MTA/calcium hydroxide promote dentin bridge formation."},{"q":"Pain on biting with a feeling the tooth is 'high' suggests:","o":["Apical periodontitis","Reversible pulpitis","Pulp polyp","Internal resorption"],"a":0,"e":"Periapical inflammation makes the tooth tender to percussion/biting."},{"q":"The pink spot on a tooth crown is associated with:","o":["External resorption","Internal resorption","Calcific metamorphosis","Fluorosis"],"a":1,"e":"Granulation tissue shows through thinned dentin in internal resorption."},{"q":"Which canal is most often missed in maxillary first molars?","o":["Palatal","Mesiobuccal second canal (MB2)","Distobuccal","Distal"],"a":1,"e":"MB2 is frequently present and commonly missed."},{"q":"Sodium hypochlorite accident typically causes:","o":["No symptoms","Severe pain, swelling and ecchymosis","Tooth discoloration only","Pulp calcification"],"a":1,"e":"Extrusion beyond apex causes tissue necrosis, pain and swelling."},{"q":"The ideal apical preparation size depends mainly on:","o":["Patient age only","Initial apical file size and root anatomy","Crown colour","Type of sealer"],"a":1,"e":"Enlarge enough to clean while preserving root strength."},{"q":"Which diagnosis fits: no response to cold/EPT, periapical radiolucency, no pain?","o":["Symptomatic irreversible pulpitis","Pulp necrosis with asymptomatic apical periodontitis","Reversible pulpitis","Normal pulp"],"a":1,"e":"Non-vital pulp with silent periapical lesion."},{"q":"Apexification is performed to:","o":["Close an open apex in a non-vital immature tooth","Remove vital pulp","Bleach the tooth","Treat periodontal pocket"],"a":0,"e":"It induces a calcific barrier at an open apex."},{"q":"Regenerative endodontics aims to:","o":["Replace pulp with amalgam","Regenerate pulp-like tissue in immature necrotic teeth","Extract the tooth","Only disinfect the canal"],"a":1,"e":"It promotes continued root development and vital tissue ingrowth."},{"q":"Which is a contraindication to root canal treatment?","o":["Deep caries","Non-restorable tooth with vertical root fracture","Periapical lesion","Previous crown"],"a":1,"e":"Vertical root fracture generally has hopeless prognosis."},{"q":"The smear layer consists of:","o":["Only bacteria","Organic and inorganic debris on canal walls","Gutta-percha remnants","Enamel rods"],"a":1,"e":"Instrumentation creates a smear layer that should be removed."},{"q":"Calcium hydroxide as intracanal medicament acts mainly by:","o":["Acidic pH","High alkaline pH, antimicrobial","Chelation","Oxidation"],"a":1,"e":"pH about 12.5 kills many bacteria and dissolves tissue remnants."},{"q":"Which radiographic sign suggests a vertical root fracture in an endodontically treated tooth?","o":["Halo / J-shaped lesion","Uniform lamina dura","Short root only","Large pulp chamber"],"a":0,"e":"A J-shaped halo radiolucency is suggestive, though not pathognomonic."},{"q":"The main purpose of a rubber dam in endodontics is:","o":["Improve aesthetics","Isolation, asepsis and patient protection","Reduce cost","Whiten teeth"],"a":1,"e":"It prevents contamination and aspiration of instruments/irrigants."},{"q":"Hot tooth with irreversible pulpitis is difficult to anesthetize because:","o":["Nerves are absent","Inflamed tissue lowers pH and alters nerve sensitivity","Bone is too dense","Patient tolerance only"],"a":1,"e":"Inflammation changes pH and sodium channel expression."},{"q":"Which sealer type is known for good sealing and slight expansion?","o":["Zinc oxide eugenol","Calcium silicate (bioceramic) sealer","Glass ionomer","Resin only"],"a":1,"e":"Bioceramic sealers are hydrophilic, bioactive and seal well."},{"q":"Retreatment is indicated when:","o":["Crown is old","Persistent apical periodontitis with inadequate previous filling","Tooth is asymptomatic and lesion healing","Patient requests whitening"],"a":1,"e":"Failed RCT with treatable cause warrants retreatment."},{"q":"The distance from incisal edge reference point must be stable because it determines:","o":["Shade","Working length reproducibility","Occlusion","Crown margin"],"a":1,"e":"A stable reference ensures accurate working length."},{"q":"Which bacteria is strongly associated with persistent endodontic infections?","o":["Streptococcus mutans","Enterococcus faecalis","Lactobacillus only","Candida in all cases"],"a":1,"e":"E. faecalis survives harsh canal conditions."},{"q":"Pulp stones are:","o":["Tumours of pulp","Calcified masses within pulp","Bacterial colonies","Root fractures"],"a":1,"e":"Dystrophic calcifications in pulp tissue."},{"q":"Internal bleaching (walking bleach) is used for:","o":["Vital discoloured teeth","Non-vital discoloured endodontically treated teeth","Fluorosis in children","Gingival pigmentation"],"a":1,"e":"Bleaching agent is sealed inside the pulp chamber."}],"Conservative/Operative":[{"q":"The ideal cavosurface margin angle for amalgam is:","o":["45 degrees","90 degrees","120 degrees","30 degrees"],"a":1,"e":"A 90-degree butt joint gives bulk and strength to amalgam."},{"q":"Which material bonds chemically to tooth structure?","o":["Amalgam","Glass ionomer cement","Gold foil","Zinc phosphate"],"a":1,"e":"GIC bonds via carboxyl groups to calcium in enamel/dentin."},{"q":"The main advantage of composite over amalgam is:","o":["Higher compressive strength","Aesthetics and conservation of tooth structure","No technique sensitivity","Longer lifespan always"],"a":1,"e":"Composite is tooth-coloured and adhesive, requiring less removal."},{"q":"Etching enamel with 37% phosphoric acid mainly:","o":["Removes dentin","Creates microporosities for resin tags","Sterilizes cavity","Whitens tooth"],"a":1,"e":"Acid etch creates micromechanical retention."},{"q":"Which class of cavity involves proximal surfaces of posterior teeth?","o":["Class I","Class II","Class III","Class V"],"a":1,"e":"Black Class II: proximal of premolars/molars."},{"q":"Class V cavities are located:","o":["Occlusal pits","Gingival third of facial/lingual surfaces","Incisal edge","Proximal of anteriors"],"a":1,"e":"Class V is cervical/gingival third."},{"q":"The smear layer in operative dentistry should be:","o":["Always kept thick","Removed or modified for bonding","Painted with varnish","Ignored"],"a":1,"e":"Etching/priming removes or modifies smear layer for hybrid layer."},{"q":"Hybrid layer formation occurs in:","o":["Amalgam","Dentin bonding","GIC only","Temporary fillings"],"a":1,"e":"Resin infiltrates demineralized dentin forming hybrid layer."},{"q":"Which light-curing factor most affects composite polymerization?","o":["Shade only","Light intensity and exposure time / distance","Room temperature","Patient age"],"a":1,"e":"Adequate irradiance and time ensure degree of conversion."},{"q":"C-factor refers to:","o":["Colour factor","Ratio of bonded to unbonded surfaces","Caries factor","Cement thickness"],"a":1,"e":"High C-factor increases polymerization shrinkage stress."},{"q":"Incremental placement of composite helps to:","o":["Increase shrinkage","Reduce shrinkage stress and ensure curing","Save time only","Avoid bonding"],"a":1,"e":"Increments of about 2 mm cure better and reduce stress."},{"q":"Which material releases fluoride and is good for high caries risk cervical lesions?","o":["Composite","Glass ionomer / RMGIC","Amalgam","Ceramic"],"a":1,"e":"GIC releases fluoride and bonds chemically."},{"q":"Retention form in amalgam cavity is provided by:","o":["Adhesion","Undercuts and dovetail / convergence of walls","Acid etching","Cement"],"a":1,"e":"Amalgam relies on mechanical retention."},{"q":"The minimum thickness of amalgam over dentin for strength is about:","o":["0.5 mm","1.5-2 mm","4 mm","No minimum"],"a":1,"e":"Thin amalgam fractures under load."},{"q":"Which bur is used for removing caries near pulp?","o":["High-speed diamond","Large round bur at low speed / spoon excavator","Fissure bur","Finishing bur"],"a":1,"e":"Slow, controlled removal protects pulp."},{"q":"Indirect pulp capping is indicated when:","o":["Pulp is exposed and necrotic","Deep caries, no exposure, reversible symptoms","Tooth is non-vital","Periapical lesion present"],"a":1,"e":"Leave affected dentin over pulp and seal to allow healing."},{"q":"The best isolation for composite restorations is:","o":["Cotton rolls only","Rubber dam","No isolation","Saliva ejector alone"],"a":1,"e":"Moisture control is critical for bonding."},{"q":"Microleakage at restoration margin can cause:","o":["Secondary caries and sensitivity","Stronger bond","Tooth whitening","Gingival health"],"a":0,"e":"Bacterial ingress leads to recurrent caries."},{"q":"Which composite filler type gives best polish and aesthetics anteriorly?","o":["Macrofilled","Microfilled / nanofilled","Unfilled resin","Metal-filled"],"a":1,"e":"Small particles polish well."},{"q":"Amalgam creep is:","o":["Flow under sustained load over time","Colour change","Bonding to tooth","Fluoride release"],"a":0,"e":"Creep can cause marginal ditching."},{"q":"High-copper amalgam advantages include:","o":["More gamma-2 phase","Less corrosion and better strength","More creep","Weaker margins"],"a":1,"e":"High copper reduces gamma-2, improving performance."},{"q":"Which matrix system is preferred for Class II composite to get tight contact?","o":["Tofflemire with wooden wedge only","Sectional matrix with separation ring","Celluloid strip","No matrix"],"a":1,"e":"Sectional matrix + ring creates anatomical contact."},{"q":"Dentin hypersensitivity after composite is often due to:","o":["Too much fluoride","Incomplete bonding / microleakage / over-etching","Excess polishing","Rubber dam use"],"a":1,"e":"Fluid movement in open tubules causes sensitivity."},{"q":"The purpose of a liner/base under deep restoration is:","o":["Aesthetics","Pulp protection and thermal insulation","Retention only","Colour matching"],"a":1,"e":"Bases protect pulp from thermal/chemical insult."},{"q":"Which is a sign of recurrent caries?","o":["Shiny margin","Soft, discoloured dentin at margin","Intact seal","No radiolucency"],"a":1,"e":"Softness and discoloration indicate active caries."},{"q":"Beveling enamel margin for composite:","o":["Weakens bond","Increases surface area and aesthetics","Is never done","Only for amalgam"],"a":1,"e":"Bevel exposes enamel rods favourably and blends margin."},{"q":"Which restoration is most conservative for a small occlusal caries in a molar?","o":["Full crown","Sealant / preventive resin restoration","Amalgam with extension","Extraction"],"a":1,"e":"Minimal intervention preserves tooth."},{"q":"Zinc oxide eugenol is used as:","o":["Permanent filling","Temporary / sedative dressing","Bonding agent","Etchant"],"a":1,"e":"Eugenol soothes pulp; used temporarily."},{"q":"Overhanging restoration margin causes:","o":["Healthy gingiva","Plaque retention and gingivitis","Stronger contact","Less caries"],"a":1,"e":"Overhang traps plaque and food."},{"q":"The main cause of composite failure long-term is:","o":["Colour","Secondary caries and fracture","Fluoride release","Bonding too strong"],"a":1,"e":"Recurrent caries and bulk fracture dominate failures."}],"Periodontics":[{"q":"Which clinical attachment loss (CAL) range defines Stage II periodontitis?","o":["1-2 mm","3-4 mm",">=5 mm","No attachment loss"],"a":1,"e":"Stage II is moderate periodontitis with interdental CAL of 3-4 mm."},{"q":"CAL 6 mm with bone loss to the middle third of the root indicates:","o":["Stage I","Stage II","Stage III","Stage IV"],"a":2,"e":"CAL >=5 mm with bone loss to middle/apical third is Stage III."},{"q":"Which finding points to Stage IV rather than Stage III?","o":["Probing depth 4 mm","Tooth loss >=5 teeth due to periodontitis","Bleeding on probing","Grade B"],"a":1,"e":"Stage IV involves >=5 teeth lost and/or masticatory dysfunction."},{"q":"Extent when less than 30% of teeth are involved is:","o":["Generalized","Localized","Molar-incisor pattern","Diffuse"],"a":1,"e":"Localized = <30%; generalized = >=30%."},{"q":"Grade in the 2017 classification describes:","o":["Severity","Rate of progression","Missing teeth","Pocket depth only"],"a":1,"e":"Grade A slow, B moderate, C rapid progression."},{"q":"Bone loss % / age ratio greater than 1.0 suggests:","o":["Grade A","Grade B","Grade C","No grade"],"a":2,"e":"Ratio >1.0 = rapid progression, Grade C."},{"q":"Default grade when progression evidence is unavailable:","o":["Grade A","Grade B","Grade C","Grade D"],"a":1,"e":"Grade B is assumed, then modified by risk factors."},{"q":"Smoking 10 or more cigarettes/day modifies grade toward:","o":["Grade A","Grade B","Grade C","No effect"],"a":2,"e":"Heavy smoking shifts grade toward C."},{"q":"HbA1c 7.0% or more modifies grade toward:","o":["Grade A","Grade B","Grade C","No effect"],"a":2,"e":"Poorly controlled diabetes is a Grade C modifier."},{"q":"Stage I periodontitis is:","o":["Severe with tooth loss","Initial, CAL 1-2 mm","Moderate, CAL 3-4 mm","Bite collapse"],"a":1,"e":"Stage I: CAL 1-2 mm, bone loss coronal third <15%."},{"q":"Maximum probing depth in Stage II is typically:","o":["<=4 mm","<=5 mm",">=6 mm",">=10 mm"],"a":1,"e":"Stage II complexity: probing depth <=5 mm."},{"q":"Stage III complexity includes:","o":["Probing depth >=6 mm","No bone loss","CAL 1 mm","Gingivitis only"],"a":0,"e":"Also vertical defects >=3 mm and furcation II/III."},{"q":"Furcation Class II/III is complexity for:","o":["Stage I","Stage II","Stage III/IV","Health"],"a":2,"e":"Class II/III furcation adds Stage III/IV complexity."},{"q":"Tooth loss due to periodontitis in Stage III:","o":["None","<=4 teeth",">=5 teeth","All teeth"],"a":1,"e":">=5 teeth lost points to Stage IV."},{"q":"The primary etiologic factor in periodontal disease is:","o":["Occlusion","Dental plaque biofilm","Calculus alone","Diet sugar only"],"a":1,"e":"Plaque biofilm initiates gingival/periodontal inflammation."},{"q":"Bleeding on probing mainly indicates:","o":["Bone loss","Gingival inflammation","Tooth mobility","Furcation"],"a":1,"e":"BOP reflects inflammatory status of gingiva."},{"q":"Clinical attachment level is measured from:","o":["Gingival margin to pocket base","CEJ to pocket base","CEJ to gingival margin","Incisal edge to pocket base"],"a":1,"e":"CAL = probing depth + recession (CEJ reference)."},{"q":"A periodontal pocket with base coronal to alveolar crest is:","o":["Infrabony","Suprabony","False pocket only","Gingival sulcus"],"a":1,"e":"Suprabony: base above crest; infrabony: below crest."},{"q":"Which bacteria is a key red-complex pathogen?","o":["Streptococcus mutans","Porphyromonas gingivalis","Lactobacillus","Actinomyces only"],"a":1,"e":"P. gingivalis, T. forsythia, T. denticola form red complex."},{"q":"Scaling and root planing aims to:","o":["Remove plaque/calculus and smooth root","Whiten teeth","Close diastema","Replace gingiva"],"a":0,"e":"Non-surgical debridement reduces inflammation and pocket depth."},{"q":"Gingivitis differs from periodontitis by:","o":["More bone loss","No attachment/bone loss, reversible","Deeper pockets always","Tooth loss"],"a":1,"e":"Gingivitis is reversible without attachment loss."},{"q":"Necrotizing ulcerative gingivitis is associated with:","o":["Punched-out papillae, pain, bleeding","No pain","Enamel hypoplasia","Tooth eruption"],"a":0,"e":"NUG: necrotic papillae, pain, halitosis, bleeding."},{"q":"Drug-induced gingival enlargement is commonly caused by:","o":["Amoxicillin","Phenytoin, cyclosporine, calcium-channel blockers","Paracetamol","Metronidazole"],"a":1,"e":"These drugs cause fibrotic gingival overgrowth."},{"q":"Furcation involvement is best detected with:","o":["Straight probe only","Nabers probe","Explorer","Mirror"],"a":1,"e":"Curved Nabers probe explores furcations."},{"q":"Mobility Grade II means:","o":["Physiologic","Horizontal movement up to 1 mm","Horizontal >1 mm without vertical","Vertical depressibility"],"a":2,"e":"Grade III includes vertical movement."},{"q":"The most common type of periodontitis in adults is:","o":["Aggressive molar-incisor only","Chronic / periodontitis (2017 term)","Necrotizing","Peri-implantitis"],"a":1,"e":"Now simply periodontitis staged/graded."},{"q":"Peri-implantitis is characterized by:","o":["Healthy mucosa","Inflammation with progressive bone loss around implant","Only bleeding, no bone loss","Implant fracture"],"a":1,"e":"Mucositis has no bone loss; peri-implantitis does."},{"q":"Guided tissue regeneration uses a barrier membrane to:","o":["Exclude epithelium and allow PDL/bone cells to repopulate","Kill bacteria only","Hold graft colour","Replace flap"],"a":0,"e":"Barrier prevents epithelial downgrowth."},{"q":"Smoking effect on periodontium includes:","o":["Less bone loss","More attachment loss and impaired healing","No effect","Gingival enlargement always"],"a":1,"e":"Smoking worsens disease and treatment response; may mask BOP."},{"q":"Supportive periodontal therapy recall interval is typically:","o":["Every 5 years","3-6 months depending on risk","Only when painful","Monthly for all"],"a":1,"e":"Maintenance prevents recurrence; interval by risk."}],"Pedodontics":[{"q":"The first primary tooth to erupt is usually:","o":["Maxillary central incisor","Mandibular central incisor","First molar","Canine"],"a":1,"e":"Lower central incisors erupt around 6 months."},{"q":"Primary dentition is complete by about:","o":["12 months","24-30 months","6 years","9 years"],"a":1,"e":"All 20 primary teeth by ~2.5 years."},{"q":"Early childhood caries most severely affects:","o":["Mandibular incisors","Maxillary incisors","Molars only","Canines only"],"a":1,"e":"Bottle/sleep feeding affects upper incisors; lower protected by tongue."},{"q":"Which is the best caries-preventive measure in children?","o":["Fluoride toothpaste and diet control","Antibiotics","Extraction","Mouthwash only"],"a":0,"e":"Fluoride, brushing, sugar control and sealants prevent caries."},{"q":"Recommended fluoride toothpaste amount for a 2-year-old:","o":["Full brush","Smear / rice-grain to pea-sized per guidance","None","Half tube"],"a":1,"e":"Small amount supervised to avoid fluorosis; pea-size from ~3 years in many guidelines."},{"q":"Frankl behaviour rating 1 means:","o":["Definitely positive","Definitely negative","Positive","Negative"],"a":1,"e":"Frankl 1 = definitely negative, 4 = definitely positive."},{"q":"Tell-show-do technique aims to:","o":["Restrain child","Reduce anxiety by familiarization","Sedate child","Speed treatment"],"a":1,"e":"Gradual exposure builds trust."},{"q":"Stainless steel crown is indicated for:","o":["Small occlusal caries","Extensively decayed primary molar / after pulpotomy","Anterior aesthetics","Loose tooth"],"a":1,"e":"Full coverage protects weakened primary molars."},{"q":"Formocresol pulpotomy is performed on:","o":["Non-vital primary tooth with abscess","Vital primary tooth with carious exposure, no radicular pathology","Permanent molar always","Tooth to be extracted"],"a":1,"e":"Radicular pulp must be vital and healthy."},{"q":"Which material is now preferred for pulpotomy in primary teeth?","o":["Formocresol only","MTA / ferric sulfate","Amalgam","Zinc phosphate"],"a":1,"e":"MTA shows high success and biocompatibility."},{"q":"Space maintainer after early loss of primary second molar before first permanent molar eruption:","o":["Band and loop","Distal shoe","Nance","Lip bumper"],"a":1,"e":"Distal shoe guides erupting first permanent molar."},{"q":"Band and loop is used when:","o":["Bilateral loss","Unilateral loss of single primary molar","Anterior loss","All teeth lost"],"a":1,"e":"Unilateral fixed space maintainer."},{"q":"Avulsed primary tooth should be:","o":["Replanted immediately","Not replanted","Splinted","Root canal treated"],"a":1,"e":"Replantation risks damage to permanent successor."},{"q":"Avulsed permanent tooth best storage medium if not replanted immediately:","o":["Dry tissue","Milk / Hank's solution / saliva","Water for hours","Alcohol"],"a":1,"e":"Milk preserves PDL cells; replant ASAP ideally within 60 min."},{"q":"Intruded primary incisor management usually:","o":["Immediate extraction always","Observe for spontaneous re-eruption if not harming successor","Replant and splint rigidly","Pulpotomy"],"a":1,"e":"Most re-erupt; monitor permanent tooth development."},{"q":"Natal teeth are present:","o":["At birth","At 6 months","At 1 year","Only permanent"],"a":0,"e":"Natal = at birth; neonatal = within 30 days."},{"q":"Which habit can cause anterior open bite?","o":["Thumb sucking prolonged","Lip biting only","Mouth breathing never","Tongue thrust never"],"a":0,"e":"Prolonged digit sucking affects incisor eruption/position."},{"q":"Fluoride varnish is applied:","o":["Daily at home","Professionally every 3-6 months for high risk","Once in lifetime","Only adults"],"a":1,"e":"Varnish reduces caries in high-risk children."},{"q":"Pit and fissure sealant is most effective on:","o":["Smooth surfaces","Newly erupted permanent molars with deep fissures","Primary incisors","Root surfaces"],"a":1,"e":"Sealants prevent occlusal caries."},{"q":"Silver diamine fluoride (SDF) main disadvantage:","o":["Pain","Black staining of carious lesion","No effect","Causes fluorosis always"],"a":1,"e":"SDF arrests caries but stains black."},{"q":"Local anesthetic dose in children must be calculated by:","o":["Age only","Body weight","Tooth size","Parent request"],"a":1,"e":"Maximum dose is weight-based to avoid toxicity."},{"q":"Which is a sign of child abuse to note dentally?","o":["Single caries","Repeated trauma, torn frenum, inconsistent history","Fluorosis","Malocclusion"],"a":1,"e":"Orofacial injuries with inconsistent history need safeguarding referral."},{"q":"Mixed dentition period is approximately:","o":["0-6 years","6-12 years","12-18 years","After 18"],"a":1,"e":"Both primary and permanent teeth present."},{"q":"Ugly duckling stage refers to:","o":["Primary spacing","Transient diastema / flaring during canine eruption","Caries","Gingivitis"],"a":1,"e":"Normal developmental stage around 8-10 years."},{"q":"Serial extraction is planned for:","o":["Severe crowding in mixed dentition","Spacing","Crossbite only","Deep bite only"],"a":0,"e":"Guided eruption by planned primary/permanent extractions."},{"q":"Hall technique involves:","o":["Drilling extensively","Cementing SSC over carious primary molar without preparation","Extraction","Pulpectomy"],"a":1,"e":"Seals caries in with preformed crown, no drilling."},{"q":"Pulpectomy in primary tooth uses filling material that is:","o":["Gutta-percha permanent","Resorbable paste e.g. zinc oxide eugenol / iodoform paste","Amalgam","Composite"],"a":1,"e":"Material should resorb with root."},{"q":"Rampant caries is:","o":["Single lesion","Sudden widespread caries, often diet-related","Only root caries","Arrested caries"],"a":1,"e":"Multiple teeth rapidly affected."},{"q":"Best radiograph for interproximal caries in children:","o":["OPG only","Bitewing","Cephalometric","Occlusal only"],"a":1,"e":"Bitewings detect proximal caries."},{"q":"Parental presence during treatment:","o":["Always forbidden","May help or hinder depending on child/parent; decide individually","Always required","Replaces behaviour guidance"],"a":1,"e":"Individualize; clear roles help."}],"Fixed Prosthodontics":[{"q":"The ideal total occlusal convergence angle for a crown preparation is about:","o":["2 degrees","10-20 degrees","40 degrees","60 degrees"],"a":1,"e":"About 6 degrees per wall, 12-20 total, balances retention/resistance."},{"q":"Retention of a crown is mainly affected by:","o":["Shade","Taper, height and surface area of preparation","Cement colour","Gingival colour"],"a":1,"e":"Less taper and greater height increase retention."},{"q":"Resistance form prevents:","o":["Cement washout only","Dislodgement by lateral/oblique forces","Colour change","Gingivitis"],"a":1,"e":"Resistance resists tipping forces."},{"q":"Ferrule effect requires sound tooth structure height of about:","o":["0.5 mm","1.5-2 mm","5 mm","None"],"a":1,"e":"Ferrule improves fracture resistance of post-crowns."},{"q":"Which margin design is preferred for all-ceramic crowns?","o":["Knife edge","Shoulder / deep chamfer","Feather edge","Bevel only"],"a":1,"e":"Bulk at margin prevents ceramic fracture."},{"q":"Chamfer margin is commonly used for:","o":["Full metal crown","Metal-ceramic / cast crowns","Temporary only","Veneer only"],"a":1,"e":"Chamfer gives bulk and distinct margin."},{"q":"The finish line should ideally be placed:","o":["Deep subgingival always","Supragingival / equigingival where possible","On caries","At incisal edge"],"a":1,"e":"Supragingival margins preserve periodontal health."},{"q":"Biologic width violation can cause:","o":["Whitening","Chronic gingival inflammation and bone loss","Stronger crown","No effect"],"a":1,"e":"Margin too close to bone invades attachment apparatus."},{"q":"Which impression material is most accurate for fixed prosthodontics?","o":["Alginate","Addition silicone (PVS) / polyether","Agar only","Plaster"],"a":1,"e":"PVS/polyether have excellent detail and stability."},{"q":"Double-cord technique is used to:","o":["Retract gingiva for impression","Cement crown","Polish crown","Take shade"],"a":0,"e":"Retraction exposes finish line."},{"q":"Provisional crown functions include:","o":["Only aesthetics","Protect pulp, maintain position, gingival health and occlusion","Permanent cementation","Whitening"],"a":1,"e":"Temporaries protect and maintain tissues/space."},{"q":"Pontic design most hygienic for posterior bridge:","o":["Saddle","Modified ridge lap / hygienic","Conical only","Ovate always"],"a":1,"e":"Hygienic/modified ridge lap allows cleaning."},{"q":"Ovate pontic is best for:","o":["Posterior load","Anterior aesthetics with soft-tissue contour","Long span","Weak abutments"],"a":1,"e":"Ovate creates natural emergence in aesthetic zone."},{"q":"Ante's law relates:","o":["Shade selection","Root surface area of abutments vs teeth replaced","Cement thickness","Margin width"],"a":1,"e":"Abutment PDL area should equal/exceed replaced teeth."},{"q":"Which cement is preferred for zirconia crown with poor retention?","o":["Zinc phosphate only","Resin cement with MDP primer","Temporary cement","GIC only"],"a":1,"e":"MDP bonds to zirconia; resin improves retention."},{"q":"Post and core is indicated when:","o":["Tooth has enough coronal structure","Endodontically treated tooth lacks retention for core","Vital tooth with small filling","Tooth to be extracted"],"a":1,"e":"Post retains core when crown structure insufficient."},{"q":"Post length should ideally be:","o":["Shorter than crown","About 2/3 root length, leaving 4-5 mm apical seal","To apex","1 mm"],"a":1,"e":"Preserve apical gutta-percha seal."},{"q":"Fibre post advantage over metal post:","o":["Higher modulus than dentin","Modulus similar to dentin, less root fracture, aesthetic","Stronger always","No bonding needed"],"a":1,"e":"Fibre posts flex similarly to dentin."},{"q":"Veneer preparation typically reduces facial enamel by:","o":["2 mm","0.3-0.7 mm","No reduction ever","3 mm"],"a":1,"e":"Minimal reduction within enamel for bonding."},{"q":"Shade selection is best done:","o":["Under strong operatory light only","In natural daylight, before tooth dehydrates","After preparation","At night"],"a":1,"e":"Dehydration lightens tooth; select early."},{"q":"Centric relation is:","o":["Tooth-determined position","Condyle-determined, reproducible jaw relation","Maximum intercuspation always","Rest position"],"a":1,"e":"CR is independent of teeth."},{"q":"Canine guidance means:","o":["Posterior teeth guide excursion","Canines disclude posterior teeth in lateral movement","No contact","Group function"],"a":1,"e":"Canine rise protects posterior teeth."},{"q":"Which material has highest strength for posterior bridge?","o":["Feldspathic porcelain","Zirconia / metal-ceramic","Composite","Acrylic"],"a":1,"e":"Zirconia/metal frameworks withstand load."},{"q":"Crown fracture of porcelain on metal-ceramic often due to:","o":["Too thick metal","Inadequate framework support / occlusal overload","Shade","Cement"],"a":1,"e":"Unsupported porcelain chips."},{"q":"Trial fit / bisque bake stage allows checking:","o":["Only colour","Fit, occlusion, contour and shade before glazing","Cement","Impression"],"a":1,"e":"Adjustments before final glaze."},{"q":"Luting cement excess subgingivally can cause:","o":["Health","Peri-implant / gingival inflammation","Stronger bond","Whitening"],"a":1,"e":"Retained cement irritates tissues."},{"q":"Abutment tooth with short clinical crown may need:","o":["No treatment","Crown lengthening / orthodontic extrusion","Whitening","Veneer"],"a":1,"e":"Increase retention/resistance and ferrule."},{"q":"Fixed-fixed bridge design is:","o":["Most rigid, retainers at both ends","Cantilever only","Resin-bonded only","Removable"],"a":0,"e":"Rigid connectors both ends; common design."},{"q":"Cantilever bridge is suitable when:","o":["Long span posterior","Single pontic, strong abutment, light load e.g. lateral incisor","Weak abutments","Bruxism severe"],"a":1,"e":"Leverage demands strong abutment and light occlusion."},{"q":"Occlusal reduction for metal-ceramic crown is about:","o":["0.5 mm","1.5-2 mm","4 mm","None"],"a":1,"e":"Space for metal + porcelain without overcontour."}],"Orthodontics":[{"q":"Angle Class I molar relationship:","o":["MB cusp of upper first molar in buccal groove of lower first molar","Upper molar mesial to lower","Upper molar distal","No molar contact"],"a":0,"e":"Class I is normal anteroposterior molar relation."},{"q":"Class II division 1 features:","o":["Retroclined upper incisors","Proclined upper incisors, increased overjet","Reverse overjet","Open bite only"],"a":1,"e":"Division 1: proclined incisors, large overjet."},{"q":"Class II division 2 features:","o":["Proclined centrals","Retroclined upper central incisors, deep bite","Crossbite","Spacing"],"a":1,"e":"Division 2: retroclined centrals, laterals may procline."},{"q":"Class III malocclusion typically shows:","o":["Increased overjet","Reverse overjet / edge-to-edge, concave profile tendency","Deep bite only","Diastema"],"a":1,"e":"Mandibular prognathism / maxillary deficiency pattern."},{"q":"Overjet is:","o":["Vertical overlap","Horizontal distance between upper and lower incisors","Midline shift","Crowding amount"],"a":1,"e":"Measured horizontally in mm."},{"q":"Overbite is:","o":["Horizontal overlap","Vertical overlap of upper incisors over lower","Crossbite","Spacing"],"a":1,"e":"Normal about 2-4 mm / one-third crown."},{"q":"Posterior crossbite often indicates:","o":["Narrow maxilla","Wide maxilla","Proclined incisors","Deep bite"],"a":0,"e":"Transverse maxillary deficiency."},{"q":"Anterior open bite causes include:","o":["Thumb sucking, tongue thrust, skeletal pattern","Deep bite","Retroclined incisors","Class II div 2"],"a":0,"e":"Habits and vertical skeletal growth."},{"q":"Leeway space is:","o":["Space gained when primary molars/canines replaced by smaller premolars","Diastema","Extraction space","Retainer space"],"a":0,"e":"About 1.7 mm mandible, 0.9 mm maxilla per side."},{"q":"Primate spaces are found:","o":["Between primary lateral incisor-canine maxilla and canine-molar mandible","Only permanent","Between molars","Nowhere"],"a":0,"e":"Normal primary spacing for larger permanent teeth."},{"q":"Which appliance expands maxilla skeletally in growing patient?","o":["Hawley retainer","Rapid maxillary expander (Hyrax)","Lip bumper","Twin block"],"a":1,"e":"RME opens midpalatal suture."},{"q":"Twin block appliance is used to:","o":["Expand maxilla","Correct Class II by mandibular advancement in growth","Retract incisors only","Close diastema"],"a":1,"e":"Functional appliance postures mandible forward."},{"q":"Headgear can be used to:","o":["Protract maxilla","Restrict maxillary growth / distalize molars","Expand mandible","Intrude incisors only"],"a":1,"e":"Extraoral traction for Class II."},{"q":"Facemask / reverse headgear treats:","o":["Class II","Class III maxillary deficiency in young patients","Crowding","Open bite only"],"a":1,"e":"Protracts maxilla early."},{"q":"Anchorage in orthodontics means:","o":["Tooth colour","Resistance to unwanted tooth movement","Bracket type","Wire size"],"a":1,"e":"Control reaction forces."},{"q":"Which tooth movement requires most force / anchorage control?","o":["Tipping","Bodily movement / intrusion","Rotation","Extrusion"],"a":1,"e":"Bodily/intrusion need higher force and control."},{"q":"Optimal orthodontic force should be:","o":["Heavy continuous","Light continuous","Intermittent heavy","No force"],"a":1,"e":"Light forces allow PDL-mediated remodelling, less root resorption."},{"q":"Hyalinization occurs with:","o":["Light force","Excessive force causing PDL necrosis","No appliance","Retention"],"a":1,"e":"Heavy force delays movement and risks resorption."},{"q":"Cephalometric SNA angle indicates:","o":["Mandible position","Maxilla position relative to cranial base","Incisor inclination","Vertical growth"],"a":1,"e":"SNA ~82 degrees normal."},{"q":"SNB angle indicates:","o":["Maxilla","Mandible position relative to cranial base","Chin only","Nasal bone"],"a":1,"e":"SNB ~80 degrees; ANB = SNA-SNB."},{"q":"ANB angle greater than normal suggests:","o":["Class III","Class II skeletal pattern","Class I always","Open bite"],"a":1,"e":"ANB >4-5 suggests Class II."},{"q":"Bolton analysis compares:","o":["Arch width","Tooth size ratio between arches","Skeletal pattern","Soft tissue"],"a":1,"e":"Interarch tooth-size discrepancy."},{"q":"Mixed dentition analysis predicts:","o":["Permanent canine/premolar size","Skeletal growth","Soft tissue profile","Root length"],"a":0,"e":"e.g. Moyers / Tanaka-Johnston."},{"q":"Retention after orthodontics is needed because:","o":["Teeth never move","Periodontal fibres, growth and soft tissues cause relapse","Brackets weaken teeth","Cement"],"a":1,"e":"Retainers hold alignment during remodelling."},{"q":"Fixed retainer is commonly placed:","o":["Upper molars","Lingual of lower anterior teeth","Buccal","Palate only"],"a":1,"e":"Bonded wire canine-to-canine."},{"q":"Ectopic eruption of maxillary first molar may cause:","o":["Resorption of primary second molar root","Diastema","Crossbite","Deep bite"],"a":0,"e":"Molar locked under primary molar distal."},{"q":"Impacted maxillary canine signs include:","o":["Palpable buccal bulge absent, retained primary canine, lateral incisor tipping","Spacing","Deep bite","Crossbite"],"a":0,"e":"Early detection prevents resorption of incisors."},{"q":"Parallax technique (Clark's rule) localizes:","o":["Caries","Impacted tooth buccal/palatal position","Bone level","Root fracture"],"a":1,"e":"Two radiographs at different angles."},{"q":"Habit breaker / tongue crib helps:","o":["Thumb sucking / tongue thrust open bite","Class III","Crowding","Deep bite"],"a":0,"e":"Interrupts habit allowing bite closure."},{"q":"Serial extraction sequence classically starts with:","o":["Permanent first premolars","Primary canines","Primary molars","Permanent canines"],"a":1,"e":"Dewel method: primary canines, then primary molars, then premolars timing."}],"Anatomy":[{"q":"Which nerve supplies motor function to muscles of mastication?","o":["Facial nerve","Mandibular division of trigeminal (V3)","Maxillary division (V2)","Glossopharyngeal"],"a":1,"e":"V3 motor branches supply masseter, temporalis, pterygoids."},{"q":"Inferior alveolar nerve is a branch of:","o":["V1","V2","V3","VII"],"a":2,"e":"IAN from mandibular division enters mandibular foramen."},{"q":"Mental nerve supplies sensation to:","o":["Upper lip","Lower lip and chin","Tongue anterior","Palate"],"a":1,"e":"Mental branch of IAN exits mental foramen."},{"q":"Lingual nerve carries taste fibres from:","o":["Posterior third tongue","Anterior two-thirds via chorda tympani","Palate","Epiglottis"],"a":1,"e":"Chorda tympani (VII) joins lingual nerve."},{"q":"Greater palatine nerve supplies:","o":["Anterior palate","Posterior hard palate and gingiva","Soft palate muscles","Upper incisors"],"a":1,"e":"From pterygopalatine ganglion via greater palatine foramen."},{"q":"Nasopalatine nerve supplies:","o":["Posterior palate","Anterior hard palate behind incisors","Buccal gingiva","Lower teeth"],"a":1,"e":"Exits incisive foramen."},{"q":"Which muscle elevates mandible?","o":["Lateral pterygoid (mainly protrudes/depresses)","Masseter","Digastric","Platysma"],"a":1,"e":"Masseter, temporalis, medial pterygoid elevate."},{"q":"Lateral pterygoid primarily:","o":["Elevates mandible","Protrudes mandible and opens mouth","Retracts mandible only","Closes lips"],"a":1,"e":"Pulls condyle/disc forward."},{"q":"Temporomandibular joint type:","o":["Hinge only","Synovial condylar / ginglymoarthrodial","Cartilaginous","Fibrous"],"a":1,"e":"Hinge + gliding movements."},{"q":"Articular disc of TMJ divides joint into:","o":["One cavity","Upper and lower compartments","Three cavities","No compartments"],"a":1,"e":"Upper gliding, lower hinge."},{"q":"Maxillary sinus drains into:","o":["Inferior meatus","Middle meatus (hiatus semilunaris)","Superior meatus","Sphenoethmoidal recess"],"a":1,"e":"Via maxillary ostium to middle meatus."},{"q":"Roots of maxillary molars are close to:","o":["Nasal cavity only","Maxillary sinus floor","Orbit","Mandibular canal"],"a":1,"e":"Periapical infection may involve sinus."},{"q":"Parotid duct opens opposite:","o":["Upper first molar","Upper second molar buccal mucosa","Lower incisor","Palate"],"a":1,"e":"Stensen duct opposite maxillary second molar."},{"q":"Submandibular duct opens at:","o":["Sublingual caruncle beside frenum","Buccal mucosa","Palate","Tonsil"],"a":0,"e":"Wharton duct opens at sublingual papilla."},{"q":"Facial nerve exits skull via:","o":["Foramen ovale","Stylomastoid foramen","Jugular foramen","Foramen rotundum"],"a":1,"e":"Then enters parotid gland."},{"q":"Trigeminal ganglion lies in:","o":["Cavernous sinus","Meckel's cave","Pterygopalatine fossa","Orbit"],"a":1,"e":"In middle cranial fossa depression."},{"q":"Foramen ovale transmits:","o":["V2","V3","VII","IX"],"a":1,"e":"Mandibular division exits foramen ovale."},{"q":"Foramen rotundum transmits:","o":["V1","V2","V3","Optic nerve"],"a":1,"e":"Maxillary division."},{"q":"Superior orbital fissure transmits:","o":["V1 branches, III, IV, VI","V3","VII","XII"],"a":0,"e":"Ophthalmic division and ocular motor nerves."},{"q":"Blood supply to maxillary teeth is mainly from:","o":["Inferior alveolar artery","Posterior superior alveolar and infraorbital arteries","Lingual artery","Facial artery only"],"a":1,"e":"Branches of maxillary artery."},{"q":"Inferior alveolar artery is branch of:","o":["External carotid directly","Maxillary artery","Facial artery","Lingual artery"],"a":1,"e":"First part of maxillary artery."},{"q":"Danger area of face infections can spread to cavernous sinus via:","o":["Facial vein / ophthalmic veins valveless connections","Jugular vein only","Lymphatics","No route"],"a":0,"e":"Valveless veins allow retrograde spread."},{"q":"Muscle of facial expression supplied by:","o":["V3","Facial nerve VII","Accessory XI","Hypoglossal XII"],"a":1,"e":"VII supplies muscles of expression."},{"q":"Tongue intrinsic/extrinsic muscles (except palatoglossus) supplied by:","o":["VII","IX","XII hypoglossal","V3"],"a":2,"e":"Hypoglossal is motor to tongue."},{"q":"Posterior third tongue sensation/taste:","o":["V3 / VII","Glossopharyngeal IX","X only","XII"],"a":1,"e":"IX supplies posterior third."},{"q":"Mandibular foramen is on:","o":["Lateral ramus","Medial surface of ramus","Coronoid process","Condyle"],"a":1,"e":"IAN block target near lingula."},{"q":"Lingula is landmark for:","o":["Mental block","Inferior alveolar nerve block","Infraorbital block","Palatal block"],"a":1,"e":"Spine over mandibular foramen."},{"q":"Pterygomandibular space contains:","o":["IAN and lingual nerve, sphenomandibular ligament","Parotid gland","Maxillary sinus","TMJ disc"],"a":0,"e":"Site of IAN block deposition nearby."},{"q":"Which bone forms anterior hard palate?","o":["Palatine only","Maxilla (palatine process)","Vomer","Sphenoid"],"a":1,"e":"Posterior part is palatine horizontal plate."},{"q":"Cleft palate results from failure of fusion of:","o":["Maxillary and medial nasal processes","Palatine shelves","Mandibular processes","Frontal process"],"a":1,"e":"Lateral palatine shelves fail to fuse."}],"Morphology":[{"q":"How many teeth in permanent dentition?","o":["20","28","32","36"],"a":2,"e":"32 including third molars."},{"q":"Universal numbering: tooth #1 is:","o":["Upper right third molar","Upper left central","Lower right third molar","Upper right central"],"a":0,"e":"US Universal starts upper right third molar."},{"q":"FDI notation 36 is:","o":["Upper right first molar","Lower left first molar","Lower right first molar","Upper left canine"],"a":1,"e":"Quadrant 3 = lower left, tooth 6 = first molar."},{"q":"FDI 11 is:","o":["Upper right central incisor","Upper left central","Lower right central","Upper right canine"],"a":0,"e":"Quadrant 1 upper right."},{"q":"The longest tooth in mouth is usually:","o":["Upper central incisor","Maxillary canine","First molar","Lower incisor"],"a":1,"e":"Canine has longest root/crown length."},{"q":"Maxillary first molar typically has roots:","o":["1","2","3 (2 buccal, 1 palatal)","4"],"a":2,"e":"Three roots; palatal longest."},{"q":"Mandibular first molar typically has:","o":["1 root","2 roots (mesial, distal)","3 roots","No root"],"a":1,"e":"Mesial and distal roots."},{"q":"Maxillary first premolar often has:","o":["1 root always","2 roots / bifurcated root","3 roots","4 roots"],"a":1,"e":"Buccal and palatal roots common."},{"q":"Which tooth has a single cusp / pointed crown for tearing?","o":["Molar","Canine","Premolar","Incisor"],"a":1,"e":"Canine cusp tears food."},{"q":"Mamelons are found on:","o":["Newly erupted incisors incisal edge","Molar cusps","Canine tip","Root apex"],"a":0,"e":"Three developmental lobes wear away."},{"q":"Cingulum is prominent on:","o":["Buccal of molars","Lingual cervical area of anterior teeth, especially maxillary lateral/canine","Occlusal table","Root trunk"],"a":1,"e":"Lingual lobe forms cingulum."},{"q":"Cusp of Carabelli is on:","o":["Mandibular first molar","Maxillary first molar mesiopalatal cusp","Canine","Premolar"],"a":1,"e":"Accessory cusp on mesiolingual surface."},{"q":"Oblique ridge connects:","o":["Buccal cusps of upper molar","Mesiopalatal to distobuccal cusp of maxillary molar","Mesial to distal marginal ridges lower molar","Canine ridges"],"a":1,"e":"Characteristic of maxillary molars."},{"q":"Mandibular first molar cusp number typically:","o":["3","4","5","6"],"a":2,"e":"Five cusps: 3 buccal, 2 lingual."},{"q":"Maxillary second molar typically has cusps:","o":["3","4","5","6"],"a":1,"e":"Four cusps, rhomboidal occlusal outline."},{"q":"Heart-shaped occlusal outline describes:","o":["Maxillary first molar","Maxillary third molar / second molar variant","Mandibular canine","Premolar"],"a":1,"e":"Reduced distolingual cusp gives heart shape."},{"q":"Which premolar has two lingual cusps?","o":["Maxillary first","Mandibular second premolar (3-cusp type)","Maxillary second","Mandibular first"],"a":1,"e":"Y-type mandibular second premolar."},{"q":"Mandibular first premolar resembles:","o":["Molar","Canine with small lingual cusp","Incisor","Upper premolar"],"a":1,"e":"Large buccal cusp, nonfunctional lingual cusp."},{"q":"Contact area of anterior teeth is located:","o":["Cervical third","Incisal third","Middle third only","Root"],"a":1,"e":"Anterior contacts incisally placed."},{"q":"Embrasures allow:","o":["Plaque retention","Food spillway and gingival protection","Caries","Stronger contact"],"a":1,"e":"Spillways deflect food away from gingiva."},{"q":"Height of contour (crest of curvature) buccally on posterior teeth is:","o":["Occlusal third","Cervical third","Middle third","Incisal"],"a":1,"e":"Buccal HOC cervical; lingual middle third posterior."},{"q":"Root trunk is part of multirooted tooth:","o":["Above CEJ","Between CEJ and furcation","Apex only","Crown"],"a":1,"e":"Undivided root portion."},{"q":"Enamel is thickest at:","o":["Cervical margin","Cusp tips / incisal edge","Root","CEJ"],"a":1,"e":"About 2-2.5 mm at cusps."},{"q":"Dentin tubules run:","o":["Parallel to surface","From pulp outward to DEJ","Random","Only in root"],"a":1,"e":"S-shaped tubules radiate from pulp."},{"q":"Cementum covers:","o":["Crown","Root dentin","Pulp","Enamel"],"a":1,"e":"Thin layer over root."},{"q":"Pulp chamber horns extend toward:","o":["Root apex","Cusps, especially mesiobuccal","CEJ only","Furcation"],"a":1,"e":"Pulp horns under cusps risk exposure."},{"q":"Primary molars compared with permanent molars:","o":["Larger crowns","Crowns wider mesiodistally relative to height, roots flared","No roots","Thicker enamel"],"a":1,"e":"Bulbous crowns, thin enamel, flared roots for successor."},{"q":"Succedaneous teeth replace:","o":["Permanent teeth","Primary teeth","No teeth","Third molars"],"a":1,"e":"Incisors, canines, premolars replace primary."},{"q":"Non-succedaneous teeth are:","o":["Premolars","Permanent molars","Canines","Incisors"],"a":1,"e":"Molars erupt behind primary dentition."},{"q":"Curve of Spee is:","o":["Anteroposterior occlusal curve","Transverse curve","Midline curve","Root curve"],"a":0,"e":"From canine tip through buccal cusps to condyle concept."}]};
+var PER_DAY = 10, POINTS = 10;
+
+function pad(n){ return (n<10?"0":"")+n; }
+function todayStr(d){ d=d||new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+var TODAY = todayStr();
+
+function lsGet(k, fb){ try{ var v=localStorage.getItem(k); return v===null?fb:JSON.parse(v); }catch(e){ return fb; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+function deviceId(){
+  var id = null;
+  try{ id = localStorage.getItem("challenge_device_id"); }catch(e){}
+  if(!id){
+    id = "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10) + Math.random().toString(36).slice(2,6);
+    try{ localStorage.setItem("challenge_device_id", id); }catch(e){}
+  }
+  return id;
+}
+var DEVICE = deviceId();
+
+/* Deterministic seed: same questions for everyone on the same day */
+function hashSeed(str){
+  var h = 2166136261 >>> 0;
+  for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(arr, seedStr){
+  var rnd = mulberry32(hashSeed(seedStr));
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j = Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function dailyQuestions(subject){
+  var bank = BANK[subject] || [];
+  var idx = bank.map(function(_,i){ return i; });
+  var picked = seededShuffle(idx, TODAY + "|" + subject).slice(0, PER_DAY);
+  return picked.map(function(bi){
+    var item = bank[bi];
+    var order = seededShuffle([0,1,2,3], TODAY + "|" + subject + "|q" + bi);
+    return {
+      bankIndex: bi,
+      q: item.q,
+      e: item.e,
+      o: order.map(function(oi){ return item.o[oi]; }),
+      a: order.indexOf(item.a)
+    };
+  });
+}
+
+function playedKey(subject){ return "challenge_played_" + TODAY + "_" + subject; }
+function getPlayed(subject){ return lsGet(playedKey(subject), null); }
+
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+var card = document.getElementById("card");
+var actions = document.getElementById("actions");
+var fsrsLabel = document.getElementById("fsrslabel");
+var progressEl = document.getElementById("progress");
+var trackEl = document.getElementById("track");
+document.getElementById("datechip").textContent = "تحدي يوم " + TODAY;
+
+var state = { name:"", subject:null, questions:[], idx:0, correct:0, answered:false };
+
+function subjectAr(id){
+  for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].ar;
+  return id;
+}
+function setProgress(show, idx, total, correct, answeredCount){
+  progressEl.style.display = show ? "flex" : "none";
+  trackEl.style.display = show ? "block" : "none";
+  if(show){
+    document.getElementById("count").textContent = "سؤال " + Math.min(idx+1,total) + " / " + total;
+    document.getElementById("score").textContent = answeredCount ? ("النقاط " + (correct*POINTS) + " • صح " + correct + "/" + answeredCount) : "";
+    document.getElementById("bar").style.width = (total ? (idx/total*100) : 0) + "%";
+  }
+}
+function hideFsrs(){ actions.classList.remove("show"); fsrsLabel.classList.remove("show"); }
+
+function renderHome(){
+  hideFsrs(); setProgress(false);
+  var savedName = "";
+  try{ savedName = localStorage.getItem("challenge_name") || ""; }catch(e){}
+  if(state.name) savedName = state.name;
+  var html = "";
+  html += "<label for='nameInput'>اسمك (حيظهر في لوحة الصدارة)</label>";
+  html += "<input type='text' id='nameInput' maxlength='40' placeholder='مثال: أحمد محمد' value='" + esc(savedName) + "' autocomplete='name'>";
+  html += "<label>اختار المادة</label><div class='subjects'>";
+  SUBJECTS.forEach(function(s){
+    var p = getPlayed(s.id);
+    var sel = state.subject===s.id ? " sel" : "";
+    var played = p ? " played" : "";
+    html += "<button type='button' class='subj" + sel + played + "' data-subject='" + esc(s.id) + "'>" + esc(s.id) + "<small>" + esc(s.ar) + (p ? " • <span class='donebadge'>✓ لعبتها اليوم: " + esc(p.score) + "/100</span>" : "") + "</small></button>";
+  });
+  html += "</div>";
+  html += "<div class='err' id='homeErr'></div>";
+  html += "<button type='button' class='startbtn' id='startBtn'>ابدأ التحدي 🚀</button>";
+  html += "<button type='button' class='ghostbtn' id='lbBtn'>شوف لوحة صدارة اليوم</button>";
+  html += "<p class='hint'>كل مادة ممكن تلعبها مرة واحدة بس في اليوم من نفس الجهاز. بعد كل سؤال حتظهر الإجابة الصح والشرح، وقيّم تذكّرك بـ Again / Hard / Good / Easy عشان يتحدد موعد مراجعة تقريبي يتحفظ عندك.</p>";
+  html += "<div id='homeLb'></div>";
+  card.innerHTML = html;
+
+  card.querySelectorAll(".subj").forEach(function(btn){
+    btn.onclick = function(){
+      state.subject = btn.getAttribute("data-subject");
+      renderHome();
+      var inp = document.getElementById("nameInput");
+      if(inp && state.name) inp.value = state.name;
+    };
+  });
+  var nameInput = document.getElementById("nameInput");
+  nameInput.oninput = function(){ state.name = nameInput.value.trim(); };
+  state.name = nameInput.value.trim();
+
+  document.getElementById("startBtn").onclick = function(){
+    state.name = nameInput.value.trim();
+    var err = document.getElementById("homeErr");
+    if(!state.name){ err.textContent = "اكتب اسمك أولاً عشان نتيجتك تظهر في اللوحة."; nameInput.focus(); return; }
+    if(!state.subject){ err.textContent = "اختار المادة أولاً."; return; }
+    try{ localStorage.setItem("challenge_name", state.name); }catch(e){}
+    var prev = getPlayed(state.subject);
+    if(prev){ renderAlreadyPlayed(prev); return; }
+    startQuiz();
+  };
+  document.getElementById("lbBtn").onclick = function(){
+    state.name = nameInput.value.trim();
+    var err = document.getElementById("homeErr");
+    if(!state.subject){ err.textContent = "اختار المادة أولاً عشان نشوف لوحتها."; return; }
+    err.textContent = "";
+    loadLeaderboard(document.getElementById("homeLb"), state.subject, state.name);
+  };
+}
+
+function startQuiz(){
+  state.questions = dailyQuestions(state.subject);
+  state.idx = 0; state.correct = 0; state.answered = false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  hideFsrs();
+  var total = state.questions.length;
+  if(state.idx >= total){ finishQuiz(); return; }
+  var c = state.questions[state.idx];
+  state.answered = false;
+  setProgress(true, state.idx, total, state.correct, state.idx);
+  var html = "<div class='tag'>" + esc(state.subject) + " · Daily Challenge</div>";
+  html += "<div class='q'>" + esc(c.q) + "</div>";
+  c.o.forEach(function(o,i){
+    html += "<button type='button' class='opt' data-i='" + i + "'><b>" + "ABCD"[i] + "</b>" + esc(o) + "</button>";
+  });
+  html += "<div class='exp' id='exp'></div>";
+  card.innerHTML = html;
+  card.querySelectorAll(".opt").forEach(function(btn){
+    btn.onclick = function(){
+      if(state.answered) return;
+      state.answered = true;
+      var i = parseInt(btn.getAttribute("data-i"), 10);
+      var ok = (i === c.a);
+      if(ok) state.correct++;
+      card.querySelectorAll(".opt").forEach(function(b,j){
+        b.disabled = true;
+        if(j === c.a){ b.classList.add("correct"); b.innerHTML += "<span class='mark'>✓</span>"; }
+      });
+      if(!ok){ btn.classList.add("wrong"); btn.innerHTML += "<span class='mark'>✗</span>"; }
+      var e = document.getElementById("exp");
+      e.innerHTML = "<span class='verdict'>" + (ok ? "Correct. +" + POINTS + " points." : "Correct answer: " + "ABCD"[c.a] + ".") + "</span> " + esc(c.e);
+      e.classList.add("show");
+      setProgress(true, state.idx, total, state.correct, state.idx+1);
+      document.getElementById("bar").style.width = ((state.idx+1)/total*100) + "%";
+      actions.classList.add("show");
+      fsrsLabel.classList.add("show");
+    };
+  });
+}
+
+/* FSRS-style local scheduling (approximate) */
+var FSRS_BASE_MS = { again: 60*1000, hard: 6*60*1000, good: 10*60*1000, easy: 8*24*60*60*1000 };
+function saveFsrsRating(rate){
+  var c = state.questions[state.idx];
+  if(!c) return null;
+  var all = lsGet("challenge_fsrs_v1", {});
+  var key = state.subject + "#" + c.bankIndex;
+  var prev = all[key] || { reps:0, stabilityDays:0 };
+  var now = Date.now();
+  var due, stabilityDays;
+  if(rate === "again"){ stabilityDays = 0.01; due = now + FSRS_BASE_MS.again; }
+  else if(rate === "hard"){ stabilityDays = Math.max(0.05, (prev.stabilityDays||0.2) * 1.2); due = now + (prev.reps ? Math.max(FSRS_BASE_MS.hard, stabilityDays*86400000*0.5) : FSRS_BASE_MS.hard); }
+  else if(rate === "good"){ stabilityDays = prev.reps ? Math.max(1, (prev.stabilityDays||1) * 2.2) : 1; due = now + (prev.reps ? stabilityDays*86400000 : FSRS_BASE_MS.good); }
+  else { stabilityDays = prev.reps ? Math.max(8, (prev.stabilityDays||4) * 3) : 8; due = now + stabilityDays*86400000; }
+  all[key] = { subject: state.subject, bankIndex: c.bankIndex, rating: rate, reps: (prev.reps||0)+1, stabilityDays: Math.round(stabilityDays*100)/100, last: now, due: due };
+  lsSet("challenge_fsrs_v1", all);
+  return all[key];
+}
+actions.querySelectorAll(".rate").forEach(function(b){
+  b.onclick = function(){
+    if(!state.answered) return;
+    saveFsrsRating(b.getAttribute("data-rate"));
+    state.idx++;
+    renderQuestion();
+  };
+});
+
+function dueReviewsText(){
+  var all = lsGet("challenge_fsrs_v1", {});
+  var now = Date.now(), dueSoon = 0, total = 0, nextDue = null;
+  Object.keys(all).forEach(function(k){
+    total++;
+    if(all[k].due <= now + 24*60*60*1000) dueSoon++;
+    if(nextDue===null || all[k].due < nextDue) nextDue = all[k].due;
+  });
+  if(!total) return "";
+  var txt = "عندك " + total + " سؤال محفوظ للمراجعة (FSRS)";
+  if(dueSoon) txt += "، منها " + dueSoon + " موعدها خلال ٢٤ ساعة";
+  if(nextDue) txt += ". أقرب مراجعة: " + new Date(nextDue).toLocaleString("ar-EG", {dateStyle:"medium", timeStyle:"short"});
+  return txt + ".";
+}
+
+function finishQuiz(){
+  hideFsrs();
+  var total = state.questions.length;
+  var score = state.correct * POINTS;
+  setProgress(true, total, total, state.correct, total);
+  document.getElementById("count").textContent = "خلصت التحدي 🎉";
+  document.getElementById("bar").style.width = "100%";
+  var record = { name: state.name, subject: state.subject, score: score, correct: state.correct, total: total, date: TODAY, ts: Date.now() };
+  lsSet(playedKey(state.subject), record);
+  var msg = score>=90 ? "ممتاز يا بطل! 🏅" : score>=70 ? "شغل جميل، واصل! 💪" : score>=50 ? "بداية كويسة، راجع الشروحات وحاول بكرة 📚" : "ما مشكلة، كل يوم فرصة جديدة — راجع الشروحات 📖";
+  card.innerHTML =
+    "<div class='done'><div style='font-size:13px;color:#6b828a'>نتيجتك في " + esc(state.subject) + " اليوم</div>" +
+    "<div class='bigscore'>" + score + "<small> / 100</small></div>" +
+    "<div>صح " + state.correct + " من " + total + " أسئلة</div><div>" + msg + "</div>" +
+    "<div class='reviewdue'>" + esc(dueReviewsText()) + "</div></div>" +
+    "<div id='resultLb'></div>" +
+    "<button type='button' class='ghostbtn' id='againBtn'>العب مادة تانية</button>" +
+    "<a class='ghostbtn' style='display:block;text-align:center;text-decoration:none' href='index.html'>رجوع لمكتبة الأسنان</a>";
+  document.getElementById("againBtn").onclick = renderHome;
+  submitScore(record).then(function(){
+    loadLeaderboard(document.getElementById("resultLb"), state.subject, state.name);
+  });
+}
+
+function renderAlreadyPlayed(prev){
+  hideFsrs(); setProgress(false);
+  card.innerHTML =
+    "<div class='done'><div style='font-size:26px'>✅</div>" +
+    "<div>إنت لعبت <b>" + esc(prev.subject || state.subject) + "</b> اليوم خلاص يا " + esc(prev.name || state.name) + ".</div>" +
+    "<div class='bigscore'>" + esc(prev.score) + "<small> / 100</small></div>" +
+    "<div>صح " + esc(prev.correct) + " من " + esc(prev.total) + " — تعال بكرة لأسئلة جديدة، أو جرّب مادة تانية اليوم.</div>" +
+    "<div class='reviewdue'>" + esc(dueReviewsText()) + "</div></div>" +
+    "<div id='prevLb'></div>" +
+    "<button type='button' class='ghostbtn' id='backHomeBtn'>اختار مادة تانية</button>" +
+    "<a class='ghostbtn' style='display:block;text-align:center;text-decoration:none' href='index.html'>رجوع لمكتبة الأسنان</a>";
+  document.getElementById("backHomeBtn").onclick = renderHome;
+  loadLeaderboard(document.getElementById("prevLb"), state.subject, prev.name || state.name);
+}
+
+function submitScore(record){
+  var payload = { name: record.name, subject: record.subject, score: record.score, correct: record.correct, total: record.total, device: DEVICE };
+  return fetch(API_BASE + "/challenge/score", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+}
+
+function loadLeaderboard(container, subject, myName){
+  if(!container) return;
+  container.innerHTML = "<div class='lb'><h2>🏆 لوحة صدارة اليوم — " + esc(subject) + "</h2><div class='lbwait'>بنحمّل اللوحة…</div></div>";
+  var url = API_BASE + "/challenge/leaderboard?subject=" + encodeURIComponent(subject) + "&date=" + encodeURIComponent(TODAY);
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error("bad status");
+    return r.json();
+  }).then(function(data){
+    var entries = (data && Array.isArray(data.entries)) ? data.entries.slice() : null;
+    if(!entries) throw new Error("bad shape");
+    entries.sort(function(x,y){ return (y.score-x.score) || ((x.ts||0)-(y.ts||0)); });
+    renderLeaderboard(container, subject, entries, myName);
+  }).catch(function(){
+    container.innerHTML = "<div class='lb'><h2>🏆 لوحة صدارة اليوم — " + esc(subject) + "</h2>" +
+      "<div class='lbwait'>لوحة الصدارة حتتفعّل قريباً إن شاء الله 🙏<br>نتيجتك محفوظة عندك، وتقدر تلعب مادة تانية أو ترجع بكرة.</div></div>";
+  });
+}
+
+function renderLeaderboard(container, subject, entries, myName){
+  var medals = ["🥇","🥈","🥉"];
+  var myRank = -1;
+  var html = "<div class='lb'><h2>🏆 لوحة صدارة اليوم — " + esc(subject) + "</h2>";
+  html += "<div class='lbsub'>" + esc(subjectAr(subject)) + " • " + esc(TODAY) + " • " + entries.length + " مشارك</div>";
+  if(!entries.length){
+    html += "<div class='lbempty'>لسه ما في نتائج مسجلة اليوم في المادة دي — كن أول واحد في اللوحة! 🚀</div></div>";
+    container.innerHTML = html;
+    return;
+  }
+  entries.forEach(function(en,i){
+    var isMe = myName && String(en.name||"").trim() === String(myName).trim();
+    if(isMe && myRank===-1) myRank = i+1;
+    html += "<div class='lbrow" + (isMe ? " me" : "") + "'>";
+    html += i<3 ? "<span class='medal'>" + medals[i] + "</span>" : "<span class='rank'>" + (i+1) + "</span>";
+    html += "<span class='nm'>" + esc(en.name) + (isMe ? " (إنت)" : "") + "</span>";
+    html += "<span class='sc'>" + esc(en.score) + " <small>(" + esc(en.correct) + "/" + esc(en.total) + ")</small></span></div>";
+  });
+  html += "</div>";
+  if(myRank>0) html += "<div class='myrank'>ترتيبك اليوم: " + myRank + " من " + entries.length + (myRank<=3 ? " — مبروك، إنت في أول تلاتة! 🎉" : " — واصل وبكرة أعلى إن شاء الله 💪") + "</div>";
+  container.innerHTML = html;
+}
+
+renderHome();
+</script>
+</body>
+</html>
