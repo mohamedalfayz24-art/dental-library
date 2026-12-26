@@ -659,15 +659,10 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="القائمة الرئيسية — الأساسيات">
+<nav class="topnav dash-topnav" aria-label="مكتبة الأسنان · Dental Library">
   <div class="wrap">
-    <div class="brand">
-      <svg class="tooth" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0b6fd6" d="M32 6c-4 0-6-2-11-2C12 4 6 11 6 20c0 7 3 10 4 17 1 6 2 21 8 21 5 0 4-13 7-18 1-2 3-3 7-3s6 1 7 3c3 5 2 18 7 18 6 0 7-15 8-21 1-7 4-10 4-17 0-9-6-16-15-16-5 0-7 2-11 2z"/></svg>
-      مكتبة الأسنان <span class="en" style="color:var(--teal);font-size:.82rem">Dental Library</span>
-    </div>
-    <span class="hero-badge"><span class="en">References • Lectures • Exams</span></span>
+    <div class="brand"><svg class="tooth" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0b6fd6" d="M32 6c-4 0-6-2-11-2C12 4 6 11 6 20c0 7 3 10 4 17 1 6 2 21 8 21 5 0 4-13 7-18 1-2 3-3 7-3s6 1 7 3c3 5 2 18 7 18 6 0 7-15 8-21 1-7 4-10 4-17 0-9-6-16-15-16-5 0-7 2-11 2z"/></svg> مكتبة الأسنان <span class="en">Dental Library</span></div>
     <div class="top-controls">
-      <a class="admin-btn" href="admin.html" aria-label="صفحة الأدمن · Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>أدمن</a>
       <div class="lang-toggle" role="group" aria-label="لغة الصفحة · Page language">
         <button type="button" id="langEn" aria-pressed="false" aria-label="English"><span class="en">EN</span></button>
         <button type="button" id="langAr" aria-pressed="true">عربي</button>
@@ -676,35 +671,6 @@
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-    </div>
-    <span class="menu-label">القائمة الرئيسية</span>
-    <div class="navlinks menu-main">
-      <a href="#library">المكتبة</a>
-      <a class="hot" href="#clinical" aria-label="Clinical حالات العيادة"><span class="en">Clinical</span></a>
-      <a class="hot" href="#instruments" aria-label="Instruments الأدوات"><span class="en">Instruments</span></a>
-      <a href="#tooth3d"><span class="en">3D Jaw</span></a>
-      <a href="#summaries">الملخصات</a>
-      <button class="more-toggle" type="button" id="secondaryToggle" aria-expanded="false" aria-controls="secondaryPanel">القائمة الثانوية
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <div class="secondary-panel" id="secondaryPanel" hidden>
-      <span class="menu-label secondary-label">القائمة الثانوية · باقي الأقسام</span>
-      <div class="secondary-links">
-        <a href="#endodontics"><span class="en">Endodontics</span> · الإندو</a>
-        <a href="#operative"><span class="en">Operative</span> · الكونز</a>
-        <a href="#periodontics"><span class="en">Periodontics</span> · البريو</a>
-        <a href="#pedodontics"><span class="en">Pedodontics</span> · البيدو</a>
-        <a href="#fixed"><span class="en">Fixed</span> · الفيكسد</a>
-        <a href="#orthodontics"><span class="en">Orthodontics</span> · الأورثو</a>
-        <a href="#kids">الأطفال <span class="en">Kids</span></a>
-        <a href="#morphology"><span class="en">Morphology</span></a>
-        <a href="#anatomy"><span class="en">Anatomy</span></a>
-        <a href="#histology"><span class="en">Histology</span></a>
-        <a href="#questions"><span class="en">Question Bank</span> · بنك الأسئلة</a>
-        <a href="#install">ثبّت الموقع</a>
-        <a href="screening.html"><span class="en">Malocclusion Screening</span> · فحص سوء الإطباق</a>
-      </div>
     </div>
   </div>
 </nav>
@@ -731,7 +697,16 @@
 <a href="#instruments">الأدوات <span class="en">Instruments</span></a>
 <a href="#clinical">حالات العيادة <span class="en">Clinical</span></a>
 <a href="#summaries">الملخصات <span class="en">Summaries</span></a>
-<a href="#questions">بنك الأسئلة <span class="en">Questions</span></a></aside>
+<a href="#questions">بنك الأسئلة <span class="en">Questions</span></a>
+<a href="#endodontics">الإندو <span class="en">Endodontics</span></a>
+<a href="#operative">الكونز <span class="en">Operative</span></a>
+<a href="#periodontics">البريو <span class="en">Periodontics</span></a>
+<a href="#pedodontics">البيدو <span class="en">Pedodontics</span></a>
+<a href="#fixed">الفيكسد <span class="en">Fixed</span></a>
+<a href="#orthodontics">الأورثو <span class="en">Orthodontics</span></a>
+<a href="#kids">الأطفال <span class="en">Kids</span></a>
+<a href="screening.html">فحص سوء الإطباق <span class="en">Screening</span></a>
+<a href="admin.html">أدمن <span class="en">Admin</span></a></aside>
 <div class="dmain">
 <div class="dhero rv in"><img data-dash="0" alt="">
 <p class="dgreet"><span id="dashGreeting"></span><button type="button" class="dedit" id="dashEditName">✎ تعديل الاسم</button></p>
@@ -769,9 +744,30 @@
 </ul></div>
 </div>
 </div></div>
-<nav id="dashBottom" aria-label="تنقل سريع">
-<a href="#dashHome">الرئيسية</a><a href="#library">المكتبة</a><a href="challenge.html">التحدي</a><a href="#tooth3d">3D</a><a href="#summaries">الملخصات</a>
+<nav id="dashBottom" aria-label="تنقل سريع · Quick navigation">
+<a href="#dashHome">الرئيسية</a><a href="#library">المكتبة</a><a href="#clinical"><span class="en">Clinical</span></a><a href="#instruments"><span class="en">Instruments</span></a><a href="#tooth3d"><span class="en">3D Jaw</span></a><a href="#summaries">الملخصات</a><button type="button" id="secondaryToggle" aria-expanded="false" aria-controls="secondaryPanel">المزيد</button>
 </nav>
+<div class="secondary-panel dash-more" id="secondaryPanel" hidden role="dialog" aria-label="المزيد · More options">
+  <span class="menu-label secondary-label">المزيد · باقي الأقسام</span>
+  <div class="secondary-links">
+    <a href="challenge.html">تحدي اليوم <span class="en">Daily Challenge</span></a>
+    <a href="#questions"><span class="en">Question Bank</span> · بنك الأسئلة</a>
+    <a href="#endodontics"><span class="en">Endodontics</span> · الإندو</a>
+    <a href="#operative"><span class="en">Operative</span> · الكونز</a>
+    <a href="#periodontics"><span class="en">Periodontics</span> · البريو</a>
+    <a href="#pedodontics"><span class="en">Pedodontics</span> · البيدو</a>
+    <a href="#fixed"><span class="en">Fixed</span> · الفيكسد</a>
+    <a href="#orthodontics"><span class="en">Orthodontics</span> · الأورثو</a>
+    <a href="#kids">الأطفال <span class="en">Kids</span></a>
+    <a href="#morphology"><span class="en">Morphology</span></a>
+    <a href="#anatomy"><span class="en">Anatomy</span></a>
+    <a href="#histology"><span class="en">Histology</span></a>
+    <a href="screening.html"><span class="en">Malocclusion Screening</span> · فحص سوء الإطباق</a>
+    <a href="book.html">كتاب أكسفورد <span class="en">Oxford Handbook</span></a>
+    <a href="#install">ثبّت الموقع</a>
+    <a class="admin-btn" href="admin.html" aria-label="صفحة الأدمن · Admin">أدمن <span class="en">Admin</span></a>
+  </div>
+</div>
 <script src="dashboard-assets.js"></script>
 <script src="welcome.js"></script>
 <script>
@@ -1817,7 +1813,7 @@
   });
   document.addEventListener("click",function(e){
     if(panel.hidden) return;
-    if(e.target.closest&&e.target.closest(".topnav")) return;
+    if(e.target.closest&&(e.target.closest("#dashBottom")||e.target.closest("#secondaryPanel"))) return;
     setOpen(false);
   });
   document.addEventListener("keydown",function(e){
@@ -6651,6 +6647,12 @@ var INSTRUMENTS=[
 "القائمة الرئيسية — الأساسيات":"Main menu — the essentials",
 "مكتبة الأسنان":"Dental Library",
 "القائمة الرئيسية":"Main menu",
+"المزيد":"More",
+"المزيد · باقي الأقسام":"More · all sections",
+"الرئيسية":"Home",
+"تحدي اليوم":"Daily Challenge",
+"كتاب أكسفورد":"Oxford Handbook",
+"أدمن":"Admin",
 "المكتبة":"Library",
 "Clinical حالات العيادة":"Clinical cases",
 "Instruments الأدوات":"Instruments",
@@ -7175,8 +7177,9 @@ var INSTRUMENTS=[
     /* let the 3D canvases re-measure after the direction flip */
     requestAnimationFrame(function(){ window.dispatchEvent(new Event("resize")); });
   }
-  btnAr.addEventListener("click",function(){ setLang("ar"); });
-  btnEn.addEventListener("click",function(){ setLang("en"); });
+  btnAr.addEventListener("click",function(){ setLang("ar"); try{localStorage.setItem("dl-lang","ar");}catch(e){} });
+  btnEn.addEventListener("click",function(){ setLang("en"); try{localStorage.setItem("dl-lang","en");}catch(e){} });
+  try{ if(localStorage.getItem("dl-lang")==="en") setLang("en"); }catch(e){}
 
   /* content rendered later (filters, tooth cards) follows the language */
   if("MutationObserver" in window){
@@ -7580,15 +7583,25 @@ var INSTRUMENTS=[
   #adultStage.realistic .stage-hint,.viewer-stage .stage-hint{background:rgba(10,18,26,.82)}
 </style>
 <script>
-/* moon toggle: dark / light for the whole page (this session only) */
+/* moon toggle: dark / light for the whole page (saved on this device) */
 (function(){
   "use strict";
   var btn=document.getElementById("themeToggle");
   if(!btn) return;
   var meta=document.querySelector('meta[name="theme-color"]');
   var scheme=document.querySelector('meta[name="color-scheme"]');
+  function applyTheme(dark){
+    if(dark) document.documentElement.setAttribute("data-theme","dark");
+    else document.documentElement.removeAttribute("data-theme");
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.setAttribute("aria-label",dark?"الوضع الفاتح · Light mode":"الوضع الداكن · Dark mode");
+    if(meta) meta.setAttribute("content",dark?"#2b0a16":"#6d0f2e");
+    if(scheme) scheme.setAttribute("content",dark?"dark":"light");
+  }
+  try{ if(localStorage.getItem("dl-theme")==="dark") applyTheme(true); }catch(e){}
   btn.addEventListener("click",function(){
     var dark=document.documentElement.getAttribute("data-theme")!=="dark";
+    try{localStorage.setItem("dl-theme",dark?"dark":"light");}catch(e){}
     if(dark) document.documentElement.setAttribute("data-theme","dark");
     else document.documentElement.removeAttribute("data-theme");
     btn.setAttribute("aria-pressed",dark?"true":"false");
@@ -8289,5 +8302,7 @@ pfInput.addEventListener('focus',()=>{if(pfResults.innerHTML)pfResults.hidden=fa
   } catch (e) {}
 })();
 </script>
+<link rel="stylesheet" href="site-theme.css">
+<script src="site-nav.js"></script>
 </body>
 </html>
