@@ -54,3 +54,20 @@ html[dir=ltr] #dashHome .dhero img{mask-image:linear-gradient(to right,#000 55%,
  #dashBottom{display:none}
 }
 @media(prefers-reduced-motion:reduce){#dashHome .rv{opacity:1;transform:none;transition:none}#dashHome .bar i,#dashHome .dring .fgc{transition:none}}
+
+/* personal greeting + first-visit welcome */
+#dashHome .dgreet{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;font-weight:900;font-size:1.05rem}
+#dashHome .dedit{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 12px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+#dlWelcome{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(43,10,22,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dlWelcome .dlw-card{width:min(420px,100%);background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 26px 60px rgba(109,15,46,.35);padding:26px 24px;text-align:center;color:#2b0a16;font-family:inherit;animation:dlwIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes dlwIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+#dlWelcome .dlw-tooth{font-size:2.6rem;line-height:1}
+#dlWelcome h2{margin:8px 0 4px;color:#6d0f2e;font-size:1.35rem}
+#dlWelcome p{margin:0 0 16px;color:#7a4457;font-weight:600;font-size:.92rem}
+#dlWelcome label{display:block;text-align:start;font-weight:900;color:#6d0f2e;font-size:.88rem;margin:0 0 12px}
+#dlWelcome input,#dlWelcome select{width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:14px;border:1.5px solid #f0c3d3;background:#fff;font:inherit;font-weight:700;color:#2b0a16}
+#dlWelcome input:focus,#dlWelcome select:focus{outline:none;border-color:#9c1c46}
+#dlWelcome .dlw-actions{display:flex;gap:10px;margin-top:6px}
+#dlWelcome .dlw-start{flex:1;background:linear-gradient(135deg,#6d0f2e,#9c1c46);color:#fff;border:none;border-radius:999px;padding:13px;font:inherit;font-weight:900;cursor:pointer}
+#dlWelcome .dlw-skip{background:transparent;color:#7a4457;border:1.5px solid #e8b7c9;border-radius:999px;padding:13px 22px;font:inherit;font-weight:900;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#dlWelcome .dlw-card{animation:none}}
