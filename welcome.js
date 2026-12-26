@@ -1,5 +1,7 @@
 /* Dental Library — first-visit welcome + personal greeting.
-   Name/level live only in this browser's localStorage; nothing is sent anywhere. */
+   Name/level live only on the visitor's device: localStorage plus a
+   one-year first-party cookie backup, kept in sync. Nothing is sent
+   to any server; the cookie is only read back by this page. */
 (function () {
   "use strict";
   var KEY = "dl-visitor-v1";
@@ -31,11 +33,43 @@
   };
 
   function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
-  function load() {
+  function valid(v) {
+    return v && typeof v === "object" && (v.name || v.skipped);
+  }
+  function readLocal() {
     try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
   }
-  function save(v) {
+  function readCookie() {
+    try {
+      var m = document.cookie.match(new RegExp("(?:^|; )" + KEY + "=([^;]*)"));
+      return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    } catch (e) { return null; }
+  }
+  function writeLocal(v) {
     try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function writeCookie(v) {
+    try {
+      var secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = KEY + "=" + encodeURIComponent(JSON.stringify(v)) +
+        "; Max-Age=31536000; Path=/; SameSite=Lax" + secure;
+    } catch (e) {}
+  }
+  function load() {
+    var a = readLocal(), b = readCookie();
+    if (!valid(a)) a = null;
+    if (!valid(b)) b = null;
+    if (!a && !b) return null;
+    /* newest copy wins; then heal whichever store is missing/stale */
+    var v = !b || (a && (a.ts || 0) >= (b.ts || 0)) ? a : b;
+    if (!a || JSON.stringify(a) !== JSON.stringify(v)) writeLocal(v);
+    writeCookie(v); /* renew the one-year cookie on every visit */
+    return v;
+  }
+  function save(v) {
+    v.ts = Date.now();
+    writeLocal(v);
+    writeCookie(v);
   }
   function timeGreeting(l) {
     var h = new Date().getHours();
